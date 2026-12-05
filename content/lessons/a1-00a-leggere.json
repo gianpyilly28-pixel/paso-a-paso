@@ -1,0 +1,187 @@
+{
+  "id": "a1-00a-leggere",
+  "level": "A1",
+  "unit": "a1-u0",
+  "title": "Leggere lo spagnolo (1)",
+  "subtitle": "Lettere amiche e prime sorprese",
+  "goal": "Alla fine leggi ad alta voce parole con H, CH, Ñ, LL, Y, V, B, R e RR.",
+  "minutes": 15,
+  "pcic": ["Pronunciación y prosodia · A1", "Ortografía · A1: correspondencia entre letras y sonidos"],
+  "vocab": [
+    {"id": "hola", "es": "hola", "it": "ciao, salve", "note": "La H non si legge: «ola»."},
+    {"id": "ahora", "es": "ahora", "it": "adesso", "note": "Si legge «aora». Non confonderla con «hora», l'ora dell'orologio."},
+    {"id": "hora", "es": "hora", "it": "ora (dell'orologio)", "note": "Si legge «ora». «Adesso» invece si dice «ahora»."},
+    {"id": "noche", "es": "noche", "it": "notte, sera", "note": "CH come in «ciao»: «noce»."},
+    {"id": "mucho", "es": "mucho", "it": "molto", "note": "Si legge «mucio»."},
+    {"id": "chico", "es": "chico / chica", "it": "ragazzo / ragazza", "note": "Si legge «cico», «cica»."},
+    {"id": "espana", "es": "España", "it": "Spagna", "note": "Ñ come GN: «Espagna»."},
+    {"id": "manana", "es": "mañana", "it": "domani; mattina", "note": "«Por la mañana» vuol dire «di mattina»."},
+    {"id": "ano", "es": "año", "it": "anno", "note": "Scrivi sempre la ñ: senza, la parola cambia significato."},
+    {"id": "nino", "es": "niño / niña", "it": "bambino / bambina", "note": "Si legge «nigno», «nigna»."},
+    {"id": "calle", "es": "calle", "it": "via, strada", "note": "Si legge «caie». Negli indirizzi: «calle Colón»."},
+    {"id": "playa", "es": "playa", "it": "spiaggia", "note": "Si legge «plaia»."},
+    {"id": "yo", "es": "yo", "it": "io", "note": "Si legge «io»."},
+    {"id": "vino", "es": "vino", "it": "vino", "note": "V come una B morbida: «bino»."},
+    {"id": "perro", "es": "perro", "it": "cane", "note": "RR forte. Con una R sola, «pero», vuol dire «ma»."},
+    {"id": "pero", "es": "pero", "it": "ma", "note": "R leggera. Con la RR diventa «perro», il cane."},
+    {"id": "mesa", "es": "mesa", "it": "tavolo", "note": "Attenzione: non è la «mensa»."}
+  ],
+  "screens": [
+    {
+      "phase": "leggi", "type": "read",
+      "title": "Una buona notizia",
+      "intro": "Lo spagnolo si legge quasi sempre **come si scrive**. Le vocali **A E I O U** sono come in italiano. Leggi ad alta voce: queste parole si leggono proprio come in italiano. Tocca una parola per vedere cosa vuol dire.",
+      "lines": [
+        {"es": "casa", "it": "casa"},
+        {"es": "pasta", "it": "pasta"},
+        {"es": "mano", "it": "mano"},
+        {"es": "foto", "it": "foto"},
+        {"es": "tomate", "it": "pomodoro"},
+        {"es": "palabra", "it": "parola"},
+        {"es": "mesa", "it": "tavolo"}
+      ],
+      "note": "La **S** si legge sempre come in «sole», anche in mezzo alle vocali: c-a-s-a, m-e-s-a."
+    },
+    {
+      "phase": "leggi", "type": "read",
+      "title": "Ora le parole con qualche sorpresa",
+      "intro": "Prova a leggerle ad alta voce come ti viene. Poi tocca ogni parola: vedrai cosa vuol dire e **come si legge davvero**.",
+      "lines": [
+        {"es": "hola", "it": "ciao", "hint": "si legge «ola»"},
+        {"es": "noche", "it": "notte", "hint": "si legge «noce»"},
+        {"es": "España", "it": "Spagna", "hint": "si legge «Espagna»"},
+        {"es": "calle", "it": "via, strada", "hint": "si legge «caie»"},
+        {"es": "vino", "it": "vino", "hint": "si legge «bino»"},
+        {"es": "perro", "it": "cane", "hint": "RR forte, come in «terra»"}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "La H è muta, CH è come in «ciao»",
+      "blocks": [
+        {"kind": "text", "text": "La **H** da sola **non si legge mai**."},
+        {"kind": "examples", "items": [
+          {"es": "hola", "it": "ciao", "hint": "«ola»"},
+          {"es": "hotel", "it": "albergo", "hint": "«otel»"},
+          {"es": "ahora", "it": "adesso", "hint": "«aora»"}
+        ]},
+        {"kind": "text", "text": "Invece **CH** si legge come la C di «**ci**ao»."},
+        {"kind": "examples", "items": [
+          {"es": "noche", "it": "notte", "hint": "«noce»"},
+          {"es": "mucho", "it": "molto", "hint": "«mucio»"},
+          {"es": "chico", "it": "ragazzo", "hint": "«cico»"}
+        ]},
+        {"kind": "trap", "text": "**hora** (l'ora dell'orologio) e **ahora** (adesso) sono due parole diverse. La H non si sente, ma per il significato conta."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "La Ñ si legge GN",
+      "blocks": [
+        {"kind": "text", "text": "La **Ñ** (si chiama «egne») si legge come **GN** di «gnocchi»."},
+        {"kind": "examples", "items": [
+          {"es": "España", "it": "Spagna", "hint": "«Espagna»"},
+          {"es": "mañana", "it": "domani; mattina", "hint": "«magnana»"},
+          {"es": "año", "it": "anno", "hint": "«agno»"},
+          {"es": "niño", "it": "bambino", "hint": "«nigno»"}
+        ]},
+        {"kind": "trap", "text": "Scrivi **sempre** la tilde sopra la N. Senza, la parola cambia significato: «año» è l'anno, «ano» è tutta un'altra cosa!"}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "LL e Y si leggono come la I di «ieri»",
+      "blocks": [
+        {"kind": "text", "text": "**LL** e **Y** davanti a una vocale si leggono come la **I di «ieri»**, un po' più forte."},
+        {"kind": "examples", "items": [
+          {"es": "me llamo", "it": "mi chiamo", "hint": "«me iamo»"},
+          {"es": "calle", "it": "via, strada", "hint": "«caie»"},
+          {"es": "paella", "it": "paella", "hint": "«paeia»"},
+          {"es": "yo", "it": "io", "hint": "«io»"},
+          {"es": "playa", "it": "spiaggia", "hint": "«plaia»"}
+        ]},
+        {"kind": "tip", "text": "Molti spagnoli la dicono più forte, quasi come la G di «gelato». Vanno bene tutte e due."},
+        {"kind": "text", "text": "Da sola, **y** vuol dire **e** e si legge «i»: **tú y yo** = tu e io."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "V e B suonano uguali",
+      "blocks": [
+        {"kind": "text", "text": "In spagnolo **V** e **B** si leggono **allo stesso modo**: una B morbida, con le labbra che si sfiorano. La V italiana, con i denti sul labbro, in spagnolo non c'è."},
+        {"kind": "examples", "items": [
+          {"es": "vino", "it": "vino", "hint": "«bino»"},
+          {"es": "vale", "it": "va bene", "hint": "«bale»"},
+          {"es": "verde", "it": "verde", "hint": "«berde»"},
+          {"es": "bien", "it": "bene", "hint": "«bien»"}
+        ]},
+        {"kind": "trap", "text": "Ascoltando non puoi sapere se una parola si scrive con B o con V, con LL o con Y, con la H o senza. Per questo **le parole si imparano leggendole**."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "R leggera, RR forte",
+      "blocks": [
+        {"kind": "text", "text": "La **R** in mezzo alla parola è **leggera**, come in italiano. La **RR**, e la **R all'inizio** della parola, sono **forti**, come in «te**rr**a»."},
+        {"kind": "examples", "items": [
+          {"es": "pero", "it": "ma", "hint": "R leggera"},
+          {"es": "perro", "it": "cane", "hint": "RR forte"},
+          {"es": "rosa", "it": "rosa", "hint": "R iniziale forte"}
+        ]},
+        {"kind": "trap", "text": "**pero** = ma, **perro** = cane. Una R in più cambia tutto!"}
+      ]
+    },
+    {
+      "phase": "ascolta", "type": "read",
+      "title": "Ascolta e segui con gli occhi",
+      "intro": "Premi ▶ su ogni parola e guarda come è scritta mentre la ascolti. Poi ripetila a bassa voce.",
+      "needsAudio": true,
+      "lines": [
+        {"es": "hola", "it": "ciao"},
+        {"es": "mañana", "it": "domani"},
+        {"es": "calle", "it": "via, strada"},
+        {"es": "playa", "it": "spiaggia"},
+        {"es": "vino", "it": "vino"},
+        {"es": "pero", "it": "ma"},
+        {"es": "perro", "it": "cane"}
+      ]
+    },
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "perro", "options": ["perro", "pero"], "answer": "perro", "explain": "Hai sentito la RR forte: **perro**, il cane."},
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "noche", "options": ["noche", "mucho", "chico"], "answer": "noche"},
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "mañana", "options": ["mañana", "España", "niño"], "answer": "mañana"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "hola", "options": ["«ola»: la H non si sente", "con una H soffiata", "«ciola»"], "answer": "«ola»: la H non si sente"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "noche", "options": ["«noce»", "«noke»", "«nosce»"], "answer": "«noce»"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "calle", "options": ["«caie»", "«calle», come in italiano", "«caglie»"], "answer": "«caie»"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "vino", "options": ["«bino», con una B morbida", "«vino», come in italiano", "«fino»"], "answer": "«bino», con una B morbida"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Quale parola vuol dire «cane»?", "options": ["perro", "pero"], "answer": "perro", "explain": "**perro**, con la RR forte, è il cane; **pero** vuol dire «ma»."},
+    {"phase": "scrivi", "type": "match", "prompt": "Abbina ogni parola a come si legge", "pairs": [["hola", "«ola»"], ["noche", "«noce»"], ["año", "«agno»"], ["calle", "«caie»"], ["vino", "«bino»"]]},
+    {"phase": "scrivi", "type": "fill", "prompt": "Scrivi la lettera che manca", "text": "Espa___a", "answers": ["ñ"], "it": "Spagna", "hint": "Usa il tasto ñ qui sotto.", "near": [{"answers": ["n", "gn", "ni", "nn"], "msg": "Quasi: qui serve la **ñ**, la N con la tilde sopra. È il tasto ñ sotto il campo."}]},
+    {"phase": "scrivi", "type": "fill", "prompt": "Scrivi le due lettere che mancano", "text": "Me ___amo {nome}.", "answers": ["ll"], "it": "Mi chiamo {nome}.", "hint": "Due lettere uguali che, insieme, si leggono come la «i» di «ieri».", "near": [{"answers": ["y", "i", "l", "yy", "ii", "li", "gl", "gli"], "msg": "Il suono è giusto, ma qui si scrive con **due L**: «Me **ll**amo». LL e Y si leggono uguali: questa parola si ricorda con gli occhi."}]},
+    {"phase": "scrivi", "type": "match", "prompt": "Abbina lo spagnolo all'italiano", "pairs": [["noche", "notte"], ["mañana", "domani"], ["playa", "spiaggia"], ["perro", "cane"], ["ahora", "adesso"]]},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la parola", "es": "noche", "it": "notte"},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la parola", "es": "mañana", "it": "domani"},
+    {"phase": "scrivi", "type": "fill", "prompt": "Scrivi la lettera che non si sente", "text": "___ola, me llamo {nome}.", "answers": ["H"], "it": "Ciao, mi chiamo {nome}.", "hint": "C'è, ma non si legge."},
+    {"phase": "scrivi", "type": "order", "prompt": "Metti le parole in ordine", "it": "Ciao, mi chiamo {nome}.", "answer": "Hola, me llamo {nome}.", "extra": ["hora"]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Tu e io.", "answers": ["Tú y yo."], "explain": "**y** vuol dire «e», **yo** vuol dire «io». E **tú** ha l'accento: lo vedrai bene nella prossima lezione."},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "Hola, me llamo Lucía.", "it": "Ciao, mi chiamo Lucía."},
+    {"phase": "scrivi", "type": "choose", "prompt": "Perché in spagnolo conviene imparare le parole leggendole?", "options": ["Perché B e V, LL e Y suonano uguali e la H non si sente: solo scritte si distinguono", "Perché lo spagnolo non si legge come si scrive", "Perché le vocali sono diverse dall'italiano"], "answer": "Perché B e V, LL e Y suonano uguali e la H non si sente: solo scritte si distinguono"},
+    {"phase": "parla", "type": "speak", "es": "¡Hola!", "it": "Ciao!"},
+    {"phase": "parla", "type": "speak", "es": "mañana", "it": "domani"},
+    {"phase": "parla", "type": "speak", "es": "perro", "it": "cane"},
+    {"phase": "parla", "type": "speak", "es": "Me llamo {nome}.", "it": "Mi chiamo {nome}."},
+    {"phase": "quiz", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "calle", "options": ["calle", "playa", "yo"], "answer": "calle"},
+    {"phase": "quiz", "type": "choose", "prompt": "Come si legge?", "es": "mucho", "options": ["«mucio»", "«muko»", "«musco»"], "answer": "«mucio»"},
+    {"phase": "quiz", "type": "choose", "prompt": "Quale parola è scritta giusta? Vuol dire «Spagna».", "options": ["España", "Espana", "Espagna"], "answer": "España"},
+    {"phase": "quiz", "type": "match", "prompt": "Abbina lo spagnolo all'italiano", "pairs": [["hola", "ciao"], ["calle", "via, strada"], ["perro", "cane"], ["pero", "ma"], ["niño", "bambino"]]},
+    {"phase": "quiz", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "cane", "answers": ["perro"], "explain": "Con la RR forte. Con una R sola, **pero**, vuol dire «ma»."},
+    {"phase": "quiz", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "domani", "answers": ["mañana"]},
+    {"phase": "quiz", "type": "fill", "prompt": "Scrivi la lettera che manca", "text": "pla___a", "answers": ["y"], "near": [{"answers": ["ll", "i", "l"], "msg": "Suona giusto, ma «playa» si scrive con la **y**."}], "it": "spiaggia", "hint": "LL o Y? Si sentono uguali: qui conta la memoria degli occhi."},
+    {"phase": "quiz", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "¡Hola, chica!", "it": "Ciao, ragazza!"},
+    {
+      "phase": "finestrina", "type": "window",
+      "phrases": [
+        {"id": "fin-vale", "es": "¡Vale!", "it": "Va bene! / Ok!", "uso": "La parola che sentirai di più in Spagna: per dire sì, ok, d'accordo.", "registro": "per tutti", "esempio": {"es": "—Nos vemos mañana. —¡Vale!", "it": "—Ci vediamo domani. —Va bene!"}, "nota": "Si legge «bale»."}
+      ]
+    }
+  ]
+}

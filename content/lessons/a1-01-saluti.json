@@ -1,0 +1,198 @@
+{
+  "id": "a1-01-saluti",
+  "level": "A1",
+  "unit": "a1-u1",
+  "title": "Ciao! Salutare e presentarsi",
+  "subtitle": "Il primo incontro con la vicina",
+  "goal": "Alla fine sai salutare a ogni ora, dire come ti chiami, chiedere come va e congedarti.",
+  "minutes": 20,
+  "pcic": ["Funciones · A1: relacionarse socialmente (saludar, presentarse, despedirse)", "Saberes y comportamientos socioculturales · A1: saludos"],
+  "vocab": [
+    {"id": "buenos-dias", "es": "buenos días", "it": "buongiorno", "note": "Dalla mattina fino al pranzo, verso le 14."},
+    {"id": "buenas-tardes", "es": "buenas tardes", "it": "buon pomeriggio, buonasera", "note": "Dal pranzo fino a sera, verso le 20-21."},
+    {"id": "buenas-noches", "es": "buenas noches", "it": "buonasera, buonanotte", "note": "La sera tardi: per salutare e prima di dormire."},
+    {"id": "que-tal", "es": "¿Qué tal?", "it": "Come va?", "note": "Il modo più comune per chiedere come stai."},
+    {"id": "muy-bien", "es": "muy bien", "it": "molto bene"},
+    {"id": "y-tu", "es": "¿Y tú?", "it": "E tu?", "note": "«tú» con l'accento vuol dire «tu»."},
+    {"id": "me-llamo", "es": "me llamo…", "it": "mi chiamo…", "note": "Si legge «me iamo»."},
+    {"id": "como-te-llamas", "es": "¿Cómo te llamas?", "it": "Come ti chiami?"},
+    {"id": "encantado", "es": "encantad{o/a}", "it": "piacere", "note": "Un uomo dice encantado, una donna encantada."},
+    {"id": "mucho-gusto", "es": "mucho gusto", "it": "piacere", "note": "Va bene per tutti, uomini e donne."},
+    {"id": "soy-italiano", "es": "soy italian{o/a}", "it": "sono italian{o/a}"},
+    {"id": "adios", "es": "adiós", "it": "arrivederci, ciao", "note": "Non è un «addio»: è un saluto normale."},
+    {"id": "hasta-luego", "es": "hasta luego", "it": "ciao, a dopo", "note": "Si dice anche se non vi rivedrete più tardi."},
+    {"id": "hasta-manana", "es": "hasta mañana", "it": "a domani"},
+    {"id": "usted", "es": "usted", "it": "Lei (forma di cortesia)", "note": "Con persone anziane o in situazioni molto formali."}
+  ],
+  "screens": [
+    {
+      "phase": "leggi", "type": "read",
+      "title": "Il primo giorno a Valencia",
+      "intro": "Sul pianerottolo incontri **Lucía**, la vicina di casa. Leggi il dialogo ad alta voce. Tocca una frase per vedere la traduzione.",
+      "lines": [
+        {"who": "Lucía", "es": "¡Hola! Buenos días.", "it": "Ciao! Buongiorno."},
+        {"who": "{nome}", "es": "¡Hola! Buenos días.", "it": "Ciao! Buongiorno."},
+        {"who": "Lucía", "es": "Me llamo Lucía. ¿Y tú? ¿Cómo te llamas?", "it": "Mi chiamo Lucía. E tu? Come ti chiami?"},
+        {"who": "{nome}", "es": "Me llamo {nome}. Soy italian{o/a}.", "it": "Mi chiamo {nome}. Sono italian{o/a}."},
+        {"who": "Lucía", "es": "¡Encantada, {nome}!", "it": "Piacere, {nome}!"},
+        {"who": "{nome}", "es": "Encantad{o/a}. ¿Qué tal?", "it": "Piacere. Come va?"},
+        {"who": "Lucía", "es": "Muy bien, gracias. ¿Y tú?", "it": "Molto bene, grazie. E tu?"},
+        {"who": "{nome}", "es": "Bien, gracias.", "it": "Bene, grazie."},
+        {"who": "Lucía", "es": "¡Hasta luego!", "it": "Ciao, a dopo!"},
+        {"who": "{nome}", "es": "¡Hasta luego, Lucía!", "it": "Ciao, Lucía!"}
+      ]
+    },
+    {
+      "phase": "leggi", "type": "read",
+      "title": "I saluti della giornata",
+      "intro": "Leggi i saluti. Tocca ognuno per vedere quando si usa.",
+      "lines": [
+        {"es": "Buenos días", "it": "Buongiorno", "hint": "dalla mattina fino al pranzo, verso le 14"},
+        {"es": "Buenas tardes", "it": "Buon pomeriggio, buonasera", "hint": "dal pranzo fino a sera, verso le 20-21"},
+        {"es": "Buenas noches", "it": "Buonasera, buonanotte", "hint": "la sera tardi, per salutare e prima di dormire"},
+        {"es": "Adiós", "it": "Arrivederci, ciao"},
+        {"es": "Hasta luego", "it": "Ciao, a dopo", "hint": "anche se non vi rivedrete più tardi"},
+        {"es": "Hasta mañana", "it": "A domani"}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "Che ore sono? Il saluto giusto",
+      "blocks": [
+        {"kind": "text", "text": "In Spagna si pranza tardi, verso le 14, e si cena tardi, verso le 21. I saluti seguono questi orari."},
+        {"kind": "examples", "items": [
+          {"es": "Buenos días", "it": "buongiorno", "hint": "fino al pranzo"},
+          {"es": "Buenas tardes", "it": "buon pomeriggio, buonasera", "hint": "dal pranzo fino a sera"},
+          {"es": "Buenas noches", "it": "buonasera, buonanotte", "hint": "la sera tardi"}
+        ]},
+        {"kind": "trap", "text": "**Buenas noches** si dice anche **arrivando** la sera: vale come «buonasera», non solo come «buonanotte»."},
+        {"kind": "tip", "text": "**Buenos** días, ma **buenas** tardes e **buenas** noches: «tarde» e «noche» sono femminili."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "Come ti chiami?",
+      "blocks": [
+        {"kind": "text", "text": "Per dire il tuo nome: **Me llamo** + nome. Per chiederlo: **¿Cómo te llamas?**"},
+        {"kind": "examples", "items": [
+          {"es": "Me llamo {nome}.", "it": "Mi chiamo {nome}."},
+          {"es": "¿Cómo te llamas?", "it": "Come ti chiami?"},
+          {"es": "¿Y tú?", "it": "E tu?"}
+        ]},
+        {"kind": "tip", "text": "Puoi dire anche **Soy {nome}** (sono {nome}): è più veloce."},
+        {"kind": "trap", "text": "LL si legge come la I: «me **i**amo», «¿cómo te **i**amas?»."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "Piacere: encantado o encantada?",
+      "blocks": [
+        {"kind": "text", "text": "Dipende da **chi parla**: un uomo dice **encantado**, una donna dice **encantada**."},
+        {"kind": "examples", "items": [
+          {"es": "Encantado.", "it": "Piacere.", "hint": "lo dice un uomo", "voice": "m"},
+          {"es": "Encantada.", "it": "Piacere.", "hint": "lo dice una donna", "voice": "f"},
+          {"es": "Mucho gusto.", "it": "Piacere.", "hint": "uguale per tutti"}
+        ]},
+        {"kind": "text", "text": "Quindi tu, {nome}, dici: **Encantad{o/a}**."},
+        {"kind": "tip", "text": "Esiste anche «Un placer», ma è un po' più formale. Nella vita di tutti i giorni si dice encantado, encantada o mucho gusto."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "Tu o Lei? Tú o usted?",
+      "blocks": [
+        {"kind": "text", "text": "In Spagna si dà del **tú** quasi a tutti: vicini, colleghi, negozianti, spesso anche al lavoro. **Usted** (il «Lei») si usa con persone anziane o in situazioni molto formali."},
+        {"kind": "examples", "items": [
+          {"es": "¿Y tú?", "it": "E tu?"},
+          {"es": "¿Y usted?", "it": "E Lei?"}
+        ]},
+        {"kind": "tip", "text": "Nel dubbio, comincia con **usted**. Se l'altra persona ti dà del tú, passa al tú anche tu."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "Andare via: adiós e hasta luego",
+      "blocks": [
+        {"kind": "text", "text": "**Adiós** non è un «addio»: è un saluto normale, come «arrivederci»."},
+        {"kind": "text", "text": "**Hasta luego** si dice anche uscendo da un negozio, anche se non tornerai più tardi: è come «ciao, a dopo»."},
+        {"kind": "examples", "items": [
+          {"es": "Adiós.", "it": "Arrivederci."},
+          {"es": "Hasta luego.", "it": "Ciao, a dopo."},
+          {"es": "Hasta mañana.", "it": "A domani."}
+        ]},
+        {"kind": "trap", "text": "Non tradurre «addio» parola per parola: **adiós** in Spagna si dice tutti i giorni, senza nessun dramma."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "Baci o stretta di mano?",
+      "blocks": [
+        {"kind": "culture", "text": "Tra amici e conoscenti, in Spagna ci si saluta con **due baci** (dos besos), soprattutto tra donne e tra uomo e donna. Tra uomini, di solito, una stretta di mano o un abbraccio."},
+        {"kind": "culture", "text": "Al lavoro e ai colloqui: **stretta di mano**."}
+      ]
+    },
+    {
+      "phase": "ascolta", "type": "read",
+      "title": "Ascolta il dialogo",
+      "intro": "Premi **Ascolta tutto** e segui il testo con gli occhi. Poi ascolta di nuovo una frase alla volta.",
+      "needsAudio": true,
+      "playAll": true,
+      "lines": [
+        {"who": "Lucía", "es": "¡Hola! Buenos días.", "it": "Ciao! Buongiorno."},
+        {"who": "{nome}", "es": "¡Hola! Buenos días.", "it": "Ciao! Buongiorno."},
+        {"who": "Lucía", "es": "Me llamo Lucía. ¿Y tú? ¿Cómo te llamas?", "it": "Mi chiamo Lucía. E tu? Come ti chiami?"},
+        {"who": "{nome}", "es": "Me llamo {nome}. Soy italian{o/a}.", "it": "Mi chiamo {nome}. Sono italian{o/a}."},
+        {"who": "Lucía", "es": "¡Encantada, {nome}!", "it": "Piacere, {nome}!"},
+        {"who": "{nome}", "es": "Encantad{o/a}. ¿Qué tal?", "it": "Piacere. Come va?"},
+        {"who": "Lucía", "es": "Muy bien, gracias. ¿Y tú?", "it": "Molto bene, grazie. E tu?"},
+        {"who": "{nome}", "es": "Bien, gracias.", "it": "Bene, grazie."},
+        {"who": "Lucía", "es": "¡Hasta luego!", "it": "Ciao, a dopo!"},
+        {"who": "{nome}", "es": "¡Hasta luego, Lucía!", "it": "Ciao, Lucía!"}
+      ]
+    },
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: cosa senti?", "es": "Buenas tardes", "options": ["Buenas tardes", "Buenas noches", "Buenos días"], "answer": "Buenas tardes"},
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: cosa senti?", "es": "¿Cómo te llamas?", "options": ["¿Cómo te llamas?", "¿Qué tal?", "¿Y tú?"], "answer": "¿Cómo te llamas?"},
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: cosa senti?", "es": "Hasta mañana", "options": ["Hasta mañana", "Hasta luego", "Adiós"], "answer": "Hasta mañana"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Sono le 16 ed entri in un negozio. Cosa dici?", "options": ["Buenas tardes", "Buenos días", "Buenas noches"], "answer": "Buenas tardes", "explain": "In Spagna il pomeriggio, «la tarde», dura fino a sera, verso le 20-21."},
+    {"phase": "scrivi", "type": "choose", "prompt": "Sono le 22 e arrivi a cena da amici. Cosa dici?", "options": ["Buenas noches", "Buenas tardes", "Hasta mañana"], "answer": "Buenas noches", "explain": "La sera «buenas noches» vale anche come «buonasera»."},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come dici tu, {nome}, «Piacere»?", "options": ["Encantad{o/a}", "Encantad{a/o}", "Placer"], "answer": "Encantad{o/a}", "explain": "Dipende da chi parla: un uomo dice **encantado**, una donna **encantada**."},
+    {"phase": "scrivi", "type": "choose", "prompt": "In Spagna «adiós» è…", "options": ["un saluto normale per andare via, come «arrivederci»", "un addio: si dice solo a chi non rivedrai più", "un saluto che si usa solo al telefono"], "answer": "un saluto normale per andare via, come «arrivederci»"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Colloquio di lavoro a Valencia. Come saluti?", "options": ["Stretta di mano e «Buenos días»", "Due baci", "Solo «¡Hasta luego!»"], "answer": "Stretta di mano e «Buenos días»"},
+    {"phase": "scrivi", "type": "match", "prompt": "Abbina lo spagnolo all'italiano", "pairs": [["hola", "ciao"], ["gracias", "grazie"], ["hasta luego", "ciao, a dopo"], ["buenos días", "buongiorno"], ["adiós", "arrivederci"]]},
+    {"phase": "scrivi", "type": "fill", "prompt": "Completa la frase", "text": "Me ___ {nome}.", "answers": ["llamo"], "near": [{"answers": ["yamo", "iamo", "lamo", "llamos"], "msg": "Si scrive con **due L**: «Me **llamo**»."}, {"answers": ["chiamo"], "msg": "Questo è italiano. In spagnolo «mi chiamo» è «me **llamo**»."}], "it": "Mi chiamo {nome}."},
+    {"phase": "scrivi", "type": "fill", "prompt": "Completa la frase", "text": "¿Cómo te ___?", "answers": ["llamas"], "near": [{"answers": ["yamas", "iamas", "lamas"], "msg": "Si scrive con **due L**: «¿Cómo te **llamas**?»."}, {"answers": ["llamo"], "msg": "«Llamo» è «io mi chiamo». Per «tu ti chiami» si dice «te **llamas**»."}], "it": "Come ti chiami?"},
+    {"phase": "scrivi", "type": "fill", "prompt": "Completa la frase", "text": "Muy ___, gracias.", "answers": ["bien"], "it": "Molto bene, grazie."},
+    {"phase": "scrivi", "type": "order", "prompt": "Metti le parole in ordine", "it": "Piacere, mi chiamo {nome}.", "answer": "Encantad{o/a}, me llamo {nome}.", "extra": ["llamas"]},
+    {"phase": "scrivi", "type": "order", "prompt": "Metti le parole in ordine", "it": "Molto bene, grazie. E tu?", "answer": "Muy bien, gracias. ¿Y tú?", "extra": ["usted"]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Buongiorno! Come ti chiami?", "answers": ["¡Buenos días! ¿Cómo te llamas?"]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Ciao, mi chiamo {nome}.", "answers": ["Hola, me llamo {nome}.", "Hola, soy {nome}."]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Bene, grazie. E tu?", "answers": ["Bien, gracias. ¿Y tú?"], "explain": "Ricorda l'accento: **tú** vuol dire «tu»."},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi", "es": "Hasta luego", "it": "Ciao, a dopo"},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi", "es": "Buenas noches", "it": "Buonasera, buonanotte"},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi", "es": "Muy bien, gracias.", "it": "Molto bene, grazie."},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Buonasera! Sono italian{o/a}.", "answers": ["¡Buenas tardes! Soy italian{o/a}.", "¡Buenas noches! Soy italian{o/a}."], "explain": "«Buonasera» è **buenas tardes** fino alle 20-21, poi **buenas noches**. Vanno bene tutte e due."},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "A domani, Lucía!", "answers": ["¡Hasta mañana, Lucía!"]},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "Me llamo Lucía. ¿Y tú?", "it": "Mi chiamo Lucía. E tu?"},
+    {"phase": "parla", "type": "speak", "es": "¡Hola! Buenos días.", "it": "Ciao! Buongiorno."},
+    {"phase": "parla", "type": "speak", "es": "Me llamo {nome}.", "it": "Mi chiamo {nome}."},
+    {"phase": "parla", "type": "speak", "es": "Encantad{o/a}.", "it": "Piacere."},
+    {"phase": "parla", "type": "speak", "es": "Muy bien, gracias. ¿Y tú?", "it": "Molto bene, grazie. E tu?"},
+    {"phase": "quiz", "type": "listen_choose", "prompt": "Ascolta: cosa senti?", "es": "Mucho gusto", "options": ["Mucho gusto", "Muy bien", "Hasta luego"], "answer": "Mucho gusto"},
+    {"phase": "quiz", "type": "choose", "prompt": "Sono le 10 di mattina ed entri in un bar. Cosa dici?", "options": ["Buenos días", "Buenas tardes", "Buenas noches"], "answer": "Buenos días"},
+    {"phase": "quiz", "type": "choose", "prompt": "Parli con una signora anziana che non conosci. Cosa usi?", "options": ["usted", "tú"], "answer": "usted", "explain": "Con le persone anziane si usa **usted**. Se ti dà del tú, passa al tú anche tu."},
+    {"phase": "quiz", "type": "choose", "prompt": "Esci da un negozio dove non tornerai. Cosa dici?", "options": ["¡Hasta luego!", "¡Hasta mañana!", "¡Buenos días!"], "answer": "¡Hasta luego!", "explain": "**Hasta luego** si dice anche se non vi rivedrete più tardi."},
+    {"phase": "quiz", "type": "fill", "prompt": "Completa", "text": "Buen___ tardes.", "answers": ["as"], "near": [{"answers": ["os", "a", "o"], "msg": "«Tardes» è femminile e plurale: «**buenas** tardes»."}], "it": "Buon pomeriggio.", "hint": "«Tarde» è femminile."},
+    {"phase": "quiz", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Come ti chiami?", "answers": ["¿Cómo te llamas?"]},
+    {"phase": "quiz", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Piacere!", "answers": ["¡Encantad{o/a}!", "¡Mucho gusto!"]},
+    {"phase": "quiz", "type": "order", "prompt": "Metti le parole in ordine", "it": "Buongiorno, mi chiamo {nome}.", "answer": "Buenos días, me llamo {nome}.", "extra": ["Buenas"]},
+    {"phase": "quiz", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "Soy italian{o/a}.", "it": "Sono italian{o/a}."},
+    {"phase": "quiz", "type": "match", "prompt": "Abbina lo spagnolo all'italiano", "pairs": [["buenas noches", "buonanotte"], ["hasta mañana", "a domani"], ["¿Qué tal?", "Come va?"], ["usted", "Lei"], ["mucho gusto", "piacere"]]},
+    {
+      "phase": "finestrina", "type": "window",
+      "phrases": [
+        {"id": "fin-buenas", "es": "¡Buenas!", "it": "Salve! (saluto veloce)", "uso": "Un saluto veloce che va bene a qualsiasi ora: entrando in un bar, in un negozio, in ascensore.", "registro": "informale ma educato", "esempio": {"es": "—¡Buenas! —¡Buenas! ¿Qué te pongo?", "it": "—Salve! —Salve! Cosa ti do?"}},
+        {"id": "fin-que-pasa", "es": "¿Qué pasa?", "it": "Come va? / Che si dice?", "uso": "Tra amici, per salutare. Non vuol dire per forza «cosa succede?».", "registro": "informale, tra amici", "esempio": {"es": "—¡Hola! ¿Qué pasa? —Nada, aquí estamos.", "it": "—Ciao! Che si dice? —Niente, tutto come sempre."}}
+      ]
+    }
+  ]
+}

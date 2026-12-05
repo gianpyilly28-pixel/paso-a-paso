@@ -1,0 +1,28 @@
+{
+  "app": "Paso a paso",
+  "version": "0.3.2",
+  "levels": [
+    {
+      "id": "A1", "name": "A1 · Primi passi",
+      "desc": "Leggi, capisci e usi frasi semplici di tutti i giorni: ti presenti, chiedi e rispondi.",
+      "units": [
+        {"id": "a1-u0", "plaque": "Calle de las Letras", "title": "Leggere lo spagnolo", "lessons": ["a1-00a-leggere", "a1-00b-leggere"]},
+        {"id": "a1-u1", "plaque": "Plaza del Saludo", "title": "Salutare e presentarsi", "lessons": ["a1-01-saluti"]},
+        {"id": "a1-u2", "plaque": "Avenida del Mundo", "title": "Da dove vieni? Paesi, lingue e numeri", "lessons": []},
+        {"id": "a1-u3", "plaque": "Calle de la Familia", "title": "La famiglia", "lessons": []},
+        {"id": "a1-u4", "plaque": "Barrio de Ruzafa", "title": "La casa e il quartiere", "lessons": []},
+        {"id": "a1-u5", "plaque": "Mercado Central", "title": "Mangiare e bere: bar e mercato", "lessons": []},
+        {"id": "a1-u6", "plaque": "Calle del Trabajo", "title": "Il lavoro", "lessons": []},
+        {"id": "a1-u7", "plaque": "Plaza del Reloj", "title": "La giornata: ore e abitudini", "lessons": []},
+        {"id": "a1-u8", "plaque": "Calle Colón", "title": "Fare acquisti", "lessons": []},
+        {"id": "a1-u9", "plaque": "Avenida de la Salud", "title": "Salute: farmacia e medico", "lessons": []},
+        {"id": "a1-u10", "plaque": "Estación del Norte", "title": "Muoversi in città", "lessons": []}
+      ]
+    },
+    {"id": "A2", "name": "A2 · Sopravvivenza", "desc": "Te la cavi nelle situazioni di tutti i giorni: casa, negozi, uffici, lavoro semplice. Racconti cosa hai fatto.", "units": []},
+    {"id": "B1", "name": "B1 · Autonomia", "desc": "Ti muovi da solo in quasi tutte le situazioni, racconti esperienze e piani, sostieni un colloquio di lavoro semplice.", "units": []},
+    {"id": "B2", "name": "B2 · Sicurezza", "desc": "Parli con scioltezza con gli spagnoli, lavori in spagnolo e capisci notizie e serie TV.", "units": []},
+    {"id": "C1", "name": "C1 · Padronanza", "desc": "Usi la lingua in modo flessibile al lavoro e con gli amici, capisci testi lunghi e quello che non viene detto apertamente.", "units": []},
+    {"id": "C2", "name": "C2 · Quasi madrelingua", "desc": "Capisci praticamente tutto quello che senti e leggi e ti esprimi con precisione e sfumature.", "units": []}
+  ]
+}

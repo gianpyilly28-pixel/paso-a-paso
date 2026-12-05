@@ -1,0 +1,513 @@
+{
+ "id": "kit-viaggiatore",
+ "title": "Kit del viaggiatore",
+ "subtitle": "Frasi pronte per chi viaggia in Spagna",
+ "intro": "Frasi da usare così come sono, prima ancora di studiare la grammatica: arriverà con le lezioni. Ascoltale, ripetile ad alta voce e tienile a portata di mano.",
+ "legend": [
+  "Le sillabe in MAIUSCOLO sono quelle dove va la voce.",
+  "**H** è un soffio leggero in fondo alla gola: è la J spagnola.",
+  "**th** è una S detta con la punta della lingua tra i denti.",
+  "B e V si dicono allo stesso modo."
+ ],
+ "sources": [
+  "Caffè: Instituto Hispánico de Murcia (ihdemu.com/pedir-cafe), cafesabora.com (tipi di caffè in Spagna).",
+  "Al bancone (¿me pones…?, caña, tapa, ración): inklingo.app, holacalle.com, devourtours.com.",
+  "Falsi amici a tavola: blog di italiani in Spagna (ilovespagna.com, lovevalencia.com, viveretenerife.com).",
+  "Abitudini e modi di dire (il conto al tavolo, la caña, «pagar a escote»): post pubblici Instagram di Egness (@_egness), scuola di spagnolo per italiani fondata da una sivigliana, letti con le API di Meta il 05/12/2026.",
+  "Acqua del rubinetto gratis: Ley 7/2022 de residuos, articolo 18.3."
+ ],
+ "sections": [
+  {
+   "id": "bar",
+   "title": "Al bar",
+   "say": [
+    {
+     "id": "kit-cafe-solo",
+     "es": "Un café solo, por favor.",
+     "it": "Un caffè, per favore.",
+     "pron": "un ca-FE SO-lo, por fa-BOR",
+     "nota": "È il nostro caffè espresso. Se chiedi solo «un café», di solito arriva questo. Al bancone gli spagnoli dicono anche «¿Me pones un café solo?»."
+    },
+    {
+     "id": "kit-solo-corto",
+     "es": "Un café solo corto, por favor.",
+     "it": "Un caffè ristretto, per favore.",
+     "pron": "un ca-FE SO-lo COR-to, por fa-BOR",
+     "nota": "«Corto» vuol dire con meno acqua. Il caffè spagnolo è spesso più lungo del nostro."
+    },
+    {
+     "id": "kit-cortado",
+     "es": "Un cortado, por favor.",
+     "it": "Un caffè macchiato, per favore.",
+     "pron": "un cor-TA-do, por fa-BOR",
+     "nota": "Caffè con un goccio di latte. È il caffè più spagnolo che c'è."
+    },
+    {
+     "id": "kit-con-leche",
+     "es": "Un café con leche, por favor.",
+     "it": "Un caffellatte, per favore.",
+     "pron": "un ca-FE con LE-ce, por fa-BOR",
+     "nota": "Caffè con tanto latte caldo, in tazza grande. È la colazione tipica."
+    },
+    {
+     "id": "kit-descafeinado",
+     "es": "Un descafeinado de máquina, por favor.",
+     "it": "Un decaffeinato fatto con la macchina, per favore.",
+     "pron": "un des-ca-fei-NA-do de MA-ki-na, por fa-BOR",
+     "nota": "Senza «de máquina» ti possono portare latte caldo e una bustina di solubile."
+    },
+    {
+     "id": "kit-tostada",
+     "es": "Una tostada con tomate, por favor.",
+     "it": "Una fetta di pane tostato con pomodoro, per favore.",
+     "pron": "U-na tos-TA-da con to-MA-te, por fa-BOR",
+     "nota": "La colazione tipica spagnola, con olio d'oliva."
+    },
+    {
+     "id": "kit-cana",
+     "es": "¿Me pones una caña, por favor?",
+     "it": "Mi dai una birra piccola alla spina, per favore?",
+     "pron": "me PO-nes U-na CA-gna, por fa-BOR",
+     "nota": "La «caña» è la birra piccola alla spina, la più ordinata in Spagna. «¿Me pones…?» è il modo spagnolo di ordinare al bancone."
+    },
+    {
+     "id": "kit-otra",
+     "es": "¿Me pones otra?",
+     "it": "Me ne dai un'altra?",
+     "pron": "me PO-nes O-tra",
+     "nota": "Per il secondo giro, di caffè, birra o altro."
+    },
+    {
+     "id": "kit-que-hay-tapa",
+     "es": "¿Qué hay de tapa?",
+     "it": "Cosa c'è da mangiare come tapa?",
+     "pron": "ke AI de TA-pa",
+     "nota": "La «tapa» è un piccolo assaggio. La «media ración» è mezzo piatto, la «ración» un piatto intero da dividere."
+    },
+    {
+     "id": "kit-me-cobras",
+     "es": "¿Me cobras, por favor?",
+     "it": "Mi fai pagare, per favore?",
+     "pron": "me CO-bras, por fa-BOR",
+     "nota": "Così si chiede di pagare al bancone. Al bar si dà quasi sempre del tu."
+    },
+    {
+     "id": "kit-para-llevar",
+     "es": "Para llevar, por favor.",
+     "it": "Da portare via, per favore.",
+     "pron": "PA-ra ie-BAR, por fa-BOR"
+    }
+   ],
+   "hear": [
+    {
+     "id": "kit-que-te-pongo",
+     "es": "¿Qué te pongo?",
+     "it": "Cosa ti porto?",
+     "pron": "ke te PON-go",
+     "risposta": {
+      "es": "Un café solo, por favor.",
+      "it": "Un caffè, per favore."
+     }
+    },
+    {
+     "id": "kit-algo-mas",
+     "es": "¿Algo más?",
+     "it": "Altro?",
+     "pron": "AL-go MAS",
+     "risposta": {
+      "es": "Nada más, gracias.",
+      "it": "Nient'altro, grazie."
+     }
+    },
+    {
+     "id": "kit-tomar-aqui",
+     "es": "¿Para tomar aquí o para llevar?",
+     "it": "Lo prendi qui o lo porti via?",
+     "pron": "PA-ra to-MAR a-KI o PA-ra ie-BAR",
+     "risposta": {
+      "es": "Para tomar aquí.",
+      "it": "Lo prendo qui."
+     }
+    },
+    {
+     "id": "kit-maquina-sobre",
+     "es": "¿De máquina o de sobre?",
+     "it": "Con la macchina o in bustina?",
+     "pron": "de MA-ki-na o de SO-bre",
+     "risposta": {
+      "es": "De máquina, por favor.",
+      "it": "Con la macchina, per favore."
+     }
+    },
+    {
+     "id": "kit-marchando",
+     "es": "¡Marchando!",
+     "it": "Arriva subito!",
+     "pron": "mar-CIAN-do",
+     "nota": "Lo dice il barista quando prende l'ordine. Non serve rispondere."
+    }
+   ]
+  },
+  {
+   "id": "pagare",
+   "title": "Pagare",
+   "say": [
+    {
+     "id": "kit-pagar-tarjeta",
+     "es": "¿Puedo pagar con tarjeta?",
+     "it": "Posso pagare con la carta?",
+     "pron": "PUE-do pa-GAR con tar-HE-ta",
+     "nota": "In Spagna la carta si usa quasi ovunque, anche per un caffè."
+    },
+    {
+     "id": "kit-efectivo",
+     "es": "En efectivo.",
+     "it": "In contanti.",
+     "pron": "en e-fec-TI-bo",
+     "nota": "I contanti si chiamano «efectivo»."
+    },
+    {
+     "id": "kit-pagar-movil",
+     "es": "¿Puedo pagar con el móvil?",
+     "it": "Posso pagare con il cellulare?",
+     "pron": "PUE-do pa-GAR con el MO-bil"
+    },
+    {
+     "id": "kit-cuanto-es",
+     "es": "¿Cuánto es?",
+     "it": "Quant'è?",
+     "pron": "CUAN-to ES"
+    },
+    {
+     "id": "kit-aqui-tiene",
+     "es": "Aquí tiene.",
+     "it": "Ecco a lei.",
+     "pron": "a-KI TIE-ne",
+     "nota": "Quando porgi i soldi, la carta o un documento."
+    },
+    {
+     "id": "kit-escote",
+     "es": "¿Pagamos a escote?",
+     "it": "Facciamo alla romana?",
+     "pron": "pa-GA-mos a es-CO-te",
+     "nota": "Ognuno paga la sua parte. È un modo di dire che gli spagnoli usano tra amici."
+    },
+    {
+     "id": "kit-invito-yo",
+     "es": "Invito yo.",
+     "it": "Offro io.",
+     "pron": "in-BI-to IO",
+     "nota": "Per offrire il caffè o il giro di birre."
+    }
+   ],
+   "hear": [
+    {
+     "id": "kit-efectivo-tarjeta",
+     "es": "¿Efectivo o tarjeta?",
+     "it": "Contanti o carta?",
+     "pron": "e-fec-TI-bo o tar-HE-ta",
+     "risposta": {
+      "es": "Con tarjeta.",
+      "it": "Con la carta."
+     }
+    },
+    {
+     "id": "kit-tique",
+     "es": "¿Quieres el tique?",
+     "it": "Vuoi lo scontrino?",
+     "pron": "KIE-res el TI-ke",
+     "nota": "Lo trovi scritto anche «ticket».",
+     "risposta": {
+      "es": "No, gracias.",
+      "it": "No, grazie."
+     }
+    }
+   ]
+  },
+  {
+   "id": "spesa",
+   "title": "Al supermercato",
+   "say": [
+    {
+     "id": "kit-donde-leche",
+     "es": "Perdone, ¿dónde está la leche?",
+     "it": "Scusi, dov'è il latte?",
+     "pron": "per-DO-ne, DON-de es-TA la LE-ce",
+     "nota": "Al posto di «la leche» metti quello che cerchi: «el pan» (il pane), «el agua» (l'acqua), «la fruta» (la frutta)."
+    },
+    {
+     "id": "kit-esto",
+     "es": "Esto, por favor.",
+     "it": "Questo, per favore.",
+     "pron": "ES-to, por fa-BOR",
+     "nota": "Indicando con il dito, al banco della carne, del formaggio o dei dolci."
+    },
+    {
+     "id": "kit-bolsa",
+     "es": "Una bolsa, por favor.",
+     "it": "Una busta, per favore.",
+     "pron": "U-na BOL-sa, por fa-BOR",
+     "nota": "Le buste si pagano pochi centesimi."
+    }
+   ],
+   "hear": [
+    {
+     "id": "kit-quieres-bolsa",
+     "es": "¿Quieres bolsa?",
+     "it": "Vuoi la busta?",
+     "pron": "KIE-res BOL-sa",
+     "risposta": {
+      "es": "No, gracias.",
+      "it": "No, grazie."
+     }
+    }
+   ]
+  },
+  {
+   "id": "muoversi",
+   "title": "Metro e taxi",
+   "say": [
+    {
+     "id": "kit-donde-metro",
+     "es": "Perdone, ¿dónde está el metro?",
+     "it": "Scusi, dov'è la metro?",
+     "pron": "per-DO-ne, DON-de es-TA el ME-tro",
+     "nota": "In spagnolo «el metro» è maschile."
+    },
+    {
+     "id": "kit-linea-centro",
+     "es": "¿Qué línea va al centro?",
+     "it": "Quale linea va in centro?",
+     "pron": "ke LI-ne-a BA al THEN-tro",
+     "nota": "Al posto di «al centro» metti dove vuoi andare: «a la estación» (alla stazione), «al aeropuerto» (all'aeroporto)."
+    },
+    {
+     "id": "kit-aeropuerto",
+     "es": "Al aeropuerto, por favor.",
+     "it": "All'aeroporto, per favore.",
+     "pron": "al a-e-ro-PUER-to, por fa-BOR",
+     "nota": "Al tassista basta questo."
+    },
+    {
+     "id": "kit-direccion",
+     "es": "A esta dirección, por favor.",
+     "it": "A questo indirizzo, per favore.",
+     "pron": "a ES-ta di-rec-THION, por fa-BOR",
+     "nota": "Mentre mostri l'indirizzo sul telefono."
+    }
+   ],
+   "hear": [
+    {
+     "id": "kit-adonde-vamos",
+     "es": "¿Adónde vamos?",
+     "it": "Dove andiamo?",
+     "pron": "a-DON-de BA-mos",
+     "risposta": {
+      "es": "Al aeropuerto, por favor.",
+      "it": "All'aeroporto, per favore."
+     }
+    }
+   ]
+  },
+  {
+   "id": "hotel",
+   "title": "In hotel",
+   "say": [
+    {
+     "id": "kit-reserva",
+     "es": "Tengo una reserva.",
+     "it": "Ho una prenotazione.",
+     "pron": "TEN-go U-na re-SER-ba",
+     "nota": "Poi dici il tuo nome o mostri il documento."
+    },
+    {
+     "id": "kit-desayuno",
+     "es": "¿A qué hora es el desayuno?",
+     "it": "A che ora è la colazione?",
+     "pron": "a ke O-ra es el de-sa-IU-no"
+    },
+    {
+     "id": "kit-wifi",
+     "es": "¿Cuál es la contraseña del wifi?",
+     "it": "Qual è la password del wifi?",
+     "pron": "CUAL es la con-tra-SE-gna del UI-fi"
+    }
+   ],
+   "hear": [
+    {
+     "id": "kit-documentacion",
+     "es": "¿Me deja su documentación, por favor?",
+     "it": "Mi dà un documento, per favore?",
+     "pron": "me DE-ha su do-cu-men-ta-THION",
+     "risposta": {
+      "es": "Sí, aquí tiene.",
+      "it": "Sì, ecco a lei."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ristorante",
+   "title": "Al ristorante",
+   "say": [
+    {
+     "id": "kit-mesa-uno",
+     "es": "Una mesa para uno, por favor.",
+     "it": "Un tavolo per una persona, per favore.",
+     "pron": "U-na ME-sa PA-ra U-no, por fa-BOR",
+     "nota": "Per due persone: «para dos»."
+    },
+    {
+     "id": "kit-menu-dia",
+     "es": "¿Tienen menú del día?",
+     "it": "Avete il menù del giorno?",
+     "pron": "TIE-nen me-NU del DI-a",
+     "nota": "A pranzo, nei giorni feriali, molti locali hanno il «menú del día» a prezzo fisso: primo, secondo, pane, bevanda e dolce o caffè."
+    },
+    {
+     "id": "kit-recomienda",
+     "es": "¿Qué me recomienda?",
+     "it": "Cosa mi consiglia?",
+     "pron": "ke me re-co-MIEN-da"
+    },
+    {
+     "id": "kit-agua-grifo",
+     "es": "Agua del grifo, por favor.",
+     "it": "Acqua del rubinetto, per favore.",
+     "pron": "A-gua del GRI-fo, por fa-BOR",
+     "nota": "Se consumi qualcosa, per legge l'acqua del rubinetto è gratis (dal 2022)."
+    },
+    {
+     "id": "kit-cuenta",
+     "es": "La cuenta, por favor.",
+     "it": "Il conto, per favore.",
+     "pron": "la CUEN-ta, por fa-BOR",
+     "nota": "Il conto si chiede al tavolo e te lo portano lì. In Spagna alzarsi per andare a pagare alla cassa, in certi ristoranti, sembra un segnale di fretta o che qualcosa non va."
+    }
+   ],
+   "hear": [
+    {
+     "id": "kit-que-vas-a-tomar",
+     "es": "¿Qué vas a tomar?",
+     "it": "Cosa prendi?",
+     "pron": "ke BAS a to-MAR",
+     "risposta": {
+      "es": "Para mí, el menú del día.",
+      "it": "Per me, il menù del giorno."
+     }
+    },
+    {
+     "id": "kit-de-beber",
+     "es": "¿Y de beber?",
+     "it": "E da bere?",
+     "pron": "i de be-BER",
+     "risposta": {
+      "es": "Agua del grifo, por favor.",
+      "it": "Acqua del rubinetto, per favore."
+     }
+    },
+    {
+     "id": "kit-postre-cafe",
+     "es": "¿Postre o café?",
+     "it": "Dolce o caffè?",
+     "pron": "POS-tre o ca-FE",
+     "risposta": {
+      "es": "Un café solo, por favor.",
+      "it": "Un caffè, per favore."
+     }
+    }
+   ]
+  },
+  {
+   "id": "aiuto",
+   "title": "Se non capisci",
+   "say": [
+    {
+     "id": "kit-no-hablo-bien",
+     "es": "Perdone, no hablo bien español.",
+     "it": "Scusi, non parlo bene spagnolo.",
+     "pron": "per-DO-ne, no A-blo BIEN es-pa-GNOL"
+    },
+    {
+     "id": "kit-despacio",
+     "es": "¿Puede hablar más despacio, por favor?",
+     "it": "Può parlare più piano, per favore?",
+     "pron": "PUE-de a-BLAR MAS des-PA-thio, por fa-BOR"
+    },
+    {
+     "id": "kit-repetir",
+     "es": "¿Puede repetir, por favor?",
+     "it": "Può ripetere, per favore?",
+     "pron": "PUE-de re-pe-TIR, por fa-BOR"
+    },
+    {
+     "id": "kit-no-entiendo",
+     "es": "No entiendo.",
+     "it": "Non capisco.",
+     "pron": "no en-TIEN-do"
+    },
+    {
+     "id": "kit-bano",
+     "es": "¿Dónde está el baño?",
+     "it": "Dov'è il bagno?",
+     "pron": "DON-de es-TA el BA-gno",
+     "nota": "Sui cartelli trovi «Aseos» o «Servicios»."
+    }
+   ]
+  }
+ ],
+ "traps": {
+  "title": "Attenzione, italiani",
+  "intro": "Parole che sembrano italiane ma vogliono dire altro. A tavola fanno sorridere i camerieri.",
+  "items": [
+   {
+    "id": "kit-mantequilla",
+    "es": "mantequilla",
+    "it": "burro",
+    "nota": "«Burro», in spagnolo, è l'asino."
+   },
+   {
+    "id": "kit-aceite",
+    "es": "aceite",
+    "it": "olio",
+    "nota": "L'aceto si chiama «vinagre»."
+   },
+   {
+    "id": "kit-vinagre",
+    "es": "vinagre",
+    "it": "aceto",
+    "nota": "Olio e aceto: «aceite y vinagre»."
+   },
+   {
+    "id": "kit-vaso",
+    "es": "un vaso de agua",
+    "it": "un bicchiere d'acqua",
+    "nota": "«Vaso» è il bicchiere. Il vaso dei fiori è la «maceta»."
+   },
+   {
+    "id": "kit-taza",
+    "es": "una taza",
+    "it": "una tazza",
+    "nota": "Non è una tassa."
+   },
+   {
+    "id": "kit-carta",
+    "es": "la carta",
+    "it": "il menù",
+    "nota": "«¿Me trae la carta, por favor?»: mi porta il menù, per favore?"
+   },
+   {
+    "id": "kit-gambas",
+    "es": "gambas",
+    "it": "gamberi",
+    "nota": "La gamba della persona si dice «pierna»."
+   },
+   {
+    "id": "kit-propina",
+    "es": "la propina",
+    "it": "la mancia",
+    "nota": "Non è obbligatoria."
+   }
+  ]
+ }
+}

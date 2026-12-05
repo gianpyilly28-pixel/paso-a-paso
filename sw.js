@@ -1,0 +1,88 @@
+// Service worker: l'app funziona anche senza rete.
+// Strategia: risposta subito dalla copia salvata, aggiornamento in sottofondo.
+// Le lezioni nuove compaiono alla seconda apertura dopo l'aggiornamento.
+// Alla prima apertura salva anche tutte le registrazioni (audio/index.json): così l'ascolto va anche in auto, senza rete.
+// A ogni rilascio si cambia CACHE.
+
+const CACHE = 'paso-a-paso-0.3.2';
+const CORE = [
+  './',
+  'index.html',
+  'css/app.css',
+  'js/app.js',
+  'js/util.js',
+  'js/check.js',
+  'js/store.js',
+  'js/speech.js',
+  'js/audio.js',
+  'js/sfx.js',
+  'js/icons.js',
+  'js/srs.js',
+  'js/lesson.js',
+  'fonts/bricolage-latin.woff2',
+  'fonts/atkinson-latin.woff2',
+  'audio/index.json',
+  'vendor/ts-fsrs-5.4.2.umd.js',
+  'manifest.webmanifest',
+  'icons/icon.svg',
+  'icons/icon-192.png',
+  'icons/apple-touch-icon.png',
+  'content/course.json',
+  'content/finestrine.json',
+  'content/kit_viaggiatore.json',
+];
+
+async function cacheAudio(cache) {
+  try {
+    const res = await fetch('audio/index.json', { cache: 'no-cache' });
+    const index = await res.json();
+    const files = new Set();
+    Object.values(index).forEach((slots) => Object.values(slots).forEach((list) => list.forEach((f) => files.add('audio/clips/' + f))));
+    const missing = [];
+    for (const f of files) if (!(await cache.match(f))) missing.push(f);
+    // a gruppi, per non intasare la rete del telefono
+    for (let i = 0; i < missing.length; i += 20) await cache.addAll(missing.slice(i, i + 20));
+  } catch {
+    /* senza rete: le registrazioni arriveranno alla prossima apertura */
+  }
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then(async (c) => {
+        await c.addAll(CORE);
+        await cacheAudio(c);
+      })
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(
+    caches.open(CACHE).then(async (cache) => {
+      const cached = await cache.match(req, { ignoreSearch: true });
+      const network = fetch(req)
+        .then((res) => {
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
+    }),
+  );
+});

@@ -1,0 +1,207 @@
+{
+  "id": "a1-00b-leggere",
+  "level": "A1",
+  "unit": "a1-u0",
+  "title": "Leggere lo spagnolo (2)",
+  "subtitle": "C, Z, QU, G, J e l'accento",
+  "goal": "Alla fine sai leggere qualsiasi parola spagnola, anche senza conoscerla.",
+  "minutes": 15,
+  "pcic": ["Pronunciación y prosodia · A1", "Ortografía · A1: correspondencia entre letras y sonidos, acentuación gráfica, signos de interrogación y exclamación"],
+  "vocab": [
+    {"id": "cafe", "es": "café", "it": "caffè", "note": "L'accento scritto dice dove va la voce: ca-FÉ."},
+    {"id": "gracias", "es": "gracias", "it": "grazie", "note": "La C di «gracias» si dice con la lingua tra i denti."},
+    {"id": "cena", "es": "cena", "it": "cena", "note": "C con la lingua tra i denti, mai come la C italiana."},
+    {"id": "cerveza", "es": "cerveza", "it": "birra", "note": "C e Z con la lingua tra i denti."},
+    {"id": "zapato", "es": "zapato", "it": "scarpa", "note": "Z con la lingua tra i denti."},
+    {"id": "plaza", "es": "plaza", "it": "piazza", "note": "Z con la lingua tra i denti."},
+    {"id": "queso", "es": "queso", "it": "formaggio", "note": "«keso»: la U non si legge."},
+    {"id": "aqui", "es": "aquí", "it": "qui", "note": "«akí», con la voce sulla Í."},
+    {"id": "que", "es": "¿qué?", "it": "che cosa?", "note": "«ké». Nelle domande porta l'accento."},
+    {"id": "gente", "es": "gente", "it": "gente", "note": "G davanti a E e I: soffio in gola."},
+    {"id": "trabajo", "es": "trabajo", "it": "lavoro", "note": "J: soffio in gola. La voce va su BA: tra-BA-jo."},
+    {"id": "jamon", "es": "jamón", "it": "prosciutto crudo", "note": "J con il soffio, voce sulla Ó."},
+    {"id": "hijo", "es": "hijo / hija", "it": "figlio / figlia", "note": "La H non si legge, la J sì: soffio in gola."},
+    {"id": "guitarra", "es": "guitarra", "it": "chitarra", "note": "«ghitarra»: la U non si legge."},
+    {"id": "amigo", "es": "amigo / amiga", "it": "amico / amica", "note": "G come in «gatto»."},
+    {"id": "peluqueria", "es": "peluquería", "it": "parrucchiere (il salone)", "note": "«pelukería», voce sulla Í."},
+    {"id": "musica", "es": "música", "it": "musica", "note": "Voce sulla Ú: MÚ-si-ca."},
+    {"id": "valencia", "es": "Valencia", "it": "Valencia", "note": "B morbida e C con la lingua tra i denti."}
+  ],
+  "screens": [
+    {
+      "phase": "leggi", "type": "read",
+      "title": "Lettere che cambiano suono",
+      "intro": "Oggi impari le ultime regole: dopo saprai leggere **qualsiasi parola spagnola**. Leggi queste parole come ti viene, poi toccale per scoprire come si leggono davvero.",
+      "lines": [
+        {"es": "gracias", "it": "grazie", "hint": "la C con la lingua tra i denti"},
+        {"es": "queso", "it": "formaggio", "hint": "si legge «keso»"},
+        {"es": "gente", "it": "gente", "hint": "la G con un soffio in gola"},
+        {"es": "trabajo", "it": "lavoro", "hint": "la J con un soffio in gola"},
+        {"es": "guitarra", "it": "chitarra", "hint": "si legge «ghitarra»"},
+        {"es": "café", "it": "caffè", "hint": "la voce va sulla É"},
+        {"es": "Valencia", "it": "Valencia", "hint": "B morbida e C con la lingua tra i denti"}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "La C ha due suoni",
+      "blocks": [
+        {"kind": "text", "text": "**C** davanti a **A, O, U** si legge **K**, come nell'italiano «casa»."},
+        {"kind": "examples", "items": [
+          {"es": "casa", "it": "casa", "hint": "«casa»"},
+          {"es": "cosa", "it": "cosa", "hint": "«cosa»"},
+          {"es": "cuatro", "it": "quattro", "hint": "«kuatro»"}
+        ]},
+        {"kind": "text", "text": "**QU** davanti a **E, I** si legge **K**: la **U non si sente**."},
+        {"kind": "examples", "items": [
+          {"es": "queso", "it": "formaggio", "hint": "«keso»"},
+          {"es": "aquí", "it": "qui", "hint": "«akí»"},
+          {"es": "¿qué?", "it": "che cosa?", "hint": "«ké»"}
+        ]}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "C + E, I e la Z: lingua tra i denti",
+      "blocks": [
+        {"kind": "text", "text": "**C** davanti a **E, I**, e la **Z** sempre, si dicono con la **punta della lingua tra i denti**: è come una S detta «con la lisca»."},
+        {"kind": "examples", "items": [
+          {"es": "gracias", "it": "grazie"},
+          {"es": "cena", "it": "cena"},
+          {"es": "cerveza", "it": "birra"},
+          {"es": "zapato", "it": "scarpa"},
+          {"es": "plaza", "it": "piazza"},
+          {"es": "Valencia", "it": "Valencia"}
+        ]},
+        {"kind": "trap", "text": "In spagnolo «cena» **non** si legge come la «cena» italiana: la C va detta con la lingua tra i denti."},
+        {"kind": "tip", "text": "In Andalusia, alle Canarie e in America Latina questo suono si dice come una S normale, e ti capiranno comunque. A Valencia, di solito, si usa la lingua tra i denti."}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "La G: dura o soffiata",
+      "blocks": [
+        {"kind": "text", "text": "**G** davanti a **A, O, U** è dura, come in «gatto»."},
+        {"kind": "examples", "items": [
+          {"es": "gato", "it": "gatto"},
+          {"es": "amigo", "it": "amico"},
+          {"es": "gusto", "it": "piacere, gusto"}
+        ]},
+        {"kind": "text", "text": "**G** davanti a **E, I** diventa un **soffio in gola**, uguale alla J."},
+        {"kind": "examples", "items": [
+          {"es": "gente", "it": "gente"},
+          {"es": "girasol", "it": "girasole"}
+        ]},
+        {"kind": "text", "text": "In **GUE** e **GUI** la **U non si sente** e la G resta dura."},
+        {"kind": "examples", "items": [
+          {"es": "guitarra", "it": "chitarra", "hint": "«ghitarra»"},
+          {"es": "Miguel", "it": "Michele", "hint": "«Mighel»"}
+        ]}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "La J: il soffio in gola",
+      "blocks": [
+        {"kind": "text", "text": "La **J** è sempre un **soffio ruvido in fondo alla gola**, come quando ci si schiarisce la voce, ma leggero. In italiano non esiste: ascoltalo bene e imitalo."},
+        {"kind": "examples", "items": [
+          {"es": "jamón", "it": "prosciutto crudo"},
+          {"es": "trabajo", "it": "lavoro"},
+          {"es": "hijo", "it": "figlio", "hint": "la H è muta, la J si soffia"},
+          {"es": "ojo", "it": "occhio"}
+        ]}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "Dove va la voce",
+      "blocks": [
+        {"kind": "text", "text": "Se vedi l'**accento scritto** (á é í ó ú), la voce va lì."},
+        {"kind": "examples", "items": [
+          {"es": "música", "it": "musica", "hint": "MÚ-si-ca"},
+          {"es": "café", "it": "caffè", "hint": "ca-FÉ"},
+          {"es": "aquí", "it": "qui", "hint": "a-QUÍ"}
+        ]},
+        {"kind": "text", "text": "Se l'accento scritto **non c'è**: quando la parola finisce in **vocale, N o S**, la voce va sulla **penultima** sillaba. Quando finisce con **un'altra consonante**, va sull'**ultima**."},
+        {"kind": "examples", "items": [
+          {"es": "casa", "it": "casa", "hint": "CA-sa"},
+          {"es": "trabajo", "it": "lavoro", "hint": "tra-BA-jo"},
+          {"es": "hablar", "it": "parlare", "hint": "ha-BLAR"},
+          {"es": "Madrid", "it": "Madrid", "hint": "ma-DRID"}
+        ]}
+      ]
+    },
+    {
+      "phase": "capisci", "type": "explain",
+      "title": "I punti capovolti ¿ ¡",
+      "blocks": [
+        {"kind": "text", "text": "In spagnolo domande ed esclamazioni si **aprono** con il punto capovolto e si **chiudono** con quello normale."},
+        {"kind": "examples", "items": [
+          {"es": "¿Qué tal?", "it": "Come va?"},
+          {"es": "¡Hola!", "it": "Ciao!"},
+          {"es": "¿Qué?", "it": "Che cosa?"}
+        ]},
+        {"kind": "tip", "text": "Il punto capovolto ti avvisa subito che stai leggendo una domanda: alza il tono della voce fin dall'inizio."}
+      ]
+    },
+    {
+      "phase": "ascolta", "type": "read",
+      "title": "Ascolta e segui con gli occhi",
+      "intro": "Premi ▶ su ogni parola e guarda come è scritta mentre la ascolti. Fai attenzione alla lingua tra i denti e al soffio in gola.",
+      "needsAudio": true,
+      "lines": [
+        {"es": "gracias", "it": "grazie"},
+        {"es": "queso", "it": "formaggio"},
+        {"es": "gente", "it": "gente"},
+        {"es": "trabajo", "it": "lavoro"},
+        {"es": "guitarra", "it": "chitarra"},
+        {"es": "jamón", "it": "prosciutto crudo"},
+        {"es": "Valencia", "it": "Valencia"}
+      ]
+    },
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "gracias", "options": ["gracias", "guitarra", "gente"], "answer": "gracias"},
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "queso", "options": ["queso", "aquí", "jamón"], "answer": "queso"},
+    {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "trabajo", "options": ["trabajo", "Valencia", "música"], "answer": "trabajo"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si legge la C di questa parola?", "es": "cena", "options": ["con la lingua tra i denti, come una S con la lisca", "come la C italiana di «cena»", "come una K"], "answer": "con la lingua tra i denti, come una S con la lisca"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "queso", "options": ["«keso»: la U non si sente", "«kueso»", "«quezo»"], "answer": "«keso»: la U non si sente"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si legge la G di questa parola?", "es": "gente", "options": ["con un soffio in gola, come la J", "come la G di «gelato»", "come la G di «gatto»"], "answer": "con un soffio in gola, come la J"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "guitarra", "options": ["«ghitarra»", "«guitarra», con la U", "«giutarra»"], "answer": "«ghitarra»"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Dove va la voce?", "es": "música", "options": ["MÚ-si-ca", "mu-SÍ-ca", "mu-si-CA"], "answer": "MÚ-si-ca", "explain": "C'è l'accento scritto sulla Ú: la voce va lì."},
+    {"phase": "scrivi", "type": "choose", "prompt": "Dove va la voce? Non c'è accento scritto e la parola finisce in vocale.", "es": "trabajo", "options": ["tra-BA-jo", "TRA-ba-jo", "tra-ba-JO"], "answer": "tra-BA-jo"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Dove va la voce? La parola finisce con una consonante che non è N o S.", "es": "hablar", "options": ["ha-BLAR", "HA-blar"], "answer": "ha-BLAR"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Come si scrive «Che cosa?» in spagnolo?", "options": ["¿Qué?", "Qué?", "¿Que?"], "answer": "¿Qué?", "explain": "Si apre con **¿** e, nelle domande, **qué** porta l'accento."},
+    {"phase": "scrivi", "type": "match", "prompt": "Abbina lo spagnolo all'italiano", "pairs": [["queso", "formaggio"], ["gracias", "grazie"], ["trabajo", "lavoro"], ["aquí", "qui"], ["cerveza", "birra"]]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "grazie", "answers": ["gracias"]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "formaggio", "answers": ["queso"]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "lavoro", "answers": ["trabajo"]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "qui", "answers": ["aquí"], "explain": "Ricorda l'accento: **aquí**."},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la parola", "es": "jamón", "it": "prosciutto crudo"},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la parola", "es": "queso", "it": "formaggio"},
+    {"phase": "scrivi", "type": "fill", "prompt": "Scrivi le due lettere che mancano", "text": "¿___é tal?", "answers": ["Qu"], "near": [{"answers": ["Ch"], "msg": "In spagnolo **ch** si legge come in «ciao». Il suono K davanti alla E si scrive **qu**: «¿Qué tal?»."}, {"answers": ["K", "C", "Q"], "msg": "Il suono K davanti alla E si scrive **qu**: «¿Qué tal?». La U non si legge."}], "it": "Come va?", "hint": "Il suono K davanti alla E."},
+    {"phase": "scrivi", "type": "order", "prompt": "Metti le parole in ordine", "it": "Ciao, amico! Come va?", "answer": "¡Hola, amigo! ¿Qué tal?", "extra": ["queso"]},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Prosciutto e formaggio.", "answers": ["Jamón y queso."], "explain": "**y** vuol dire «e». Ricorda l'accento: **jamón**."},
+    {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Come va, Miguel?", "answers": ["¿Qué tal, Miguel?"], "explain": "La domanda si apre con **¿** e **qué** ha l'accento."},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "¡Gracias, Miguel!", "it": "Grazie, Miguel!"},
+    {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "Mucho trabajo.", "it": "Tanto lavoro."},
+    {"phase": "parla", "type": "speak", "es": "¡Gracias!", "it": "Grazie!"},
+    {"phase": "parla", "type": "speak", "es": "Valencia", "it": "Valencia"},
+    {"phase": "parla", "type": "speak", "es": "trabajo", "it": "lavoro"},
+    {"phase": "parla", "type": "speak", "es": "peluquería", "it": "parrucchiere (il salone)"},
+    {"phase": "quiz", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "cerveza", "options": ["cerveza", "Valencia", "plaza"], "answer": "cerveza"},
+    {"phase": "quiz", "type": "choose", "prompt": "Come si legge la G di questa parola?", "es": "gato", "options": ["dura, come in «gatto»", "con un soffio in gola", "come la G di «gelato»"], "answer": "dura, come in «gatto»"},
+    {"phase": "quiz", "type": "choose", "prompt": "Dove va la voce?", "es": "café", "options": ["ca-FÉ", "CA-fe"], "answer": "ca-FÉ", "explain": "C'è l'accento scritto sulla É: la voce va lì."},
+    {"phase": "quiz", "type": "choose", "prompt": "Quale domanda è scritta giusta?", "options": ["¿Qué tal?", "Qué tal?", "¿Que tal?"], "answer": "¿Qué tal?", "explain": "Si apre con **¿** e **qué** ha l'accento."},
+    {"phase": "quiz", "type": "match", "prompt": "Abbina lo spagnolo all'italiano", "pairs": [["jamón", "prosciutto crudo"], ["hijo", "figlio"], ["plaza", "piazza"], ["amigo", "amico"], ["café", "caffè"]]},
+    {"phase": "quiz", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "birra", "answers": ["cerveza"]},
+    {"phase": "quiz", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Grazie!", "answers": ["¡Gracias!"]},
+    {"phase": "quiz", "type": "fill", "prompt": "Scrivi la lettera che manca", "text": "tra___ajo", "answers": ["b"], "near": [{"answers": ["v"], "msg": "Suona giusto, ma «trabajo» si scrive con la **b**."}], "it": "lavoro", "hint": "B o V? Si sentono uguali: qui conta la memoria degli occhi."},
+    {"phase": "quiz", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "¿Qué tal, amigo?", "it": "Come va, amico?"},
+    {
+      "phase": "finestrina", "type": "window",
+      "phrases": [
+        {"id": "fin-que-guay", "es": "¡Qué guay!", "it": "Che bello! / Che forte!", "uso": "Per mostrare entusiasmo. Si usa tantissimo, soprattutto tra amici.", "registro": "informale", "esempio": {"es": "—Mañana vamos a la playa. —¡Qué guay!", "it": "—Domani andiamo in spiaggia. —Che bello!"}, "nota": "Si legge «ké guai»."},
+        {"id": "fin-guapo", "es": "¡Hola, guapa! / ¡Hola, guapo!", "it": "Ciao, bella! / Ciao, bello!", "uso": "Nei negozi, al mercato e al bar, in tono affettuoso: non è un complimento serio.", "registro": "informale", "esempio": {"es": "—¡Hola, guapa! ¿Qué te pongo?", "it": "—Ciao, bella! Cosa ti do?"}, "nota": "Si legge «guapa», con la U che si sente: GUA non è GUE."}
+      ]
+    }
+  ]
+}

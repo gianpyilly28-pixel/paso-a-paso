@@ -1,0 +1,38 @@
+# Paso a paso
+
+Spagnolo da zero per italiani, un passo alla volta. Si apre dal telefono, senza account e senza pubblicità.
+
+**Apri l'app:** https://gianpyilly28-pixel.github.io/paso-a-paso/
+
+## Metterla sul telefono
+
+- **iPhone:** apri il link con Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Da lì in poi usa sempre l'icona, perché Safari e l'icona tengono i progressi separati.
+- **Android:** apri il link con Chrome, tocca il menu ⋮ e poi «Installa app» oppure «Aggiungi a schermata Home».
+
+Dopo la prima apertura funziona anche senza internet.
+
+## Cosa c'è
+
+- Tre lezioni per cominciare: leggere lo spagnolo e i primi saluti. Ogni lezione si fa in quest'ordine: leggi, capisci, ascolta, scrivi, parla, e alla fine c'è un quiz.
+- Le spiegazioni sono in italiano, pensate per chi parte da zero.
+- Le frasi sono registrate con voci di Spagna e si possono ascoltare a velocità normale o lenta.
+- Le parole imparate tornano nel ripasso al momento giusto, prima che si dimentichino.
+- La lezione si può riprendere da dove la si è lasciata, ripetere, oppure rifare solo con gli esercizi sbagliati.
+- Il **Kit del viaggiatore** raccoglie 51 frasi pronte per il bar, per pagare, al supermercato, in metro e in taxi, in hotel e al ristorante, più 8 falsi amici da evitare a tavola.
+- Sullo stesso telefono possono studiare più persone, ognuna con i suoi progressi.
+
+Le frasi con il nome di chi studia sono registrate solo per alcuni nomi. Per gli altri le legge la voce spagnola del telefono, se c'è.
+
+## I tuoi dati
+
+I progressi restano sul tuo telefono. L'app non ha account e non manda dati a nessuno.
+
+## Crediti
+
+- Voci: voci sintetiche di Microsoft Edge (spagnolo di Spagna), generate con [edge-tts](https://github.com/rany2/edge-tts).
+- Ripasso: [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs), licenza MIT.
+- Caratteri: Bricolage Grotesque e Atkinson Hyperlegible, licenza SIL Open Font License 1.1 (i testi delle licenze sono nella cartella `fonts`).
+
+## Licenza
+
+Il codice e le lezioni sono rilasciati con licenza MIT (file `LICENSE`).
