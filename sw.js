@@ -4,7 +4,7 @@
 // Alla prima apertura salva anche tutte le registrazioni (audio/index.json): così l'ascolto va anche in auto, senza rete.
 // A ogni rilascio si cambia CACHE.
 
-const CACHE = 'paso-a-paso-0.3.2';
+const CACHE = 'paso-a-paso-0.3.3';
 const CORE = [
   './',
   'index.html',
@@ -32,6 +32,18 @@ const CORE = [
   'content/kit_viaggiatore.json',
 ];
 
+// Le lezioni si salvano subito, alla prima apertura: chi apre l'app a casa la deve poter usare in metro.
+// Una lezione elencata ma non ancora scritta dà errore: si salta e si va avanti.
+async function cacheLessons(cache) {
+  try {
+    const course = await (await fetch('content/course.json', { cache: 'no-cache' })).json();
+    const ids = course.levels.flatMap((l) => l.units.flatMap((u) => u.lessons || []));
+    await Promise.all(ids.map((id) => cache.add(`content/lessons/${id}.json`).catch(() => {})));
+  } catch {
+    /* senza rete: le lezioni arriveranno alla prossima apertura */
+  }
+}
+
 async function cacheAudio(cache) {
   try {
     const res = await fetch('audio/index.json', { cache: 'no-cache' });
@@ -53,6 +65,7 @@ self.addEventListener('install', (event) => {
       .open(CACHE)
       .then(async (c) => {
         await c.addAll(CORE);
+        await cacheLessons(c);
         await cacheAudio(c);
       })
       .then(() => self.skipWaiting()),
