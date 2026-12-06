@@ -608,6 +608,57 @@ const RENDER = {
     );
   },
 
+  /** L'alfabeto: una tessera per lettera. Si tocca e si sente il nome; «Ascolta tutto» le dice in fila. */
+  alphabet(s, api) {
+    const { T } = api;
+    let stopAll = false;
+    const tiles = s.letters.map((x) => {
+      const cls = ['abc-tile', x.es === 'eñe' ? 'only-es' : '', x.hint ? 'watch' : ''].filter(Boolean).join(' ');
+      const b = h(
+        'button',
+        { type: 'button', class: cls, 'aria-label': `${x.l}: ${x.es}${x.hint ? ', ' + T(x.hint) : ''}`, dataset: { letter: x.l } },
+        h('span', { class: 'abc-l', 'aria-hidden': 'true' }, x.l, h('span', { class: 'abc-low' }, x.l.toLocaleLowerCase('es'))),
+        h('span', { class: 'abc-name', lang: 'es', 'aria-hidden': 'true' }, x.es),
+        x.hint ? h('span', { class: 'abc-hint', 'aria-hidden': 'true' }, T(x.hint)) : null,
+      );
+      b.addEventListener('click', async () => {
+        audio.unlock();
+        stopAll = true;
+        tiles.forEach((t) => t.classList.toggle('now', t === b));
+        await audio.say(x.es, { who: whoFor(x.es) });
+        b.classList.remove('now');
+      });
+      return b;
+    });
+    let playAll = null;
+    if (s.letters.every((x) => audio.canSay(x.es))) {
+      playAll = h('button', { type: 'button', class: 'btn small primary-soft', 'data-action': 'play-all' }, icon('speaker'), 'Ascolta tutto');
+      playAll.addEventListener('click', async () => {
+        audio.unlock();
+        stopAll = false;
+        playAll.disabled = true;
+        for (let i = 0; i < s.letters.length && !stopAll; i++) {
+          tiles.forEach((t, j) => t.classList.toggle('now', j === i));
+          tiles[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          const ok = await audio.say(s.letters[i].es, { who: whoFor(s.letters[i].es) });
+          if (!ok) break;
+          await new Promise((r) => setTimeout(r, 300));
+        }
+        tiles.forEach((t) => t.classList.remove('now'));
+        playAll.disabled = false;
+      });
+    }
+    return h(
+      'section',
+      { class: 'screen alphabet' },
+      h('h2', {}, T(s.title)),
+      s.intro ? h('p', { class: 'intro' }, rich(T(s.intro))) : null,
+      playAll ? h('div', { class: 'tools' }, playAll) : null,
+      h('div', { class: 'abc-grid' }, tiles),
+      s.note ? h('div', { class: 'box tip' }, h('strong', { class: 'box-label' }, 'Da sapere'), h('p', {}, rich(T(s.note)))) : null,
+    );
+  },
+
   explain(s, api) {
     const { T } = api;
     const blocks = s.blocks.map((b) => {
@@ -901,7 +952,9 @@ const RENDER = {
         const r = checkAnswer(input.value, answers);
         const result = r.result === 'empty' ? 'wrong' : r.result;
         const near = result === 'wrong' ? nearMiss(s, T, input.value) : null;
-        return { result, correct: es + (s.it ? ` (${T(s.it)})` : ''), say: es, who, given: input.value.trim(), near, title: near ? 'Quasi!' : undefined };
+        // Con «answers» si scrive altro da quello che si sente (lettere dettate → la parola): la correzione dà la parola.
+        const correct = s.answers ? `${answers[0]} (${es})` : es + (s.it ? ` (${T(s.it)})` : '');
+        return { result, correct, say: es, who, given: input.value.trim(), near, title: near ? 'Quasi!' : undefined };
       },
       (res) => {
         input.disabled = true;
@@ -919,7 +972,8 @@ const RENDER = {
     const es = T(s.es);
     const result = h('div', { class: 'speak-result', role: 'status' });
     let mic = null;
-    if (speech.hasASR()) {
+    // mic: false quando il riconoscimento vocale non servirebbe (un nome detto lettera per lettera lo capisce male)
+    if (speech.hasASR() && s.mic !== false) {
       mic = h('button', { type: 'button', class: 'btn mic' }, icon('mic'), 'Parla');
       mic.addEventListener('click', async () => {
         audio.stop();
@@ -950,9 +1004,10 @@ const RENDER = {
     return h(
       'section',
       { class: 'screen speak' },
-      h('h2', {}, 'Leggi ad alta voce'),
+      h('h2', {}, s.title ? T(s.title) : 'Leggi ad alta voce'),
       h('div', { class: 'big-es' }, h('span', {}, es)),
       h('p', { class: 'meaning' }, h('span', { class: 'meaning-lbl' }, 'Vuol dire'), T(s.it)),
+      s.note ? h('div', { class: 'box culture' }, h('strong', { class: 'box-label' }, 'Vita in Spagna'), h('p', {}, rich(T(s.note)))) : null,
       h('div', { class: 'listen-btns' }, can ? sayBtn(es, { label: 'Modello', who: 'me' }) : null, can ? sayBtn(es, { slow: true, label: 'Piano', who: 'me' }) : null, mic),
       h('p', { class: 'muted small' }, mic ? 'Il microfono è un aiuto, non un esame: se non ti capisce, conta che tu abbia letto bene.' : can ? 'Prima leggi tu, ad alta voce. Poi ascolta il modello e ripeti.' : 'Leggi ad alta voce, con calma, due volte.'),
       result,

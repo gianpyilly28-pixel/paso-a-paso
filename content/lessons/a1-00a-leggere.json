@@ -3,9 +3,9 @@
   "level": "A1",
   "unit": "a1-u0",
   "title": "Leggere lo spagnolo (1)",
-  "subtitle": "Lettere amiche e prime sorprese",
-  "goal": "Alla fine leggi ad alta voce parole con H, CH, Ñ, LL, Y, V, B, R e RR.",
-  "minutes": 15,
+  "subtitle": "L'alfabeto e le prime sorprese",
+  "goal": "Alla fine conosci l'alfabeto, dici come si scrive il tuo nome e leggi ad alta voce parole con H, CH, Ñ, LL, Y, V, B, R e RR.",
+  "minutes": 20,
   "pcic": ["Pronunciación y prosodia · A1", "Ortografía · A1: correspondencia entre letras y sonidos"],
   "vocab": [
     {"id": "hola", "es": "hola", "it": "ciao, salve", "note": "La H non si legge: «ola»."},
@@ -27,6 +27,7 @@
     {"id": "mesa", "es": "mesa", "it": "tavolo", "note": "Attenzione: non è la «mensa»."}
   ],
   "screens": [
+    {"phase": "leggi", "type": "alphabet", "title": "L'alfabeto spagnolo", "intro": "Sono **27 lettere**: le 21 dell'italiano, più **J K W X Y**, che in spagnolo si usano tutti i giorni, e la **Ñ**, che c'è solo in spagnolo. Tocca una lettera per sentire il suo nome.", "letters": [{"l": "A", "es": "a"}, {"l": "B", "es": "be"}, {"l": "C", "es": "ce", "hint": "con la lisca"}, {"l": "D", "es": "de"}, {"l": "E", "es": "e"}, {"l": "F", "es": "efe"}, {"l": "G", "es": "ge", "hint": "soffio in gola"}, {"l": "H", "es": "hache", "hint": "«acce»"}, {"l": "I", "es": "i"}, {"l": "J", "es": "jota", "hint": "soffio in gola"}, {"l": "K", "es": "ka"}, {"l": "L", "es": "ele"}, {"l": "M", "es": "eme"}, {"l": "N", "es": "ene"}, {"l": "Ñ", "es": "eñe", "hint": "«egne»"}, {"l": "O", "es": "o"}, {"l": "P", "es": "pe"}, {"l": "Q", "es": "cu"}, {"l": "R", "es": "erre"}, {"l": "S", "es": "ese"}, {"l": "T", "es": "te"}, {"l": "U", "es": "u"}, {"l": "V", "es": "uve", "hint": "«ube»"}, {"l": "W", "es": "uve doble"}, {"l": "X", "es": "equis"}, {"l": "Y", "es": "i griega", "hint": "o «ye»"}, {"l": "Z", "es": "zeta", "hint": "con la lisca"}], "note": "Con il bordo arancione ci sono le lettere che si chiamano o si leggono in modo diverso dall'italiano. **CH** e **LL** non sono lettere a parte: sono due lettere insieme."},
     {
       "phase": "leggi", "type": "read",
       "title": "Una buona notizia",
@@ -55,6 +56,7 @@
         {"es": "perro", "it": "cane", "hint": "RR forte, come in «terra»"}
       ]
     },
+    {"phase": "capisci", "type": "explain", "title": "I nomi delle lettere", "blocks": [{"kind": "text", "text": "Le vocali si chiamano come in italiano: **a, e, i, o, u**."}, {"kind": "text", "text": "Molte consonanti finiscono in **E**: **be, ce, de, ge, pe, te**. In italiano dici «bi, ci, di»; in spagnolo «be, ce, de»."}, {"kind": "text", "text": "Questi nomi vanno imparati a memoria:"}, {"kind": "examples", "items": [{"es": "hache", "it": "la H", "hint": "«acce»"}, {"es": "jota", "it": "la J", "hint": "con il soffio in gola"}, {"es": "uve", "it": "la V", "hint": "«ube»"}, {"es": "uve doble", "it": "la W"}, {"es": "i griega", "it": "la Y", "hint": "si dice anche «ye»"}, {"es": "zeta", "it": "la Z", "hint": "con la lisca"}]}, {"kind": "trap", "text": "B e V in spagnolo suonano uguali. Per questo, quando si detta una parola, i nomi servono: la B è **be**, la V è **uve**."}]},
     {
       "phase": "capisci", "type": "explain",
       "title": "La H è muta, CH è come in «ciao»",
@@ -131,6 +133,8 @@
         {"kind": "trap", "text": "**pero** = ma, **perro** = cane. Una R in più cambia tutto!"}
       ]
     },
+    {"phase": "ascolta", "type": "listen_choose", "spell": true, "prompt": "Ascolta: quale lettera è?", "es": "jota", "options": ["J", "G", "H"], "answer": "J", "explain": "**jota** è la J, con il soffio in gola."},
+    {"phase": "ascolta", "type": "listen_choose", "spell": true, "prompt": "Ascolta: quale lettera è?", "es": "uve", "options": ["V", "B", "U"], "answer": "V", "explain": "**uve** è la V. La B si chiama **be**."},
     {
       "phase": "ascolta", "type": "read",
       "title": "Ascolta e segui con gli occhi",
@@ -149,6 +153,9 @@
     {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "perro", "options": ["perro", "pero"], "answer": "perro", "explain": "Hai sentito la RR forte: **perro**, il cane."},
     {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "noche", "options": ["noche", "mucho", "chico"], "answer": "noche"},
     {"phase": "ascolta", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "mañana", "options": ["mañana", "España", "niño"], "answer": "mañana"},
+    {"phase": "scrivi", "type": "match", "prompt": "Abbina il nome alla lettera", "pairs": [["hache", "H"], ["jota", "J"], ["uve", "V"], ["eñe", "Ñ"], ["zeta", "Z"]]},
+    {"phase": "scrivi", "type": "dictation", "spell": true, "prompt": "Ascolta e scrivi la lettera", "es": "eñe", "answers": ["ñ"], "near": [{"answers": ["n"], "msg": "Quasi: **eñe** è la **ñ**, con la tilde sopra. **ene** è la n."}]},
+    {"phase": "scrivi", "type": "dictation", "spell": true, "prompt": "Ascolta le lettere e scrivi la parola", "es": "hache, o, ele, a", "answers": ["hola"], "near": [{"answers": ["ola"], "msg": "Manca la prima lettera: **hache**, la H. Non si sente, ma quando si detta la parola si dice."}]},
     {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "hola", "options": ["«ola»: la H non si sente", "con una H soffiata", "«ciola»"], "answer": "«ola»: la H non si sente"},
     {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "noche", "options": ["«noce»", "«noke»", "«nosce»"], "answer": "«noce»"},
     {"phase": "scrivi", "type": "choose", "prompt": "Come si legge?", "es": "calle", "options": ["«caie»", "«calle», come in italiano", "«caglie»"], "answer": "«caie»"},
@@ -169,6 +176,7 @@
     {"phase": "parla", "type": "speak", "es": "mañana", "it": "domani"},
     {"phase": "parla", "type": "speak", "es": "perro", "it": "cane"},
     {"phase": "parla", "type": "speak", "es": "Me llamo {nome}.", "it": "Mi chiamo {nome}."},
+    {"phase": "parla", "type": "speak", "title": "Come si scrive il tuo nome?", "es": "{nome_lettere}", "it": "{nome}, lettera per lettera", "mic": false, "note": "Te lo chiederanno spesso, in albergo, in banca e al telefono: **¿Cómo se escribe?** (come si scrive?). Si risponde così, lettera per lettera."},
     {"phase": "quiz", "type": "listen_choose", "prompt": "Ascolta: quale parola senti?", "es": "calle", "options": ["calle", "playa", "yo"], "answer": "calle"},
     {"phase": "quiz", "type": "choose", "prompt": "Come si legge?", "es": "mucho", "options": ["«mucio»", "«muko»", "«musco»"], "answer": "«mucio»"},
     {"phase": "quiz", "type": "choose", "prompt": "Quale parola è scritta giusta? Vuol dire «Spagna».", "options": ["España", "Espana", "Espagna"], "answer": "España"},
@@ -177,6 +185,7 @@
     {"phase": "quiz", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "domani", "answers": ["mañana"]},
     {"phase": "quiz", "type": "fill", "prompt": "Scrivi la lettera che manca", "text": "pla___a", "answers": ["y"], "near": [{"answers": ["ll", "i", "l"], "msg": "Suona giusto, ma «playa» si scrive con la **y**."}], "it": "spiaggia", "hint": "LL o Y? Si sentono uguali: qui conta la memoria degli occhi."},
     {"phase": "quiz", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "¡Hola, chica!", "it": "Ciao, ragazza!"},
+    {"phase": "quiz", "type": "choose", "prompt": "Come si chiama la lettera V?", "options": ["uve", "vu", "be"], "answer": "uve", "explain": "**uve**. La B si chiama **be**: quando detti una parola, così si capisce quale delle due è."},
     {
       "phase": "finestrina", "type": "window",
       "phrases": [

@@ -47,8 +47,39 @@ export function tpl(str, profile) {
   const name = profile && profile.name ? profile.name : '';
   const female = !!(profile && profile.gender === 'f');
   return str
+    .replace(/\{nome_lettere\}/g, () => spell(name))
     .replace(/\{nome\}/g, name)
     .replace(/\{([^{}\/]*)\/([^{}\/]*)\}/g, (_, m, f) => (female ? f : m));
+}
+
+/** I nomi delle 27 lettere, come si dicono in Spagna. Gli stessi di tools/spoken.py. */
+export const LETTER_NAMES = {
+  a: 'a', b: 'be', c: 'ce', d: 'de', e: 'e', f: 'efe', g: 'ge', h: 'hache', i: 'i', j: 'jota', k: 'ka', l: 'ele', m: 'eme',
+  n: 'ene', ñ: 'eñe', o: 'o', p: 'pe', q: 'cu', r: 'erre', s: 'ese', t: 'te', u: 'u', v: 'uve', w: 'uve doble', x: 'equis',
+  y: 'i griega', z: 'zeta',
+};
+
+/**
+ * Un nome detto lettera per lettera, come si fa in albergo o al telefono: «Teresa» → «te, e, erre, e, ese, a».
+ * Le vocali con l'accento diventano «o con tilde»; apostrofi e trattini si saltano; tra due parole va un punto.
+ */
+export function spell(name) {
+  return String(name ?? '')
+    .normalize('NFC')
+    .toLocaleLowerCase('es')
+    .split(/[\s-]+/)
+    .map((word) =>
+      Array.from(word)
+        .map((ch) => {
+          if (LETTER_NAMES[ch]) return LETTER_NAMES[ch];
+          const base = ch.normalize('NFD').replace(/\p{M}/gu, ''); // via i segni degli accenti
+          return LETTER_NAMES[base] ? `${LETTER_NAMES[base]} con tilde` : '';
+        })
+        .filter(Boolean)
+        .join(', '),
+    )
+    .filter(Boolean)
+    .join('. ');
 }
 
 export function shuffle(list) {

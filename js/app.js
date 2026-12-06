@@ -10,7 +10,7 @@ import { checkAnswer, variants } from './check.js';
 import { playLesson, sayBtn, spanishKeys, phraseCard, PHASES, XP, lessonSig } from './lesson.js';
 import { icon } from './icons.js';
 
-const VERSION = '0.3.4';
+const VERSION = '0.3.5';
 const REVIEW_MAX = 20;
 // Una lezione dà circa 300-400 punti, un ripasso completo (20 schede) 100.
 const GOALS = [150, 300, 500];

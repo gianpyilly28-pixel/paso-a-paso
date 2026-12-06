@@ -258,7 +258,7 @@ strong { font-weight: 700; }
 .btn.ghost { --b: transparent; --b-edge: transparent; color: var(--cobalt); box-shadow: none; }
 .btn:disabled { opacity: 0.45; cursor: default; box-shadow: 0 2px 0 var(--b-edge); }
 .btn .ic { width: 1.2em; height: 1.2em; }
-:is(.btn, .opt, .tile, .es-text, .say, .tab, .station-link, .profile-btn, .listen-main, .kb-key, .icon-btn):focus-visible {
+:is(.btn, .opt, .tile, .es-text, .say, .tab, .station-link, .profile-btn, .listen-main, .kb-key, .abc-tile, .icon-btn):focus-visible {
   outline: 3px solid var(--naranja); outline-offset: 2px;
 }
 
@@ -595,6 +595,25 @@ strong { font-weight: 700; }
   transition: box-shadow 0.2s ease;
 }
 .line.now { box-shadow: 0 0 0 3px var(--naranja); }
+
+/* Alfabeto: 27 tessere come piastrelle, 4 per fila sul telefono. La Ñ ha il colore dei tasti spagnoli;
+   le lettere con un nome da ricordare hanno il bordo arancio e la nota sotto. */
+.abc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; margin: 12px 0; }
+.abc-tile {
+  display: grid; justify-items: center; align-content: start; gap: 2px;
+  min-height: 82px; padding: 8px 4px 7px; border-radius: 12px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); box-shadow: 0 2px 0 var(--line-2);
+  font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.abc-tile:active { transform: translateY(2px); box-shadow: none; }
+.abc-tile.now { box-shadow: 0 0 0 3px var(--naranja); }
+.abc-l { font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; line-height: 1.05; }
+.abc-low { font-size: 1.05rem; font-weight: 600; margin-left: 3px; color: var(--ink-2); }
+.abc-name { font-weight: 700; font-size: 0.95rem; color: var(--cobalt); line-height: 1.15; text-align: center; }
+.abc-hint { font-size: 0.74rem; color: var(--ink-2); line-height: 1.15; text-align: center; }
+.abc-tile.watch { border-color: var(--naranja); box-shadow: 0 2px 0 var(--naranja); }
+.abc-tile.only-es { background: var(--cobalt-soft); border-color: var(--cobalt-soft); }
+.abc-tile.only-es .abc-l, .abc-tile.only-es .abc-low { color: var(--cobalt); }
 .line-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .es-text {
   flex: 1; text-align: left; background: none; border: 0; padding: 4px 0; font: inherit;
