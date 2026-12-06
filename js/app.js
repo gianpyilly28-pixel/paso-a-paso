@@ -7,10 +7,10 @@ import * as audio from './audio.js';
 import * as sfx from './sfx.js';
 import * as srs from './srs.js';
 import { checkAnswer, variants } from './check.js';
-import { playLesson, sayBtn, accentBar, phraseCard, PHASES, XP, lessonSig } from './lesson.js';
+import { playLesson, sayBtn, spanishKeys, phraseCard, PHASES, XP, lessonSig } from './lesson.js';
 import { icon } from './icons.js';
 
-const VERSION = '0.3.3';
+const VERSION = '0.3.4';
 const REVIEW_MAX = 20;
 // Una lezione dà circa 300-400 punti, un ripasso completo (20 schede) 100.
 const GOALS = [150, 300, 500];
@@ -916,6 +916,7 @@ function viewReview() {
     let body;
     if (c.dir === 'w') {
       const input = h('input', { type: 'text', id: 'review-input', class: 'answer-input', placeholder: 'Scrivi in spagnolo…', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', lang: 'es' });
+      const keys = spanishKeys(input);
       const out = h('div', { class: 'feedback', hidden: true, role: 'status' });
       const btn = h('button', { type: 'button', class: 'btn primary big', id: 'main-btn', disabled: true }, 'Controlla');
       let rating = null;
@@ -927,6 +928,7 @@ function viewReview() {
         const good = r.result === 'ok' || r.result === 'accent';
         rating = r.result === 'ok' ? srs.RATING.good : r.result === 'accent' ? srs.RATING.hard : srs.RATING.again;
         input.disabled = true;
+        keys.hidden = true;
         input.classList.add(good ? 'right' : 'wrong');
         if (good) sfx.right();
         else sfx.wrong();
@@ -944,7 +946,7 @@ function viewReview() {
       body = h('section', { class: 'flash write', dataset: { dir: 'w', card: c.id } },
         h('p', { class: 'eyebrow' }, 'Scrivi in spagnolo'),
         h('p', { class: 'it-big' }, c.it),
-        input, accentBar(input), out, btn);
+        input, keys, out, btn);
       setTimeout(() => input.focus({ preventScroll: true }), 50);
     } else {
       const grades = h('div', { class: 'grades', hidden: true },

@@ -4,7 +4,7 @@
 // Alla prima apertura salva anche tutte le registrazioni (audio/index.json): così l'ascolto va anche in auto, senza rete.
 // A ogni rilascio si cambia CACHE.
 
-const CACHE = 'paso-a-paso-0.3.3';
+const CACHE = 'paso-a-paso-0.3.4';
 const CORE = [
   './',
   'index.html',

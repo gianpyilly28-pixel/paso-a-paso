@@ -21,10 +21,23 @@ export const PHASES = {
 const GRADED = new Set(['choose', 'listen_choose', 'match', 'fill', 'order', 'translate', 'dictation']);
 const NEEDS_AUDIO = new Set(['listen_choose', 'dictation']);
 export const XP = { first: 10, retry: 5, lesson: 20, quizPerfect: 20, review: 5 };
-// [carattere inserito, etichetta sul tasto]. «¡» da solo sembra una «i»: sul tasto si mostra la coppia.
-// Anche la doppia L ha il suo tasto: sul telefono si scrive tutto al tocco.
-const ACCENTS = [['á', 'á'], ['é', 'é'], ['í', 'í'], ['ó', 'ó'], ['ú', 'ú'], ['ñ', 'ñ'], ['ü', 'ü'], ['ll', 'll'], ['¿', '¿?'], ['¡', '¡!']];
-const ACCENT_NAMES = { '¿': 'Punto di domanda capovolto', '¡': 'Punto esclamativo capovolto', ll: 'Doppia L' };
+// La tastiera spagnola dell'app: le 27 lettere dell'alfabeto (con la ñ al suo posto, dopo la l, come in Spagna),
+// gli accenti, la doppia L, ¿ ? ¡ ! , . e lo spazio. Sul telefono si scrive tutto al tocco, senza la tastiera del telefono.
+const KB_ROWS = [
+  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'ñ'],
+  ['shift', 'z', 'x', 'c', 'v', 'b', 'n', 'm', 'back'],
+  ['á', 'é', 'í', 'ó', 'ú', 'ü', 'll'],
+  ['¿', '?', '¡', '!', ',', '.', 'space'],
+];
+// Le lettere che l'italiano non ha: colorate, così si impara anche a riconoscerle.
+const KB_SPANISH = new Set(['ñ', 'á', 'é', 'í', 'ó', 'ú', 'ü', 'll', '¿', '¡']);
+// Tasti che scrivono qualcosa (una lettera, «ll», un segno), non i tasti di comando shift, back e space.
+const isChar = (k) => !['shift', 'back', 'space'].includes(k);
+const KEY_NAMES = {
+  '¿': 'Punto di domanda capovolto', '?': 'Punto di domanda', '¡': 'Punto esclamativo capovolto', '!': 'Punto esclamativo',
+  ',': 'Virgola', '.': 'Punto', ll: 'Doppia L', space: 'Spazio', back: 'Cancella', shift: 'Maiuscola',
+};
 
 /** Chi dice la frase: quella che cambia con il profilo la dice chi studia. Stesse regole di tools/spoken.py. */
 export function whoFor(raw, explicit) {
@@ -77,30 +90,85 @@ function listenPad(text, who) {
   return pad;
 }
 
-/** Fila di tasti per á é í ó ú ñ ü ¿ ¡ sotto un campo di testo. */
-export function accentBar(input) {
+/**
+ * La tastiera spagnola completa sotto un campo di testo. La tastiera del telefono resta chiusa (inputmode="none"):
+ * niente da cercare, niente che copre «Controlla». Sul computer si può scrivere anche con la tastiera vera.
+ * ⇧ fa la maiuscola della lettera dopo, come sul telefono. ⌫ tenuto premuto cancella di fila.
+ */
+export function spanishKeys(input) {
+  input.setAttribute('inputmode', 'none');
+  let upper = false;
+  const letters = [];
+  const cap = (k) => (k === 'll' ? 'Ll' : k.toLocaleUpperCase('es'));
+  const caret = () => [input.selectionStart ?? input.value.length, input.selectionEnd ?? input.value.length];
+  const write = (value, pos) => {
+    input.value = value;
+    input.focus({ preventScroll: true });
+    try {
+      input.setSelectionRange(pos, pos);
+    } catch {
+      /* alcuni campi non lo permettono */
+    }
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const put = (txt) => {
+    const [start, end] = caret();
+    write(input.value.slice(0, start) + txt + input.value.slice(end), start + txt.length);
+  };
+  const erase = () => {
+    const [start, end] = caret();
+    if (start !== end) write(input.value.slice(0, start) + input.value.slice(end), start);
+    else if (start > 0) write(input.value.slice(0, start - 1) + input.value.slice(start), start - 1);
+  };
+  const setUpper = (v) => {
+    upper = v;
+    shiftBtn.classList.toggle('on', v);
+    shiftBtn.setAttribute('aria-pressed', String(v));
+    letters.forEach(([b, k]) => (b.textContent = v ? cap(k) : k));
+  };
+  const press = (k) => {
+    if (input.disabled) return; // risposta già controllata: non si cambia più
+    if (k === 'shift') return setUpper(!upper);
+    if (k === 'back') return erase();
+    if (k === 'space') return put(' ');
+    const isLetter = isChar(k) && /\p{L}/u.test(k);
+    put(upper && isLetter ? cap(k) : k);
+    if (upper && isLetter) setUpper(false);
+  };
+  let shiftBtn = null;
+  const key = (k) => {
+    const label = k === 'shift' ? icon('shift') : k === 'back' ? icon('erase') : k === 'space' ? 'spazio' : k;
+    const cls = ['kb-key', KB_SPANISH.has(k) ? 'es' : '', /^[¿?¡!,.]$/.test(k) ? 'punct' : '', ['shift', 'back'].includes(k) ? 'wide fn' : '', k === 'space' ? 'space fn' : ''];
+    const b = h('button', { type: 'button', class: cls.filter(Boolean).join(' '), 'aria-label': KEY_NAMES[k] || k, dataset: { key: k } }, label);
+    if (k === 'shift') {
+      shiftBtn = b;
+      b.setAttribute('aria-pressed', 'false');
+    } else if (isChar(k) && /\p{L}/u.test(k)) letters.push([b, k]); // solo le lettere cambiano con ⇧
+    let timer = null;
+    const stop = () => clearTimeout(timer);
+    // pointerdown con preventDefault: il campo resta attivo e il cursore resta dov'è
+    b.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (k !== 'back') return;
+      erase();
+      stop();
+      timer = setTimeout(function again() {
+        erase();
+        timer = setTimeout(again, 70);
+      }, 450);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, stop));
+    // ⌫ cancella già al pointerdown; il click conta solo se arriva dalla tastiera del computer (detail 0)
+    b.addEventListener('click', (e) => {
+      if (k === 'back' && e.detail !== 0) return;
+      press(k);
+    });
+    return b;
+  };
   return h(
     'div',
-    { class: 'accent-bar', role: 'group', 'aria-label': 'Lettere spagnole' },
-    ACCENTS.map(([ch, label]) => {
-      const b = h('button', { type: 'button', class: label.length > 1 ? 'acc punct' : 'acc', 'aria-label': ACCENT_NAMES[ch] || ch, dataset: { ch } }, label);
-      // pointerdown con preventDefault: il campo resta attivo e la tastiera del telefono non si chiude
-      b.addEventListener('pointerdown', (e) => e.preventDefault());
-      b.addEventListener('click', () => {
-        const start = input.selectionStart ?? input.value.length;
-        const end = input.selectionEnd ?? input.value.length;
-        input.value = input.value.slice(0, start) + ch + input.value.slice(end);
-        const pos = start + ch.length;
-        input.focus();
-        try {
-          input.setSelectionRange(pos, pos);
-        } catch {
-          /* alcuni campi non lo permettono */
-        }
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      });
-      return b;
-    }),
+    { class: 'keyboard', role: 'group', 'aria-label': 'Tastiera spagnola' },
+    KB_ROWS.map((row, i) => h('div', { class: 'kb-row' + (i === 3 ? ' kb-accents' : '') }, row.map(key))),
   );
 }
 
@@ -120,8 +188,7 @@ function textInput(placeholder, id) {
 }
 
 /**
- * La zona della risposta scritta: campo, tasti spagnoli e «Controlla», tutti vicini.
- * Così, con la tastiera del telefono aperta, quello che serve resta nella parte di schermo visibile.
+ * La zona della risposta scritta: campo, tastiera spagnola dell'app e «Controlla», tutti vicini e tutti sullo schermo.
  */
 function answerZone(api, input, ...lead) {
   input.addEventListener('keydown', (e) => {
@@ -130,8 +197,9 @@ function answerZone(api, input, ...lead) {
     e.preventDefault();
     api.submit();
   });
-  const zone = h('div', { class: 'answer-zone' }, ...lead, accentBar(input), api.checkButton(),
-    h('p', { class: 'enter-tip' }, 'Oppure premi Invio sulla tastiera.'));
+  // Il consiglio sull'Invio serve solo al computer: sul telefono si scrive con la tastiera dell'app (vedi app.css).
+  const zone = h('div', { class: 'answer-zone' }, ...lead, spanishKeys(input), api.checkButton(),
+    h('p', { class: 'enter-tip' }, 'Oppure premi Invio sulla tastiera del computer.'));
   input.addEventListener('focus', () => setTimeout(() => {
     try {
       zone.scrollIntoView({ block: 'nearest' });
@@ -360,9 +428,10 @@ export function playLesson(root, lesson, ctx) {
     };
 
     function showResult(res) {
-      // Si chiude la tastiera del telefono: la correzione compare in basso, dove c'era la tastiera.
+      // Risposta controllata: via il cursore e via la tastiera dell'app, così la correzione si vede tutta.
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       if (inline) inline.hidden = true;
+      if (inline) inline.closest('.answer-zone')?.querySelectorAll('.keyboard').forEach((k) => (k.hidden = true));
       if (locker) locker(res);
       const good = res.result !== 'wrong';
       const isFirst = entry.attempt === 0 && !first.has(entry.idx);

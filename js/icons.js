@@ -20,6 +20,8 @@ const P = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   suitcase: '<rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5"/><path d="M9 7.5V5.5a1.8 1.8 0 0 1 1.8-1.8h2.4A1.8 1.8 0 0 1 15 5.5v2M3.5 12.5h17M10.5 12.5v2h3v-2"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  shift: '<path d="M12 3.5 3.5 12.5H8v7h8v-7h4.5z"/>',
+  erase: '<path d="M9 5.5h11a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L2.5 12z"/><path d="m11.5 9.5 5 5M16.5 9.5l-5 5"/>',
 };
 
 /** Un'icona come elemento <span> con dentro l'SVG. */
