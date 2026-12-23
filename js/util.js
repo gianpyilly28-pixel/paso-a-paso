@@ -20,6 +20,29 @@ export function h(tag, attrs, ...children) {
   return el;
 }
 
+// Le parole spagnole delle lezioni. Servono a dare il carattere dello spagnolo ai grassetti dentro le spiegazioni.
+const SPANISH = new Set();
+const wordsOf = (t) => String(t ?? '').toLocaleLowerCase('es').match(/[\p{L}]+/gu) || [];
+export function learnSpanish(texts) {
+  // via i segnaposto: {nome} e {nome_lettere} non sono parole, {o/a} vale «o»
+  const clean = (t) => String(t ?? '').replace(/\{nome[^}]*\}/g, ' ').replace(/\{([^{}/]*)\/[^{}]*\}/g, '$1');
+  for (const t of texts) for (const w of wordsOf(clean(t))) SPANISH.add(w);
+}
+/** «**me llamo**» è spagnolo; «**allo stesso modo**» e le lettere da sole («**B**») no. */
+export function isSpanish(text) {
+  const w = wordsOf(text);
+  if (text === 'y' || /[¿¡]\s*\p{L}/u.test(text)) return true;
+  return w.length > 0 && w.some((x) => x.length > 1) && w.every((x) => SPANISH.has(x));
+}
+
+/** Il colore dietro l'orologio del telefono segue quello in cima alla schermata. */
+export function setTop(scene) {
+  const root = document.documentElement;
+  root.classList.toggle('top-scene', !!scene);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = getComputedStyle(root).getPropertyValue(scene ? '--scene' : '--bg').trim() || '#F6F9FB';
+}
+
 /** Testo con **grassetto**, reso in modo sicuro (niente HTML dai dati). */
 export function rich(text) {
   const frag = document.createDocumentFragment();
@@ -28,6 +51,10 @@ export function rich(text) {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       const b = document.createElement('strong');
       b.textContent = part.slice(2, -2);
+      if (isSpanish(b.textContent)) {
+        b.className = 'es';
+        b.lang = 'es';
+      }
       frag.append(b);
     } else {
       frag.append(document.createTextNode(part));
@@ -60,7 +87,7 @@ export const LETTER_NAMES = {
 };
 
 /**
- * Un nome detto lettera per lettera, come si fa in albergo o al telefono: «Teresa» → «te, e, erre, e, ese, a».
+ * Un nome detto lettera per lettera, come si fa in albergo o al telefono: «Marta» → «eme, a, erre, te, a».
  * Le vocali con l'accento diventano «o con tilde»; apostrofi e trattini si saltano; tra due parole va un punto.
  */
 export function spell(name) {

@@ -1,7 +1,7 @@
 // Il lettore delle lezioni: una schermata alla volta, nell'ordine
 // LEGGI → CAPISCI → ASCOLTA → SCRIVI → PARLA → QUIZ FINALE → FINESTRINA.
 
-import { h, rich, plain, tpl, shuffle, shuffleNotSame } from './util.js';
+import { h, rich, plain, tpl, shuffle, shuffleNotSame, setTop } from './util.js';
 import { checkAnswer, similarity } from './check.js';
 import * as speech from './speech.js';
 import * as audio from './audio.js';
@@ -45,6 +45,50 @@ export function whoFor(raw, explicit) {
   return /\{/.test(String(raw ?? '')) ? 'me' : undefined;
 }
 
+/** Una scritta in spagnolo: ha sempre il suo carattere (Literata), così l'occhio riconosce subito la lingua. */
+export const esText = (text, tag = 'span', cls = '') => h(tag, { class: 'es' + (cls ? ' ' + cls : ''), lang: 'es' }, text);
+
+/** Le battute di un dialogo («—Hola. —¡Buenas!») vanno una per riga, mai con la lineetta da sola in fondo. */
+const turns = (t) => (String(t).startsWith('—') ? String(t).replace(/ —/g, '\n—') : t);
+
+/** La risposta giusta e, tra parentesi, il significato: lo spagnolo nel suo carattere, il resto in quello dell'italiano. */
+function esWithNote(text) {
+  const m = /^(.*?)( \(.*\))$/.exec(text);
+  return m ? [esText(m[1], 'span', 'fb-correct'), h('span', { class: 'muted' }, m[2])] : esText(text, 'span', 'fb-correct');
+}
+
+/** L'avanzamento, diviso in 4 tratti. pct va da 0 a 100. */
+export function segBar(pct, label = 'Avanzamento') {
+  const v = Math.max(0, Math.min(100, Math.round(pct)));
+  return h('div', { class: 'seg', role: 'progressbar', 'aria-label': label, 'aria-valuenow': String(v), 'aria-valuemin': '0', 'aria-valuemax': '100' },
+    [0, 1, 2, 3].map((i) => {
+      const w = Math.max(0, Math.min(100, (v - i * 25) * 4));
+      return h('i', {}, w ? h('b', { style: `width:${w}%` }) : null);
+    }));
+}
+
+/**
+ * La cornice di tutte le schermate di studio. In alto le uscite e l'avanzamento, in mezzo la domanda e le risposte
+ * (scorrono solo loro), in basso il tasto pieno, sempre visibile. Una sfumatura avvisa se sotto c'è altro da leggere.
+ */
+export function studyFrame({ cls = '', data = {}, top, body, foot }) {
+  const main = h('main', { class: 'lesson-body' }, body);
+  const frame = h('div', { class: 'study' + (cls ? ' ' + cls : ''), dataset: data }, top ? h('header', { class: 'lesson-top' }, top) : null, main, foot);
+  frame.checkMore = () => frame.classList.toggle('more', main.scrollHeight - main.scrollTop - main.clientHeight > 12);
+  main.addEventListener('scroll', frame.checkMore, { passive: true });
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => (frame.isConnected ? frame.checkMore() : ro.disconnect()));
+    requestAnimationFrame(() => [main, ...main.children].forEach((x) => ro.observe(x)));
+  }
+  return frame;
+}
+
+export const exitBtn = (onclick, label = 'Esci') => h('button', { type: 'button', class: 'icon-btn', 'aria-label': label, 'data-action': 'exit', onclick }, icon('close'));
+
+/** Una schermata: «scene» è quello che si chiede (in alto, su azzurro), «answers» quello che si risponde. */
+const screenOf = (cls, scene, answers = null, flat = false) =>
+  h('section', { class: 'screen ' + cls }, h('div', { class: 'sc' + (flat ? ' flat' : '') }, scene), answers ? h('div', { class: 'op' + (flat ? ' long' : '') }, answers) : null);
+
 /** Pulsante per ascoltare (normale o piano). */
 export function sayBtn(text, { slow = false, label = '', who, cls = '' } = {}) {
   const b = h(
@@ -75,7 +119,7 @@ function listenPad(text, who) {
     { type: 'button', class: 'listen-main', 'aria-label': 'Ascolta di nuovo', 'data-action': 'listen' },
     icon('speaker'),
   );
-  const slow = sayBtn(text, { slow: true, label: 'Piano', who, cls: 'listen-slow' });
+  const slow = sayBtn(text, { slow: true, label: 'Più piano', who, cls: 'listen-slow' });
   const play = async () => {
     main.classList.add('playing');
     await audio.say(text, { who });
@@ -172,7 +216,7 @@ export function spanishKeys(input) {
   );
 }
 
-function textInput(placeholder, id) {
+export function textInput(placeholder, id) {
   return h('input', {
     type: 'text',
     id,
@@ -187,27 +231,11 @@ function textInput(placeholder, id) {
   });
 }
 
-/**
- * La zona della risposta scritta: campo, tastiera spagnola dell'app e «Controlla», tutti vicini e tutti sullo schermo.
- */
-function answerZone(api, input, ...lead) {
-  input.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || e.isComposing) return;
-    // Senza preventDefault lo stesso Invio arriva anche al tasto «Continua» e la correzione sparisce subito.
-    e.preventDefault();
-    api.submit();
-  });
-  // Il consiglio sull'Invio serve solo al computer: sul telefono si scrive con la tastiera dell'app (vedi app.css).
-  const zone = h('div', { class: 'answer-zone' }, ...lead, spanishKeys(input), api.checkButton(),
-    h('p', { class: 'enter-tip' }, 'Oppure premi Invio sulla tastiera del computer.'));
-  input.addEventListener('focus', () => setTimeout(() => {
-    try {
-      zone.scrollIntoView({ block: 'nearest' });
-    } catch {
-      /* browser vecchi */
-    }
-  }, 350));
-  return zone;
+/** Il campo da scrivere: la grandezza delle lettere segue la lunghezza della risposta, così si vede sempre tutta. */
+export function writeInput(id, answers) {
+  const input = textInput('', id);
+  input.style.setProperty('--n', String(Math.max(7, ...answers.map((a) => a.length + 1))));
+  return input;
 }
 
 /** Risposta quasi giusta e prevedibile (y al posto di ll, n al posto di ñ…): la spiegazione mirata. */
@@ -221,7 +249,8 @@ function nearMiss(s, T, value) {
 
 /** Firma del contenuto: se una lezione cambia, la ripresa salvata per la versione vecchia non vale più. */
 export function lessonSig(lesson) {
-  const s = JSON.stringify(lesson.screens);
+  // optLang dice solo in che carattere scrivere le risposte: non cambia la lezione, quindi non conta.
+  const s = JSON.stringify(lesson.screens, (k, v) => (k === 'optLang' ? undefined : v));
   let x = 5381;
   for (let i = 0; i < s.length; i++) x = ((x * 33) ^ s.charCodeAt(i)) >>> 0;
   return `${lesson.screens.length}-${x.toString(36)}`;
@@ -231,33 +260,28 @@ export function lessonSig(lesson) {
 function reviewView(s, d, T) {
   const good = d.result !== 'wrong';
   let q = null;
-  if (s.type === 'fill') q = h('p', { class: 'fill-line' }, T(s.text).replace('___', '…'));
+  if (s.type === 'fill') q = esText(T(s.text).replace('___', '…'), 'p', 'fill-line');
   else if (s.type === 'translate' || s.type === 'order') q = h('p', { class: 'it-big' }, T(s.it));
-  else if (s.type === 'choose' && s.es) q = h('div', { class: 'big-es' }, h('span', {}, T(s.es)));
-  else if (s.type === 'match') q = h('ul', { class: 'review-pairs' }, s.pairs.map(([a, b]) => h('li', {}, h('strong', {}, T(a)), ' = ', T(b))));
+  else if (s.type === 'choose' && s.es) q = esText(T(s.es), 'p', 'big-es');
+  const pairs = s.type === 'match' ? h('ul', { class: 'review-pairs' }, s.pairs.map(([a, b]) => h('li', {}, esText(T(a)), h('span', {}, T(b))))) : null;
+  const inEs = !(s.type === 'choose' && optLang(s) === 'it');
+  const val = (v) => (inEs ? esWithNote(v) : h('span', { class: 'fb-correct' }, v));
   const answerLine = good
-    ? (d.given || d.correct ? h('p', { class: 'fb-line' }, 'La tua risposta: ', h('span', { class: 'fb-correct' }, d.given || d.correct)) : null)
+    ? (d.given || d.correct ? h('p', { class: 'fb-line' }, 'La tua risposta: ', val(d.given || d.correct)) : null)
     : [
-        d.given ? h('p', { class: 'fb-line' }, { choose: 'Avevi scelto: ', listen_choose: 'Avevi scelto: ', order: 'La tua frase: ' }[s.type] || 'Avevi scritto: ', h('strong', {}, d.given)) : null,
-        d.correct ? h('p', { class: 'fb-line' }, 'Giusto: ', h('span', { class: 'fb-correct' }, d.correct)) : null,
+        d.given ? h('p', { class: 'fb-line' }, { choose: 'Avevi scelto: ', listen_choose: 'Avevi scelto: ', order: 'La tua frase: ' }[s.type] || 'Avevi scritto: ', val(d.given)) : null,
+        d.correct ? h('p', { class: 'fb-line' }, 'Giusto: ', val(d.correct)) : null,
       ];
-  return h(
-    'section',
-    { class: 'screen review-done' },
-    h('p', { class: 'eyebrow' }, 'Già fatto'),
-    h('h2', {}, T(s.prompt || 'Esercizio')),
-    q,
-    h(
-      'div',
-      { class: 'review-box ' + (good ? 'good' : 'bad') },
-      h('div', { class: 'fb-head' }, icon(good ? 'check' : 'close', 'fb-icon'), h('p', { class: 'fb-title' }, good ? 'Hai risposto giusto' : 'Qui avevi sbagliato')),
+  return screenOf('review-done', [h('p', { class: 'kicker' }, 'Già fatto'), h('h1', {}, T(s.prompt || 'Esercizio')), q], [
+    h('div', { class: 'review-box ' + (good ? 'good' : 'bad') },
+      h('p', { class: 'fb-title' }, icon(good ? 'check' : 'close'), good ? 'Hai risposto giusto' : 'Qui avevi sbagliato'),
       answerLine,
+      pairs,
       d.near ? h('p', { class: 'fb-near' }, rich(d.near)) : null,
       s.explain ? h('p', { class: 'fb-explain' }, rich(T(s.explain))) : null,
-      d.say && audio.canSay(d.say) ? h('div', { class: 'fb-audio' }, sayBtn(d.say, { label: 'Ascolta', who: d.who })) : null,
-    ),
-    h('p', { class: 'muted small' }, 'Con Continua torni avanti, verso dove eri.'),
-  );
+      d.say && audio.canSay(d.say) ? sayBtn(d.say, { label: 'Ascolta', who: d.who }) : null),
+    h('p', { class: 'muted small' }, 'Con Avanti torni verso dove eri.'),
+  ]);
 }
 
 /**
@@ -382,32 +406,32 @@ export function playLesson(root, lesson, ctx) {
     const entry = queue[pos];
     const s = entry.screen;
     const reviewing = !!entry.done && typeof entry.done === 'object' && GRADED.has(s.type);
-    const phase = PHASES[s.phase] || '';
-    const pct = Math.round((pos / queue.length) * 100);
+    const pct = (pos / queue.length) * 100;
 
-    const btn = h('button', { type: 'button', class: 'btn primary big', id: 'main-btn' }, 'Continua');
+    const btn = h('button', { type: 'button', class: 'btn primary', id: 'main-btn' }, 'Avanti');
     const fb = h('div', { class: 'feedback', hidden: true, role: 'status', 'aria-live': 'polite' });
-    const foot = h('footer', { class: 'lesson-foot' }, h('div', { class: 'foot-inner' }, fb, btn));
+    const keys = h('div', { class: 'foot-keys' });
+    const foot = h('footer', { class: 'lesson-foot' }, keys, fb, btn);
     let state = 'info';
     let evaluator = null;
     let locker = null;
-    let inline = null;
     let resultAt = 0;
 
     const api = {
       T,
       settings,
       ready(v) {
-        if (state !== 'check') return;
-        btn.disabled = !v;
-        if (inline) inline.disabled = !v;
+        if (state === 'check') btn.disabled = !v;
       },
-      /** «Controlla» dentro la zona della risposta; quello in basso si nasconde finché si scrive. */
-      checkButton() {
-        inline = h('button', { type: 'button', class: 'btn primary big inline-check', 'data-action': 'check', disabled: true }, 'Controlla');
-        inline.addEventListener('click', () => api.submit());
-        foot.classList.add('typing');
-        return inline;
+      /** Un esercizio da scrivere: la tastiera spagnola sta in basso, sopra «Controlla»; Invio vale come il tasto. */
+      writing(input) {
+        input.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' || e.isComposing) return;
+          // Senza preventDefault lo stesso Invio arriva anche al tasto «Avanti» e la correzione sparisce subito.
+          e.preventDefault();
+          api.submit();
+        });
+        keys.replaceChildren(spanishKeys(input));
       },
       graded(evaluate, lock) {
         state = 'check';
@@ -430,8 +454,7 @@ export function playLesson(root, lesson, ctx) {
     function showResult(res) {
       // Risposta controllata: via il cursore e via la tastiera dell'app, così la correzione si vede tutta.
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-      if (inline) inline.hidden = true;
-      if (inline) inline.closest('.answer-zone')?.querySelectorAll('.keyboard').forEach((k) => (k.hidden = true));
+      keys.replaceChildren();
       if (locker) locker(res);
       const good = res.result !== 'wrong';
       const isFirst = entry.attempt === 0 && !first.has(entry.idx);
@@ -460,23 +483,27 @@ export function playLesson(root, lesson, ctx) {
       };
       fb.hidden = false;
       foot.classList.add(good ? 'is-good' : 'is-bad');
-      const parts = [];
-      const head = h('div', { class: 'fb-head' }, icon(good ? 'check' : 'close', 'fb-icon'));
-      if (res.result === 'ok') head.append(h('p', { class: 'fb-title' }, entry.attempt === 0 ? '¡Muy bien!' : '¡Eso es! Adesso sì.'));
-      if (res.result === 'accent') head.append(h('p', { class: 'fb-title' }, 'Giusto, ma attento agli accenti'));
-      if (res.result === 'wrong') head.append(h('p', { class: 'fb-title' }, res.title || 'Non ancora'));
-      if (good && combo >= 3 && entry.attempt === 0) head.append(h('span', { class: 'combo' }, icon('flame'), `${combo} di fila`));
-      parts.push(head);
-      if (res.result === 'accent' && res.correct) parts.push(h('p', { class: 'fb-correct' }, res.correct));
-      if (res.result === 'wrong' && res.correct) parts.push(h('p', { class: 'fb-line' }, 'Giusto: ', h('span', { class: 'fb-correct' }, res.correct)));
-      if (res.near) parts.push(h('p', { class: 'fb-near' }, rich(res.near)));
-      if (again) parts.push(h('p', { class: 'fb-small' }, 'La ritroverai più avanti.'));
-      if (s.explain) parts.push(h('p', { class: 'fb-explain' }, rich(T(s.explain))));
-      if (res.say && audio.canSay(res.say)) parts.push(h('div', { class: 'fb-audio' }, sayBtn(res.say, { label: 'Ascolta', who: res.who })));
-      fb.replaceChildren(...parts);
+      const title = res.result === 'ok' ? (entry.attempt === 0 ? 'Giusto' : 'Giusto, adesso sì')
+        : res.result === 'accent' ? 'Giusto, ma attento agli accenti' : res.title || 'Non ancora';
+      // Con le risposte da toccare quella giusta è già verde sullo schermo; negli altri casi si scrive qui.
+      const onScreen = ['choose', 'listen_choose'].includes(s.type) || (s.type !== 'dictation' && res.result === 'ok');
+      fb.replaceChildren(
+        h('div', { class: 'fb-head' }, h('p', { class: 'fb-title' }, title),
+          good && combo >= 5 && entry.attempt === 0 ? h('span', { class: 'gold' }, `${combo} di fila`) : null,
+          res.say && audio.canSay(res.say) ? sayBtn(res.say, { who: res.who, cls: 'fb-say' }) : null),
+        ...[
+          !onScreen && res.correct ? h('p', { class: 'fb-line' }, esWithNote(res.correct)) : null,
+          res.near ? h('p', { class: 'fb-near' }, rich(res.near)) : null,
+          s.explain ? h('p', { class: 'fb-explain' }, rich(T(s.explain))) : null,
+          again ? h('p', { class: 'fb-small' }, 'La ritroverai più avanti.') : null,
+        ].filter(Boolean));
+      // La risposta giusta non resta mai nascosta sotto la correzione.
+      const seen = root.querySelector('.opt.right, .answer-input, .order-line');
+      if (seen) seen.scrollIntoView({ block: 'nearest' });
+      frame.checkMore();
       state = 'next';
       resultAt = performance.now();
-      btn.textContent = 'Continua';
+      btn.textContent = 'Avanti';
       btn.disabled = false;
       btn.focus({ preventScroll: true });
       save();
@@ -516,24 +543,22 @@ export function playLesson(root, lesson, ctx) {
     if (s.type === 'quiz_intro' && !entry.done) btn.textContent = 'Comincia il quiz';
 
     const canBack = pos > minBack();
-    const screen = h(
-      'div',
-      { class: 'lesson phase-' + (s.phase || ''), dataset: { idx: String(entry.idx), type: s.type, phase: s.phase || '' } },
-      h(
-        'header',
-        { class: 'lesson-top' },
-        h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Esci', 'data-action': 'exit', onclick: askExit }, icon('close')),
+    const frame = studyFrame({
+      cls: 'lesson phase-' + (s.phase || ''),
+      data: { idx: String(entry.idx), type: s.type, phase: s.phase || '' },
+      top: [
+        exitBtn(askExit),
         canBack
           ? h('button', { type: 'button', class: 'icon-btn back-btn', 'aria-label': 'Schermata precedente', title: 'Schermata precedente', 'data-action': 'back', onclick: () => { pos--; render(); } }, icon('back'))
           : null,
-        h('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Avanzamento', 'aria-valuenow': String(pct), 'aria-valuemin': '0', 'aria-valuemax': '100' },
-          h('div', { class: 'progress-fill', style: `width:${Math.max(pct, 3)}%` })),
-        h('span', { class: 'phase-chip' }, phase),
-      ),
-      h('main', { class: 'lesson-body' }, body),
+        segBar(pct),
+      ],
+      body,
       foot,
-    );
-    root.replaceChildren(screen);
+    });
+    setTop(true);
+    root.replaceChildren(frame);
+    frame.checkMore();
     if (typeof body.__afterMount === 'function') body.__afterMount();
     save();
   }
@@ -542,12 +567,42 @@ export function playLesson(root, lesson, ctx) {
 }
 
 function noAudioNotice() {
-  return h(
-    'section',
-    { class: 'screen notice' },
-    h('h2', {}, 'Esercizio di ascolto'),
+  return screenOf('notice', [
+    h('h1', {}, 'Esercizio di ascolto'),
     h('p', {}, 'Per questa frase non c\'è una registrazione e il telefono non ha la voce spagnola. Per ora la saltiamo.'),
+  ]);
+}
+
+/** In che lingua sono le risposte da toccare. Se si chiede come si legge una parola, sono in italiano. */
+const optLang = (s) => s.optLang || (s.type === 'choose' && s.es ? 'it' : 'es');
+
+/** Le risposte da toccare, una per riga. Quella giusta diventa verde, quella sbagliata rossa. */
+function optionButtons(s, api) {
+  const { T } = api;
+  const answer = T(s.answer);
+  const lang = optLang(s);
+  let picked = null;
+  const buttons = shuffleNotSame(s.options.map(T)).map((o) => {
+    const b = h('button', { type: 'button', class: 'opt ' + lang, lang, dataset: { value: o } }, h('span', { class: 'opt-text' }, o));
+    b.addEventListener('click', () => {
+      picked = o;
+      buttons.forEach((x) => x.classList.toggle('sel', x === b));
+      api.ready(true);
+    });
+    return b;
+  });
+  api.graded(
+    () => ({ result: picked === answer ? 'ok' : 'wrong', correct: answer, given: picked, say: s.es ? T(s.es) : null, who: whoFor(s.es, s.voice) }),
+    () => buttons.forEach((b) => {
+      b.disabled = true;
+      b.classList.remove('sel');
+      const v = b.dataset.value;
+      b.classList.add(v === answer ? 'right' : v === picked ? 'wrong' : 'dim');
+      if (v === answer) b.append(icon('check'));
+      else if (v === picked) b.append(icon('close'));
+    }),
   );
+  return h('div', { class: 'options' }, buttons);
 }
 
 // ---------- Schermate ----------
@@ -558,8 +613,8 @@ const RENDER = {
     const isDialog = s.lines.some((l) => l.who);
     const rows = s.lines.map((line) => {
       const who = line.voice || (line.who === '{nome}' ? 'me' : line.who ? 'd' : whoFor(line.es));
-      const tr = h('div', { class: 'tr', hidden: !settings.showTr }, T(line.it), line.hint ? h('span', { class: 'hint' }, ' · ' + T(line.hint)) : null);
-      const text = h('button', { type: 'button', class: 'es-text', 'aria-expanded': settings.showTr ? 'true' : 'false' }, T(line.es));
+      const tr = h('div', { class: 'tr', hidden: !settings.showTr }, T(line.it), line.hint ? h('span', { class: 'hint' }, '\u00a0· ' + T(line.hint)) : null);
+      const text = h('button', { type: 'button', class: 'es es-text', lang: 'es', 'aria-expanded': settings.showTr ? 'true' : 'false' }, T(line.es));
       text.addEventListener('click', () => {
         tr.hidden = !tr.hidden;
         text.setAttribute('aria-expanded', tr.hidden ? 'false' : 'true');
@@ -574,14 +629,14 @@ const RENDER = {
       );
     });
     const trs = () => rows.map((r) => r.querySelector('.tr'));
-    const toggleAll = h('button', { type: 'button', class: 'btn small ghost' }, icon('eye'), 'Traduzioni');
+    const toggleAll = h('button', { type: 'button', class: 'link' }, icon('eye'), 'Traduzioni');
     toggleAll.addEventListener('click', () => {
       const anyHidden = trs().some((t) => t.hidden);
       trs().forEach((t) => (t.hidden = !anyHidden));
     });
     let playAll = null;
     if (s.playAll && s.lines.every((l) => audio.canSay(T(l.es)))) {
-      playAll = h('button', { type: 'button', class: 'btn small primary-soft', 'data-action': 'play-all' }, icon('speaker'), 'Ascolta tutto');
+      playAll = h('button', { type: 'button', class: 'link', 'data-action': 'play-all' }, icon('speaker'), 'Ascolta tutto');
       playAll.addEventListener('click', async () => {
         audio.unlock();
         playAll.disabled = true;
@@ -597,15 +652,14 @@ const RENDER = {
         playAll.disabled = false;
       });
     }
-    return h(
-      'section',
-      { class: 'screen read' },
-      h('h2', {}, T(s.title)),
+    return screenOf('read', [
+      h('h1', {}, T(s.title)),
       s.intro ? h('p', { class: 'intro' }, rich(T(s.intro))) : null,
       h('div', { class: 'tools' }, playAll, toggleAll),
+    ], [
       h('div', { class: 'lines' + (isDialog ? ' chat' : '') }, rows),
-      s.note ? h('div', { class: 'box tip' }, h('strong', { class: 'box-label' }, 'Da sapere'), h('p', {}, rich(T(s.note)))) : null,
-    );
+      s.note ? note('tip', rich(T(s.note))) : null,
+    ], true);
   },
 
   /** L'alfabeto: una tessera per lettera. Si tocca e si sente il nome; «Ascolta tutto» le dice in fila. */
@@ -617,7 +671,7 @@ const RENDER = {
       const b = h(
         'button',
         { type: 'button', class: cls, 'aria-label': `${x.l}: ${x.es}${x.hint ? ', ' + T(x.hint) : ''}`, dataset: { letter: x.l } },
-        h('span', { class: 'abc-l', 'aria-hidden': 'true' }, x.l, h('span', { class: 'abc-low' }, x.l.toLocaleLowerCase('es'))),
+        h('span', { class: 'abc-l es', 'aria-hidden': 'true' }, x.l, h('span', { class: 'abc-low' }, x.l.toLocaleLowerCase('es'))),
         h('span', { class: 'abc-name', lang: 'es', 'aria-hidden': 'true' }, x.es),
         x.hint ? h('span', { class: 'abc-hint', 'aria-hidden': 'true' }, T(x.hint)) : null,
       );
@@ -632,7 +686,7 @@ const RENDER = {
     });
     let playAll = null;
     if (s.letters.every((x) => audio.canSay(x.es))) {
-      playAll = h('button', { type: 'button', class: 'btn small primary-soft', 'data-action': 'play-all' }, icon('speaker'), 'Ascolta tutto');
+      playAll = h('button', { type: 'button', class: 'link', 'data-action': 'play-all' }, icon('speaker'), 'Ascolta tutto');
       playAll.addEventListener('click', async () => {
         audio.unlock();
         stopAll = false;
@@ -648,126 +702,67 @@ const RENDER = {
         playAll.disabled = false;
       });
     }
-    return h(
-      'section',
-      { class: 'screen alphabet' },
-      h('h2', {}, T(s.title)),
+    return screenOf('alphabet', [
+      h('h1', {}, T(s.title)),
       s.intro ? h('p', { class: 'intro' }, rich(T(s.intro))) : null,
       playAll ? h('div', { class: 'tools' }, playAll) : null,
+    ], [
       h('div', { class: 'abc-grid' }, tiles),
-      s.note ? h('div', { class: 'box tip' }, h('strong', { class: 'box-label' }, 'Da sapere'), h('p', {}, rich(T(s.note)))) : null,
-    );
+      s.note ? note('tip', rich(T(s.note))) : null,
+    ], true);
   },
 
   explain(s, api) {
     const { T } = api;
-    const blocks = s.blocks.map((b) => {
+    const block = (b) => {
       if (b.kind === 'text') return h('p', { class: 'explain-text' }, rich(T(b.text)));
       if (b.kind === 'examples') {
-        return h(
-          'div',
-          { class: 'examples' },
-          b.items.map((ex) =>
-            h(
-              'div',
-              { class: 'ex' },
-              h('div', { class: 'ex-es' }, h('span', {}, T(ex.es)), audio.canSay(T(ex.es)) ? sayBtn(T(ex.es), { who: whoFor(ex.es, ex.voice) }) : null),
-              h('div', { class: 'ex-it' }, T(ex.it), ex.hint ? h('span', { class: 'hint' }, ' · ' + T(ex.hint)) : null),
-            ),
-          ),
-        );
+        return h('div', { class: 'examples' }, b.items.map((ex) => h('div', { class: 'ex' },
+          h('div', { class: 'ex-txt' },
+            esText(turns(T(ex.es)), 'span', 'ex-es'),
+            h('span', { class: 'ex-it' }, turns(T(ex.it)), ex.hint ? h('span', { class: 'hint' }, '\u00a0· ' + T(ex.hint)) : null)),
+          audio.canSay(T(ex.es)) ? sayBtn(T(ex.es), { who: whoFor(ex.es, ex.voice) }) : null)));
       }
-      const label = { trap: 'Trappola per italiani', tip: 'Da sapere', culture: 'Vita in Spagna' }[b.kind] || '';
-      return h('div', { class: 'box ' + b.kind }, h('strong', { class: 'box-label' }, label), h('p', {}, rich(T(b.text))));
-    });
-    return h('section', { class: 'screen explain' }, h('h2', {}, T(s.title)), blocks);
+      return note(b.kind, rich(T(b.text)));
+    };
+    // In alto l'idea: il titolo e la prima riga di spiegazione. Sotto gli esempi e il resto.
+    const [head, rest] = s.blocks[0].kind === 'text' ? [s.blocks.slice(0, 1), s.blocks.slice(1)] : [[], s.blocks];
+    return screenOf('explain', [h('h1', {}, T(s.title)), head.map(block)], rest.map(block), true);
   },
 
   window(s, api) {
     const { T } = api;
-    return h(
-      'section',
-      { class: 'screen window' },
-      h('p', { class: 'eyebrow' }, 'Finestrina'),
-      h('h2', {}, 'Come parlano davvero'),
-      h('p', { class: 'muted' }, 'Frasi che gli spagnoli usano tutti i giorni. Le ritrovi nel ripasso.'),
-      s.phrases.map((p) => phraseCard(p, T)),
-    );
+    return screenOf('window', [
+      h('p', { class: 'kicker' }, 'Finestrina'),
+      h('h1', {}, 'Come parlano davvero'),
+      h('p', {}, 'Frasi che gli spagnoli usano tutti i giorni. Le ritrovi nel ripasso.'),
+    ], s.phrases.map((p) => phraseCard(p, T)), true);
   },
 
   quiz_intro(s) {
-    return h(
-      'section',
-      { class: 'screen quiz-intro' },
-      h('div', { class: 'medal', 'aria-hidden': 'true' }, icon('trophy')),
-      h('p', { class: 'eyebrow' }, 'Ultima tappa'),
-      h('h2', {}, 'Quiz finale'),
+    return screenOf('quiz-intro', [
+      h('p', { class: 'kicker' }, 'Ultima parte della lezione'),
+      h('h1', {}, 'Quiz finale'),
       h('p', { class: 'quiz-count' }, `${s.count} domande su tutta la lezione`),
       h('ul', { class: 'quiz-rules' },
         h('li', {}, 'Ascolto, lettura e scrittura, tutto mescolato.'),
         h('li', {}, 'Qui gli errori non si ripetono: alla fine vedi il punteggio.'),
-        h('li', {}, 'Puoi rifare solo il quiz quando vuoi, dalla pagina della lezione.'),
-      ),
-    );
+        h('li', {}, 'Puoi rifare solo il quiz quando vuoi, dalla pagina della lezione.')),
+    ]);
   },
 
   choose(s, api) {
     const { T } = api;
-    const answer = T(s.answer);
-    const options = shuffleNotSame(s.options.map(T));
-    let picked = null;
-    const buttons = options.map((o, i) => {
-      const b = h('button', { type: 'button', class: 'opt', dataset: { value: o } }, h('span', { class: 'opt-key', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'opt-text' }, o));
-      b.addEventListener('click', () => {
-        picked = o;
-        buttons.forEach((x) => x.classList.toggle('sel', x === b));
-        api.ready(true);
-      });
-      return b;
-    });
-    api.graded(
-      () => ({ result: picked === answer ? 'ok' : 'wrong', correct: answer, given: picked, say: s.es ? T(s.es) : null, who: whoFor(s.es, s.voice) }),
-      () => buttons.forEach((b) => {
-        b.disabled = true;
-        if (b.dataset.value === answer) b.classList.add('right');
-        else if (b.dataset.value === picked) b.classList.add('wrong');
-      }),
-    );
-    return h(
-      'section',
-      { class: 'screen choose' },
-      h('h2', {}, T(s.prompt)),
-      // Niente audio prima della risposta: qui si allena la LETTURA. L'audio arriva nella correzione.
-      s.es ? h('div', { class: 'big-es' }, h('span', {}, T(s.es))) : null,
-      h('div', { class: 'options' }, buttons),
-    );
+    const opts = optionButtons(s, api);
+    // Niente audio prima della risposta: qui si allena la LETTURA. L'audio arriva nella correzione.
+    return screenOf('choose', [h('h1', {}, T(s.prompt)), s.es ? esText(T(s.es), 'p', 'big-es') : null], opts);
   },
 
   listen_choose(s, api) {
     const { T } = api;
-    const answer = T(s.answer);
-    const who = whoFor(s.es, s.voice);
-    const options = shuffleNotSame(s.options.map(T));
-    let picked = null;
-    const buttons = options.map((o, i) => {
-      const b = h('button', { type: 'button', class: 'opt', dataset: { value: o } }, h('span', { class: 'opt-key', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'opt-text' }, o));
-      b.addEventListener('click', () => {
-        picked = o;
-        buttons.forEach((x) => x.classList.toggle('sel', x === b));
-        api.ready(true);
-      });
-      return b;
-    });
-    api.graded(
-      () => ({ result: picked === answer ? 'ok' : 'wrong', correct: answer, given: picked, say: T(s.es), who }),
-      () => buttons.forEach((b) => {
-        b.disabled = true;
-        if (b.dataset.value === answer) b.classList.add('right');
-        else if (b.dataset.value === picked) b.classList.add('wrong');
-      }),
-    );
-    const pad = listenPad(T(s.es), who);
-    const sec = h('section', { class: 'screen listen' }, h('h2', {}, T(s.prompt)), pad, h('div', { class: 'options' }, buttons));
+    const opts = optionButtons(s, api);
+    const pad = listenPad(T(s.es), whoFor(s.es, s.voice));
+    const sec = screenOf('listen', [h('h1', {}, T(s.prompt)), pad], opts);
     sec.__afterMount = () => pad.play();
     return sec;
   },
@@ -782,7 +777,7 @@ const RENDER = {
     let mistakes = 0;
     let done = 0;
     const mk = (item, side) => {
-      const b = h('button', { type: 'button', class: 'tile match-tile', dataset: { side, i: String(item.i), value: item.text } }, item.text);
+      const b = h('button', { type: 'button', class: 'tile match-tile' + (side === 'L' ? ' es' : ''), lang: side === 'L' ? 'es' : 'it', dataset: { side, i: String(item.i), value: item.text } }, item.text);
       b.addEventListener('click', () => {
         if (b.disabled) return;
         if (side === 'L') {
@@ -824,7 +819,7 @@ const RENDER = {
     api.graded(() => null, () => {});
     api.ready(false);
     api.label('Abbina tutte le coppie');
-    return h('section', { class: 'screen match' }, h('h2', {}, T(s.prompt)), h('p', { class: 'muted small' }, 'Tocca una parola a sinistra, poi quella giusta a destra.'), h('div', { class: 'match-grid' }, colL, colR));
+    return screenOf('match', [h('h1', {}, T(s.prompt)), h('p', {}, 'Tocca una parola a sinistra, poi quella giusta a destra.')], h('div', { class: 'match-grid' }, colL, colR));
   },
 
   fill(s, api) {
@@ -834,7 +829,7 @@ const RENDER = {
     const answers = s.answers.map(T);
     const input = textInput('', 'answer-fill');
     input.classList.add('inline');
-    input.setAttribute('size', String(Math.max(3, Math.max(...answers.map((a) => a.length)) + 1)));
+    input.style.setProperty('--n', String(Math.max(2, ...answers.map((a) => a.length)) + 1));
     input.setAttribute('aria-label', 'Parte mancante');
     input.addEventListener('input', () => api.ready(input.value.trim().length > 0));
     api.graded(
@@ -850,15 +845,14 @@ const RENDER = {
         input.classList.add(res.result === 'wrong' ? 'wrong' : 'right');
       },
     );
-    // Prima il significato e l'indizio, poi la frase da completare: così campo, tasti e «Controlla» stanno insieme.
-    const sec = h(
-      'section',
-      { class: 'screen fill' },
-      h('h2', {}, T(s.prompt)),
-      s.it ? h('p', { class: 'meaning' }, h('span', { class: 'meaning-lbl' }, 'Vuol dire'), T(s.it)) : null,
-      s.hint ? h('p', { class: 'hint' }, rich(T(s.hint))) : null,
-      answerZone(api, input, h('p', { class: 'fill-line' }, before, input, after ?? '')),
-    );
+    api.writing(input);
+    const sec = screenOf('fill write', [
+      h('h1', {}, T(s.prompt)),
+      h('div', { class: 'ask' },
+        s.it ? h('p', { class: 'meaning' }, h('span', { class: 'muted' }, 'Vuol dire: '), T(s.it)) : null,
+        s.hint ? h('p', { class: 'hint' }, rich(T(s.hint))) : null),
+      h('p', { class: 'fill-line es', lang: 'es' }, before, input, after ?? ''),
+    ]);
     sec.__afterMount = () => input.focus({ preventScroll: true });
     return sec;
   },
@@ -877,7 +871,7 @@ const RENDER = {
     const redraw = () => {
       line.replaceChildren(
         ...chosen.map((tok) => {
-          const b = h('button', { type: 'button', class: 'tile chosen', dataset: { value: tok.t } }, tok.t);
+          const b = h('button', { type: 'button', class: 'tile chosen es', lang: 'es', dataset: { value: tok.t } }, tok.t);
           b.addEventListener('click', () => {
             if (b.disabled) return;
             chosen.splice(chosen.indexOf(tok), 1);
@@ -891,7 +885,7 @@ const RENDER = {
       api.ready(chosen.length > 0);
     };
     for (const tok of bankOrder) {
-      const b = h('button', { type: 'button', class: 'tile', dataset: { value: tok.t } }, tok.t);
+      const b = h('button', { type: 'button', class: 'tile es', lang: 'es', dataset: { value: tok.t } }, tok.t);
       b.addEventListener('click', () => {
         if (b.classList.contains('used')) return;
         chosen.push(tok);
@@ -914,13 +908,13 @@ const RENDER = {
       },
     );
     redraw();
-    return h('section', { class: 'screen order' }, h('h2', {}, T(s.prompt)), h('p', { class: 'it-big' }, T(s.it)), line, bank);
+    return screenOf('order', [h('h1', {}, T(s.prompt)), h('p', { class: 'it-big' }, T(s.it)), line], bank);
   },
 
   translate(s, api) {
     const { T } = api;
     const answers = s.answers.map(T);
-    const input = textInput('Scrivi in spagnolo…', 'answer-translate');
+    const input = writeInput('answer-translate', answers);
     input.addEventListener('input', () => api.ready(input.value.trim().length > 0));
     api.graded(
       () => {
@@ -935,7 +929,8 @@ const RENDER = {
         input.classList.add(res.result === 'wrong' ? 'wrong' : 'right');
       },
     );
-    const sec = h('section', { class: 'screen translate' }, h('h2', {}, T(s.prompt)), h('p', { class: 'it-big' }, T(s.it)), answerZone(api, input, input));
+    api.writing(input);
+    const sec = screenOf('translate write', [h('h1', {}, T(s.prompt)), h('p', { class: 'it-big' }, T(s.it)), input]);
     sec.__afterMount = () => input.focus({ preventScroll: true });
     return sec;
   },
@@ -945,7 +940,7 @@ const RENDER = {
     const es = T(s.es);
     const who = whoFor(s.es, s.voice);
     const answers = (s.answers || [s.es]).map(T);
-    const input = textInput('Scrivi quello che senti…', 'answer-dictation');
+    const input = writeInput('answer-dictation', answers);
     input.addEventListener('input', () => api.ready(input.value.trim().length > 0));
     api.graded(
       () => {
@@ -962,8 +957,12 @@ const RENDER = {
       },
     );
     const pad = listenPad(es, who);
-    const sec = h('section', { class: 'screen dictation' }, h('h2', {}, T(s.prompt)), pad, answerZone(api, input, input));
-    sec.__afterMount = () => pad.play();
+    api.writing(input);
+    const sec = screenOf('dictation write', [h('h1', {}, T(s.prompt)), pad, input]);
+    sec.__afterMount = () => {
+      input.focus({ preventScroll: true });
+      pad.play();
+    };
     return sec;
   },
 
@@ -974,7 +973,7 @@ const RENDER = {
     let mic = null;
     // mic: false quando il riconoscimento vocale non servirebbe (un nome detto lettera per lettera lo capisce male)
     if (speech.hasASR() && s.mic !== false) {
-      mic = h('button', { type: 'button', class: 'btn mic' }, icon('mic'), 'Parla');
+      mic = h('button', { type: 'button', class: 'btn secondary mic' }, icon('mic'), 'Parla');
       mic.addEventListener('click', async () => {
         audio.stop();
         mic.disabled = true;
@@ -1001,42 +1000,41 @@ const RENDER = {
     }
     // Il modello lo dice una voce come la tua: uomo per lui, donna per lei.
     const can = audio.canSay(es);
-    return h(
-      'section',
-      { class: 'screen speak' },
-      h('h2', {}, s.title ? T(s.title) : 'Leggi ad alta voce'),
-      h('div', { class: 'big-es' }, h('span', {}, es)),
-      h('p', { class: 'meaning' }, h('span', { class: 'meaning-lbl' }, 'Vuol dire'), T(s.it)),
-      s.note ? h('div', { class: 'box culture' }, h('strong', { class: 'box-label' }, 'Vita in Spagna'), h('p', {}, rich(T(s.note)))) : null,
-      h('div', { class: 'listen-btns' }, can ? sayBtn(es, { label: 'Modello', who: 'me' }) : null, can ? sayBtn(es, { slow: true, label: 'Piano', who: 'me' }) : null, mic),
-      h('p', { class: 'muted small' }, mic ? 'Il microfono è un aiuto, non un esame: se non ti capisce, conta che tu abbia letto bene.' : can ? 'Prima leggi tu, ad alta voce. Poi ascolta il modello e ripeti.' : 'Leggi ad alta voce, con calma, due volte.'),
+    return screenOf('speak', [
+      h('p', { class: 'kicker' }, s.title ? T(s.title) : 'Leggi ad alta voce'),
+      esText(es, 'p', 'big-es'),
+      h('p', { class: 'meaning' }, T(s.it)),
+    ], [
+      h('div', { class: 'listen-btns' }, can ? sayBtn(es, { label: 'Modello', who: 'me' }) : null, can ? sayBtn(es, { slow: true, label: 'Più piano', who: 'me' }) : null, mic),
       result,
-    );
+      h('p', { class: 'muted small' }, mic ? 'Il microfono è un aiuto, non un esame: se non ti capisce, conta che tu abbia letto bene.' : can ? 'Prima leggi tu, ad alta voce. Poi ascolta il modello e ripeti.' : 'Leggi ad alta voce, con calma, due volte.'),
+      s.note ? note('culture', rich(T(s.note))) : null,
+    ]);
   },
 };
+
+/** Un'osservazione a margine: un filo a sinistra e il testo. Rosso solo per le trappole. */
+function note(kind, content) {
+  const label = { trap: 'Attenzione, italiani', tip: 'Da sapere', culture: 'Vita in Spagna' }[kind] || '';
+  return h('div', { class: 'note ' + kind }, h('b', { class: 'note-label' }, label), h('p', {}, content));
+}
 
 /** Scheda di una frase colloquiale (lezioni e home). */
 export function phraseCard(p, T, extra = null) {
   const es = T(p.es);
   const ex = p.esempio ? T(p.esempio.es) : '';
-  return h(
-    'article',
-    { class: 'phrase' },
-    h('div', { class: 'phrase-es' }, h('span', {}, plain(es)), audio.canSay(es) ? sayBtn(plain(es), { who: whoFor(p.es) }) : null),
+  return h('article', { class: 'phrase' },
+    h('div', { class: 'phrase-es' }, esText(plain(es)), audio.canSay(es) ? sayBtn(plain(es), { who: whoFor(p.es) }) : null),
     h('p', { class: 'phrase-it' }, T(p.it)),
     p.nota ? h('p', { class: 'hint' }, T(p.nota)) : null,
-    h('p', { class: 'phrase-uso' }, T(p.uso)),
-    h('p', {}, h('span', { class: 'chip' }, T(p.registro))),
+    h('p', {}, T(p.uso)),
+    h('p', { class: 'muted small' }, `Tono: ${T(p.registro)}`),
     p.esempio
-      ? h(
-          'div',
-          { class: 'phrase-ex' },
-          h('div', { class: 'ex-es' }, h('span', {}, ex), audio.canSay(ex) ? sayBtn(ex, { who: whoFor(p.esempio.es) }) : null),
-          h('div', { class: 'ex-it' }, T(p.esempio.it)),
-        )
+      ? h('div', { class: 'ex' },
+          h('div', { class: 'ex-txt' }, esText(turns(ex), 'span', 'ex-es'), h('span', { class: 'ex-it' }, turns(T(p.esempio.it)))),
+          audio.canSay(ex) ? sayBtn(ex, { who: whoFor(p.esempio.es) }) : null)
       : null,
-    extra,
-  );
+    extra);
 }
 
 export { shuffle };

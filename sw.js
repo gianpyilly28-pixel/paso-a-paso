@@ -3,8 +3,10 @@
 // Le lezioni nuove compaiono alla seconda apertura dopo l'aggiornamento.
 // Alla prima apertura salva anche tutte le registrazioni (audio/index.json): così l'ascolto va anche in auto, senza rete.
 // A ogni rilascio si cambia CACHE.
+// I file si chiedono sempre al sito («reload», «no-cache»): GitHub dice al telefono di tenerli buoni 10 minuti, e così
+// la copia della versione nuova si riempiva di file vecchi se l'app era stata aperta da poco (prova: tests/aggiorna.py).
 
-const CACHE = 'paso-a-paso-0.3.5';
+const CACHE = 'paso-a-paso-0.4.0';
 const CORE = [
   './',
   'index.html',
@@ -19,7 +21,7 @@ const CORE = [
   'js/icons.js',
   'js/srs.js',
   'js/lesson.js',
-  'fonts/bricolage-latin.woff2',
+  'fonts/literata-latin.woff2',
   'fonts/atkinson-latin.woff2',
   'audio/index.json',
   'vendor/ts-fsrs-5.4.2.umd.js',
@@ -30,6 +32,10 @@ const CORE = [
   'content/course.json',
   'content/finestrine.json',
   'content/kit_viaggiatore.json',
+  'content/luoghi.json',
+  'img/serranos.jpg',
+  'img/virgen.jpg',
+  'img/ciudad.jpg',
 ];
 
 // Le lezioni si salvano subito, alla prima apertura: chi apre l'app a casa la deve poter usare in metro.
@@ -38,7 +44,7 @@ async function cacheLessons(cache) {
   try {
     const course = await (await fetch('content/course.json', { cache: 'no-cache' })).json();
     const ids = course.levels.flatMap((l) => l.units.flatMap((u) => u.lessons || []));
-    await Promise.all(ids.map((id) => cache.add(`content/lessons/${id}.json`).catch(() => {})));
+    await Promise.all(ids.map((id) => cache.add(new Request(`content/lessons/${id}.json`, { cache: 'reload' })).catch(() => {})));
   } catch {
     /* senza rete: le lezioni arriveranno alla prossima apertura */
   }
@@ -51,7 +57,13 @@ async function cacheAudio(cache) {
     const files = new Set();
     Object.values(index).forEach((slots) => Object.values(slots).forEach((list) => list.forEach((f) => files.add('audio/clips/' + f))));
     const missing = [];
-    for (const f of files) if (!(await cache.match(f))) missing.push(f);
+    for (const f of files) {
+      if (await cache.match(f)) continue;
+      // il nome del file cambia se cambia la frase o la voce: la registrazione della versione prima va bene com'è
+      const old = await caches.match(f);
+      if (old) await cache.put(f, old);
+      else missing.push(f);
+    }
     // a gruppi, per non intasare la rete del telefono
     for (let i = 0; i < missing.length; i += 20) await cache.addAll(missing.slice(i, i + 20));
   } catch {
@@ -64,7 +76,7 @@ self.addEventListener('install', (event) => {
     caches
       .open(CACHE)
       .then(async (c) => {
-        await c.addAll(CORE);
+        await c.addAll(CORE.map((f) => new Request(f, { cache: 'reload' })));
         await cacheLessons(c);
         await cacheAudio(c);
       })
@@ -89,7 +101,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: true });
-      const network = fetch(req)
+      const network = fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) cache.put(req, res.clone());
           return res;

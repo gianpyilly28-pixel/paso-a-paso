@@ -171,7 +171,7 @@
     {"phase": "scrivi", "type": "order", "prompt": "Metti le parole in ordine", "it": "Ciao, mi chiamo {nome}.", "answer": "Hola, me llamo {nome}.", "extra": ["hora"]},
     {"phase": "scrivi", "type": "translate", "prompt": "Scrivi in spagnolo", "it": "Tu e io.", "answers": ["Tú y yo."], "explain": "**y** vuol dire «e», **yo** vuol dire «io». E **tú** ha l'accento: lo vedrai bene nella prossima lezione."},
     {"phase": "scrivi", "type": "dictation", "prompt": "Ascolta e scrivi la frase", "es": "Hola, me llamo Lucía.", "it": "Ciao, mi chiamo Lucía."},
-    {"phase": "scrivi", "type": "choose", "prompt": "Perché in spagnolo conviene imparare le parole leggendole?", "options": ["Perché B e V, LL e Y suonano uguali e la H non si sente: solo scritte si distinguono", "Perché lo spagnolo non si legge come si scrive", "Perché le vocali sono diverse dall'italiano"], "answer": "Perché B e V, LL e Y suonano uguali e la H non si sente: solo scritte si distinguono"},
+    {"phase": "scrivi", "type": "choose", "prompt": "Perché in spagnolo conviene imparare le parole leggendole?", "optLang": "it", "options": ["Perché B e V, LL e Y suonano uguali e la H non si sente: solo scritte si distinguono", "Perché lo spagnolo non si legge come si scrive", "Perché le vocali sono diverse dall'italiano"], "answer": "Perché B e V, LL e Y suonano uguali e la H non si sente: solo scritte si distinguono"},
     {"phase": "parla", "type": "speak", "es": "¡Hola!", "it": "Ciao!"},
     {"phase": "parla", "type": "speak", "es": "mañana", "it": "domani"},
     {"phase": "parla", "type": "speak", "es": "perro", "it": "cane"},
