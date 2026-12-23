@@ -6,7 +6,7 @@
 // I file si chiedono sempre al sito («reload», «no-cache»): GitHub dice al telefono di tenerli buoni 10 minuti, e così
 // la copia della versione nuova si riempiva di file vecchi se l'app era stata aperta da poco (prova: tests/aggiorna.py).
 
-const CACHE = 'paso-a-paso-0.4.0';
+const CACHE = 'paso-a-paso-0.4.1';
 const CORE = [
   './',
   'index.html',

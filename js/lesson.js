@@ -825,7 +825,11 @@ const RENDER = {
   fill(s, api) {
     const { T } = api;
     const text = T(s.text);
-    const [before, after] = text.split('___');
+    const [before, after = ''] = text.split('___');
+    // La parola con il buco resta intera: «Me [ll]amo» non va mai a capo tra il rettangolo e «amo».
+    const pre = before.match(/\S*$/)[0];
+    const post = after.match(/^\S*\s*/)[0];
+    const words = (t) => (t.match(/\S+\s*/g) || []).map((w) => h('span', {}, w));
     const answers = s.answers.map(T);
     const input = textInput('', 'answer-fill');
     input.classList.add('inline');
@@ -835,7 +839,7 @@ const RENDER = {
     api.graded(
       () => {
         const r = checkAnswer(input.value, answers);
-        const full = before + r.match + (after ?? '');
+        const full = before + r.match + after;
         const result = r.result === 'empty' ? 'wrong' : r.result;
         const near = result === 'wrong' ? nearMiss(s, T, input.value) : null;
         return { result, correct: full, say: full, who: 'me', given: input.value.trim(), near, title: near ? 'Quasi!' : undefined };
@@ -851,7 +855,7 @@ const RENDER = {
       h('div', { class: 'ask' },
         s.it ? h('p', { class: 'meaning' }, h('span', { class: 'muted' }, 'Vuol dire: '), T(s.it)) : null,
         s.hint ? h('p', { class: 'hint' }, rich(T(s.hint))) : null),
-      h('p', { class: 'fill-line es', lang: 'es' }, before, input, after ?? ''),
+      h('p', { class: 'fill-line es', lang: 'es' }, words(before.slice(0, before.length - pre.length)), h('span', { class: 'gap-word' }, pre, input, post), words(after.slice(post.length))),
     ]);
     sec.__afterMount = () => input.focus({ preventScroll: true });
     return sec;
