@@ -10,7 +10,7 @@ import { checkAnswer, variants } from './check.js';
 import { playLesson, sayBtn, spanishKeys, writeInput, phraseCard, studyFrame, segBar, exitBtn, esText, PHASES, XP, lessonSig } from './lesson.js';
 import { icon } from './icons.js';
 
-const VERSION = '0.4.1';
+const VERSION = '0.4.2';
 const REVIEW_MAX = 20;
 // Una lezione dà circa 300-400 punti, un ripasso completo (20 schede) 100.
 const GOALS = [150, 300, 500];
@@ -380,10 +380,11 @@ function viewHome() {
     : due > 0 ? (due === 1 ? '1 scheda ti aspetta' : `${due} schede ti aspettano`)
       : nd ? `Niente da ripassare adesso. Il prossimo è ${formatDay(nd)}.` : 'Si apre dopo la prima lezione';
   const phrase = phraseOfDay();
-  const rows = h('div', { class: 'rows' },
-    rowLink({ ic: 'cards', title: 'Ripasso di oggi', sub: reviewSub, href: '#/ripasso', action: 'review' }),
-    S.kit ? rowLink({ ic: 'suitcase', title: S.kit.title, sub: `${kitSay().length} frasi pronte`, href: '#/kit', action: 'kit' }) : null,
-    phrase ? rowLink({ ic: 'talk', title: esText(plain(T(phrase.es))), sub: `La frase del giorno: ${T(phrase.it).split(' / ')[0]}`, href: '#/frase', action: 'phrase' }) : null);
+  // Tre riquadri, un colore tenue ciascuno: si vede che sono cose da aprire. Il Kit è il più acceso.
+  const rows = h('div', { class: 'slots' },
+    rowLink({ ic: 'cards', title: 'Ripasso di oggi', sub: reviewSub, href: '#/ripasso', action: 'review', cls: 'slot slot-az' }),
+    S.kit ? rowLink({ ic: 'suitcase', title: S.kit.title, sub: `${kitSay().length} frasi pronte`, href: '#/kit', action: 'kit', cls: 'slot slot-gold' }) : null,
+    phrase ? rowLink({ ic: 'talk', title: esText(plain(T(phrase.es))), sub: `La frase del giorno: ${T(phrase.it).split(' / ')[0]}`, href: '#/frase', action: 'phrase', cls: 'slot slot-red' }) : null);
 
   root.replaceChildren(h('div', { class: 'page with-tabs home' }, hero, h('div', { class: 'home-body' }, next, rows)), tabbar('home'));
 }

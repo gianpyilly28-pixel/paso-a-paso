@@ -36,6 +36,11 @@
   --ok-ink: #176B43;
   --navy: #0B2239;
   --scrim: rgb(11 34 57 / 0.5);
+  /* I tre riquadri della Home: fondo tenue, quadratino dell'icona pieno. Mai verde: il verde è solo la risposta giusta. */
+  --slot-az: #D9EEF9;
+  --slot-gold: #FFEAA8;
+  --slot-red: #FADFDC;
+  --flag-red: #AD1519;
 
   --es: 'Literata', Georgia, 'Times New Roman', serif;
   --it: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -57,6 +62,7 @@
     --bg: #0B1B2B; --paper: #13293D; --ink: #EDF4F9; --ink2: #A6BACB; --line: #2A455D;
     --az-ink: #62C6EF; --az-soft: #143A52; --scene: #11314A; --seg: rgb(255 255 255 / 0.17);
     --red: #FF9C94; --red-soft: #33202A; --ok-ink: #6FD6A0; --navy: #0B2239; --scrim: rgb(0 0 0 / 0.65);
+    --slot-az: #143A52; --slot-gold: #4B3A08; --slot-red: #4A2429;
     color-scheme: dark;
   }
 }
@@ -64,6 +70,7 @@
   --bg: #0B1B2B; --paper: #13293D; --ink: #EDF4F9; --ink2: #A6BACB; --line: #2A455D;
   --az-ink: #62C6EF; --az-soft: #143A52; --scene: #11314A; --seg: rgb(255 255 255 / 0.17);
   --red: #FF9C94; --red-soft: #33202A; --ok-ink: #6FD6A0; --navy: #0B2239; --scrim: rgb(0 0 0 / 0.65);
+  --slot-az: #143A52; --slot-gold: #4B3A08; --slot-red: #4A2429;
   color-scheme: dark;
 }
 
@@ -178,7 +185,18 @@ strong.es { font-weight: 600; }
 .next .seg i { background: rgb(11 34 57 / 0.22); }
 .next .seg i b { background: var(--on-az); }
 .next .btn { margin-top: 16px; }
-.home-body .rows { margin-top: 10px; }
+.slots { display: grid; gap: 8px; margin-top: 12px; }
+.slot { padding: 7px 12px 7px 8px; border-radius: 16px; min-height: 60px; }
+.slot > .ic:first-child { box-sizing: border-box; width: 44px; height: 44px; padding: 10px; border-radius: 12px; }
+.slot.slot-az { background: var(--slot-az); }
+.slot.slot-gold { background: var(--slot-gold); }
+.slot.slot-red { background: var(--slot-red); }
+.slot.slot-az > .ic:first-child { background: var(--az); color: var(--on-az); }
+.slot.slot-gold > .ic:first-child { background: var(--gold); color: var(--on-gold); }
+.slot.slot-red > .ic:first-child { background: var(--flag-red); color: #FFFFFF; }
+.slot b { text-wrap: balance; }
+.slot > .chev { color: var(--ink); }
+.slot:active { filter: brightness(0.96); }
 
 /* ---------- Barra delle sezioni ---------- */
 
