@@ -26,6 +26,12 @@
     {"id": "pero", "es": "pero", "it": "ma", "note": "R leggera. Con la RR diventa «perro», il cane."},
     {"id": "mesa", "es": "mesa", "it": "tavolo", "note": "Attenzione: non è la «mensa»."}
   ],
+  "stages": [
+    {"title": "L'alfabeto", "can": ["Riconoscere le lettere spagnole dal loro nome", "Dire il tuo nome lettera per lettera", "Scrivere **hola** sotto dettatura"], "screens": [0, 3, 9, 10, 15, 16, 38, 1, 2, 17]},
+    {"title": "H, CH, Ñ e LL", "can": ["Leggere **hola**, **noche**, **mañana** e **calle**", "Scrivere la **ñ** e la doppia **L**", "Scrivere **Me llamo** senza errori"], "screens": [4, 18, 19, 13, 5, 14, 24, 28, 6, 20, 25, 29, 27]},
+    {"title": "B e V, R e RR", "can": ["Leggere **vino** con la B morbida", "Distinguere **pero** (ma) da **perro** (cane)", "Scrivere **tú y yo** (tu e io)"], "screens": [7, 21, 8, 12, 22, 36, 11, 23, 35, 26, 31, 34, 33]},
+    {"title": "Tocca a te", "screens": [30, 32, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]}
+  ],
   "screens": [
     {"phase": "leggi", "type": "alphabet", "title": "L'alfabeto spagnolo", "intro": "Sono **27 lettere**: le 21 dell'italiano, più **J K W X Y**, che in spagnolo si usano tutti i giorni, e la **Ñ**, che c'è solo in spagnolo. Tocca una lettera per sentire il suo nome.", "letters": [{"l": "A", "es": "a"}, {"l": "B", "es": "be"}, {"l": "C", "es": "ce", "hint": "con la lisca"}, {"l": "D", "es": "de"}, {"l": "E", "es": "e"}, {"l": "F", "es": "efe"}, {"l": "G", "es": "ge", "hint": "soffio in gola"}, {"l": "H", "es": "hache", "hint": "«acce»"}, {"l": "I", "es": "i"}, {"l": "J", "es": "jota", "hint": "soffio in gola"}, {"l": "K", "es": "ka"}, {"l": "L", "es": "ele"}, {"l": "M", "es": "eme"}, {"l": "N", "es": "ene"}, {"l": "Ñ", "es": "eñe", "hint": "«egne»"}, {"l": "O", "es": "o"}, {"l": "P", "es": "pe"}, {"l": "Q", "es": "cu"}, {"l": "R", "es": "erre"}, {"l": "S", "es": "ese"}, {"l": "T", "es": "te"}, {"l": "U", "es": "u"}, {"l": "V", "es": "uve", "hint": "«ube»"}, {"l": "W", "es": "uve doble"}, {"l": "X", "es": "equis"}, {"l": "Y", "es": "i griega", "hint": "o «ye»"}, {"l": "Z", "es": "zeta", "hint": "con la lisca"}], "note": "Con il bordo arancione ci sono le lettere che si chiamano o si leggono in modo diverso dall'italiano. **CH** e **LL** non sono lettere a parte: sono due lettere insieme."},
     {

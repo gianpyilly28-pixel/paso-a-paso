@@ -78,6 +78,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
@@ -137,7 +138,7 @@ strong.es { font-weight: 600; }
 .link:disabled { color: var(--ink2); }
 .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink2); cursor: pointer; }
 .stack { display: grid; gap: 10px; margin-top: 6px; }
-:is(.btn, .link, .icon-btn, .opt, .tile, .es-text, .say, .tab, .station-link, .row-link, .profile-btn, .who, .listen-main, .kb-key, .abc-tile, .chip-btn, summary):focus-visible {
+:is(.btn, .link, .icon-btn, .opt, .tile, .es-text, .say, .tab, .station-link, .row-link, .profile-btn, .who, .listen-main, .kb-key, .visa, .abc-tile, .chip-btn, summary):focus-visible {
   outline: 3px solid var(--az-ink); outline-offset: 2px;
 }
 
@@ -240,6 +241,7 @@ strong.es { font-weight: 600; }
 .lesson-top { flex: none; display: flex; align-items: center; gap: 4px; height: 56px; padding: 6px var(--gr) 6px 8px; background: var(--scene); }
 .lesson-top .seg { margin-left: 6px; }
 .lesson-top .seg i { background: var(--seg); }
+.lesson-top .x2 { margin-left: 8px; padding: 2px 8px; }
 .lesson-top .count { color: var(--ink2); font-size: 15px; margin-left: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .top-title { font-weight: 600; font-size: 18px; }
 .lesson-body { flex: 1; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; overscroll-behavior: contain; }
@@ -464,6 +466,46 @@ strong.es { font-weight: 600; }
 .nums b { display: block; font-size: 26px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .lesson-foot.end { padding-bottom: calc(8px + var(--bottom)); }
 .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 28px; }
+
+/* ---------- Tappe ---------- */
+
+.stamp.part { position: static; animation: none; transform: rotate(-6deg); }
+.st-empty, .st-core { fill: #fff; }
+.stamp.part .st-bg { fill: var(--az); }
+.stamp.part .st-line { stroke-opacity: 0.55; }
+.st-new .st-bg { animation: quarter 0.45s 0.2s ease-out both; }
+@keyframes quarter { from { opacity: 0; } }
+.stage-end .sc { align-items: center; justify-items: center; text-align: center; }
+.stage-end .can + p { margin-top: 16px; }
+.stage-end .stamp { width: 148px; height: 148px; margin-bottom: 6px; }
+.stage-end .stamp svg { width: 100%; height: 100%; }
+.can, .stages { list-style: none; padding: 0; display: grid; }
+.can { gap: 12px; }
+.can li { display: flex; gap: 12px; font-size: 19px; line-height: 1.35; }
+.can .ic { color: var(--az-ink); margin-top: 1px; }
+.stages { gap: 6px; margin-top: 4px; }
+.stages li { display: flex; align-items: center; gap: 12px; }
+.st-n { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line); color: var(--ink2); font-size: 15px; font-weight: 600; }
+.stages .ok .st-n { background: var(--az); border-color: transparent; color: var(--on-az); }
+.st-n .ic { width: 18px; height: 18px; }
+
+/* ---------- Passaporto ---------- */
+
+.passport { gap: 20px; }
+.id-card { display: grid; gap: 8px; padding: 16px 18px 18px; border-radius: 18px; background: var(--scene); }
+.id-card .seg { flex: none; margin-top: 6px; }
+.id-card .seg i { background: var(--seg); }
+.id-card .nums div + div { border-color: var(--seg); }
+.grade { font-size: 32px; font-weight: 600; line-height: 1.15; }
+.pass-page { display: grid; gap: 2px; }
+.visas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 10px; }
+.visa { display: grid; align-content: start; gap: 2px; min-width: 0; color: var(--ink); text-decoration: none; touch-action: manipulation; }
+.visa b { font-weight: 600; line-height: 1.25; margin-top: 8px; overflow-wrap: anywhere; }
+.visa-pic { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--scene); }
+.visa-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visa .stamp { width: 96px; height: 96px; animation: none; }
+.visa.won .stamp { inset: auto 8px 8px auto; width: 84px; height: 84px; }
+.visa .stamp svg { width: 100%; height: 100%; }
 
 /* ---------- Ripasso ---------- */
 

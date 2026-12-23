@@ -13,10 +13,10 @@ Dopo la prima apertura funziona anche senza internet.
 
 ## Cosa c'è
 
-- Tre lezioni per cominciare: leggere lo spagnolo e i primi saluti. Ogni lezione si fa in quest'ordine: leggi, capisci, ascolta, scrivi, parla, e alla fine c'è un quiz.
+- Tre lezioni per cominciare: leggere lo spagnolo e i primi saluti. Ogni lezione è divisa in 4 tappe da circa 5 minuti: una regola, subito gli esercizi, e ci si può fermare. L'ultima finisce con un quiz.
 - Le spiegazioni sono in italiano, pensate per chi parte da zero.
 - Le frasi sono registrate con voci di Spagna e si possono ascoltare a velocità normale o lenta.
-- Alla fine di ogni lezione si scopre un posto di Valencia.
+- Ogni tappa riempie un quarto di timbro. A lezione finita il timbro va nel passaporto, con la foto di un posto di Valencia.
 - Le parole imparate tornano nel ripasso al momento giusto, prima che si dimentichino.
 - La lezione si può riprendere da dove la si è lasciata, ripetere, oppure rifare solo con gli esercizi sbagliati.
 - Il **Kit del viaggiatore** raccoglie 51 frasi pronte per il bar, per pagare, al supermercato, in metro e in taxi, in hotel e al ristorante, più 8 falsi amici da evitare a tavola.

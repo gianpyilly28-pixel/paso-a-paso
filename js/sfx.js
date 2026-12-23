@@ -1,4 +1,4 @@
-// Piccoli suoni di risposta (giusto, sbagliato, lezione finita), sintetizzati: nessun file da scaricare.
+// Piccoli suoni di risposta (giusto, sbagliato, tappa finita, lezione finita), sintetizzati: nessun file da scaricare.
 // Si spengono nelle Impostazioni.
 
 import { audioContext } from './audio.js';
@@ -38,6 +38,7 @@ function play(notes) {
 
 export const right = () => play([{ freq: 659.3, dur: 0.12 }, { freq: 987.8, dur: 0.22, at: 0.09 }]);
 export const wrong = () => play([{ freq: 220, to: 160, dur: 0.28, type: 'triangle', gain: 0.1 }]);
+export const stage = () => play([{ freq: 659.3, dur: 0.14 }, { freq: 784, dur: 0.14, at: 0.11 }, { freq: 1046.5, dur: 0.3, at: 0.22, gain: 0.1 }]);
 export const finish = () =>
   play([
     { freq: 523.3, dur: 0.16 },

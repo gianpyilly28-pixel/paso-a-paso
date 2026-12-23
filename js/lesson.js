@@ -1,5 +1,5 @@
-// Il lettore delle lezioni: una schermata alla volta, nell'ordine
-// LEGGI → CAPISCI → ASCOLTA → SCRIVI → PARLA → QUIZ FINALE → FINESTRINA.
+// Il lettore delle lezioni: una schermata alla volta, divise in 4 tappe da circa 5 minuti.
+// In ogni tappa: una regola, subito gli esercizi su quella regola, poi un quarto di timbro. La quarta finisce con il quiz.
 
 import { h, rich, plain, tpl, shuffle, shuffleNotSame, setTop } from './util.js';
 import { checkAnswer, similarity } from './check.js';
@@ -7,20 +7,13 @@ import * as speech from './speech.js';
 import * as audio from './audio.js';
 import * as sfx from './sfx.js';
 import { icon } from './icons.js';
-
-export const PHASES = {
-  leggi: 'Leggi',
-  capisci: 'Capisci',
-  ascolta: 'Ascolta',
-  scrivi: 'Scrivi',
-  parla: 'Parla',
-  quiz: 'Quiz finale',
-  finestrina: 'Finestrina',
-};
+import { partStampEl } from './stamp.js';
 
 const GRADED = new Set(['choose', 'listen_choose', 'match', 'fill', 'order', 'translate', 'dictation']);
 const NEEDS_AUDIO = new Set(['listen_choose', 'dictation']);
 export const XP = { first: 10, retry: 5, lesson: 20, quizPerfect: 20, review: 5 };
+// Da 5 risposte giuste di fila i punti valgono doppio, finché non si sbaglia.
+const STREAK_X2 = 5;
 // La tastiera spagnola dell'app: le 27 lettere dell'alfabeto (con la ñ al suo posto, dopo la l, come in Spagna),
 // gli accenti, la doppia L, ¿ ? ¡ ! , . e lo spazio. Sul telefono si scrive tutto al tocco, senza la tastiera del telefono.
 const KB_ROWS = [
@@ -57,14 +50,63 @@ function esWithNote(text) {
   return m ? [esText(m[1], 'span', 'fb-correct'), h('span', { class: 'muted' }, m[2])] : esText(text, 'span', 'fb-correct');
 }
 
-/** L'avanzamento, diviso in 4 tratti. pct va da 0 a 100. */
-export function segBar(pct, label = 'Avanzamento') {
-  const v = Math.max(0, Math.min(100, Math.round(pct)));
+/** L'avanzamento: un tratto per ogni valore (da 0 a 1). Una lezione ne ha 4, uno per tappa; un quiz o un ripasso uno solo. */
+export function segBar(parts, label = 'Avanzamento') {
+  const vals = parts.map((x) => Math.max(0, Math.min(1, x || 0)));
+  const v = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100);
   return h('div', { class: 'seg', role: 'progressbar', 'aria-label': label, 'aria-valuenow': String(v), 'aria-valuemin': '0', 'aria-valuemax': '100' },
-    [0, 1, 2, 3].map((i) => {
-      const w = Math.max(0, Math.min(100, (v - i * 25) * 4));
-      return h('i', {}, w ? h('b', { style: `width:${w}%` }) : null);
-    }));
+    vals.map((x) => h('i', {}, x ? h('b', { style: `width:${Math.round(x * 100)}%` }) : null)));
+}
+
+// ---------- Le tappe ----------
+// Nel file della lezione «stages» dice quali schermate fanno parte di ogni tappa, e in che ordine.
+// Nella coda, oltre alle schermate (numero da 0 in su), ci sono -1 (inizio del quiz) e -2, -3, -4 (fine delle tappe 1, 2, 3).
+
+export const stagesOf = (lesson) => (lesson.stages && lesson.stages.length ? lesson.stages : [{ title: lesson.title, screens: lesson.screens.map((_, i) => i) }]);
+const endOf = (k) => -2 - k;
+
+/** A quale tappa appartiene una voce della coda. */
+function stageOf(lesson, idx) {
+  const stages = stagesOf(lesson);
+  if (idx === -1) return stages.length - 1;
+  if (idx < -1) return -2 - idx;
+  return Math.max(0, stages.findIndex((t) => t.screens.includes(idx)));
+}
+
+/**
+ * Dove si è arrivati, da una coda salvata: tappa di adesso (da 0), quanto è pieno ogni tratto, tappe già finite.
+ * Vale anche per le lezioni lasciate a metà prima che ci fossero le tappe.
+ */
+export function stageInfo(lesson, st) {
+  const stages = stagesOf(lesson);
+  const all = stages.map(() => 0);
+  const ok = stages.map(() => 0);
+  for (const [idx, , done] of st.queue) {
+    if (idx < 0) continue;
+    const k = stageOf(lesson, idx);
+    all[k]++;
+    if (done) ok[k]++;
+  }
+  const seg = stages.map((_, k) => (all[k] ? ok[k] / all[k] : 0));
+  const now = stageOf(lesson, (st.queue[st.pos] || [0])[0]);
+  return { now, total: stages.length, title: stages[now].title, seg, done: seg.filter((x) => x === 1).length };
+}
+
+/** La coda di una lezione intera, in ordine di tappa. «past» sono le voci già fatte di una ripresa salvata senza tappe. */
+function stageQueue(lesson, quizIntro, past = [], todo = null) {
+  const stages = stagesOf(lesson);
+  const queue = [...past];
+  const entry = (idx, attempt = 0) => ({ screen: idx === -1 ? quizIntro : lesson.screens[idx], idx, attempt, done: null });
+  stages.forEach((t, k) => {
+    const mine = t.screens.flatMap((idx) => (todo ? todo.filter((e) => e.idx === idx) : [entry(idx)]));
+    if (!mine.length) return;
+    for (const e of mine) {
+      if (e.screen.phase === 'quiz' && !queue.some((x) => x.idx === -1)) queue.push(entry(-1));
+      queue.push(e);
+    }
+    if (k < stages.length - 1) queue.push({ screen: { type: 'stage_end', phase: 'tappa', k }, idx: endOf(k), attempt: 0, done: null });
+  });
+  return queue;
 }
 
 /**
@@ -287,7 +329,8 @@ function reviewView(s, d, T) {
 /**
  * Avvia una lezione dentro root.
  * ctx = { profile, settings, mode: 'full' | 'quiz' | 'errors', only: [idx] (per 'errors'), resume: stato salvato,
- *         onExit(), onFinish(res), onSave(stato | null), onXP(punti) }
+ *         number: numero della lezione, onExit(), onPause() («Basta per oggi»), onFinish(res), onSave(stato | null),
+ *         onXP(punti) }
  * res = { score, stars, ok, total, quiz: { ok, total } | null, xp, bestCombo, mode, wrong: [idx] }
  *
  * Ogni voce della coda ricorda se è stata fatta (done): 1 per le schermate senza voto, la risposta per gli esercizi.
@@ -300,10 +343,11 @@ export function playLesson(root, lesson, ctx) {
   const sig = lessonSig(lesson);
   const nQuiz = lesson.screens.filter((s) => s.phase === 'quiz').length;
   const QUIZ_INTRO = { type: 'quiz_intro', phase: 'quiz', count: nQuiz };
-  const screenAt = (idx) => (idx === -1 ? QUIZ_INTRO : lesson.screens[idx]);
+  const nStages = stagesOf(lesson).length;
+  const screenAt = (idx) => (idx === -1 ? QUIZ_INTRO : idx < -1 ? { type: 'stage_end', phase: 'tappa', k: stageOf(lesson, idx) } : lesson.screens[idx]);
 
   let queue = [];
-  let first = new Map(); // idx → 'ok' | 'accent' | 'wrong' | 'skip'
+  let first = new Map(); // idx → 'ok' | 'accent' | 'wrong' | 'skip' (solo schermate della lezione)
   let pos = 0;
   let xp = 0;
   let combo = 0;
@@ -318,19 +362,26 @@ export function playLesson(root, lesson, ctx) {
   const saved = ctx.resume;
   if (saved && saved.sig === sig && saved.mode === mode && Array.isArray(saved.queue) && saved.queue.length) {
     queue = saved.queue
-      .filter(([idx]) => idx === -1 || lesson.screens[idx])
+      .filter(([idx]) => (idx < 0 ? idx > endOf(nStages - 1) : lesson.screens[idx]))
       .map(([idx, attempt, done]) => ({ screen: screenAt(idx), idx, attempt: attempt | 0, done: done || null }));
     first = new Map(saved.first || []);
     pos = Math.min(Math.max(0, saved.pos | 0), queue.length - 1);
     xp = saved.xp | 0;
     combo = saved.combo | 0;
     bestCombo = saved.bestCombo | 0;
+    if (mode === 'full' && !saved.stages) {
+      // Lasciata a metà quando le tappe non c'erano: quello che è fatto resta fatto, il resto si mette in ordine di tappa.
+      const past = queue.filter((e) => e.done);
+      queue = stageQueue(lesson, QUIZ_INTRO, past, queue.filter((e) => !e.done && e.idx >= 0));
+      pos = Math.min(past.length, queue.length - 1);
+    }
+  } else if (mode === 'full') {
+    queue = stageQueue(lesson, QUIZ_INTRO);
   } else {
     const only = new Set(ctx.only || []);
     lesson.screens.forEach((screen, idx) => {
-      if (mode === 'quiz' && screen.phase !== 'quiz') return;
-      if (mode === 'errors' && !only.has(idx)) return;
-      if (mode !== 'errors' && screen.phase === 'quiz' && !queue.some((e) => e.idx === -1)) {
+      if (mode === 'quiz' ? screen.phase !== 'quiz' : !only.has(idx)) return;
+      if (mode === 'quiz' && !queue.length) {
         queue.push({ screen: QUIZ_INTRO, idx: -1, attempt: 0, done: null });
       }
       queue.push({ screen, idx, attempt: 0, done: null });
@@ -346,6 +397,7 @@ export function playLesson(root, lesson, ctx) {
     ctx.onSave({
       sig,
       mode,
+      stages: true,
       pos,
       total: queue.length,
       at: Date.now(),
@@ -359,7 +411,7 @@ export function playLesson(root, lesson, ctx) {
 
   function finish() {
     audio.stop();
-    const graded = [...first.entries()].filter(([i, v]) => i !== -1 && v !== 'skip');
+    const graded = [...first.entries()].filter(([i, v]) => i >= 0 && v !== 'skip');
     const isOk = (v) => v === 'ok' || v === 'accent';
     const ok = graded.filter(([, v]) => isOk(v)).length;
     const total = graded.length;
@@ -406,7 +458,7 @@ export function playLesson(root, lesson, ctx) {
     const entry = queue[pos];
     const s = entry.screen;
     const reviewing = !!entry.done && typeof entry.done === 'object' && GRADED.has(s.type);
-    const pct = (pos / queue.length) * 100;
+    const seg = mode === 'full' ? stageInfo(lesson, { pos, queue: queue.map((e) => [e.idx, 0, e.done]) }).seg : [pos / queue.length];
 
     const btn = h('button', { type: 'button', class: 'btn primary', id: 'main-btn' }, 'Avanti');
     const fb = h('div', { class: 'feedback', hidden: true, role: 'status', 'aria-live': 'polite' });
@@ -460,9 +512,9 @@ export function playLesson(root, lesson, ctx) {
       const isFirst = entry.attempt === 0 && !first.has(entry.idx);
       if (isFirst) first.set(entry.idx, res.result);
       if (good) {
-        gainXP(entry.attempt === 0 ? XP.first : XP.retry);
         combo = entry.attempt === 0 ? combo + 1 : combo;
         bestCombo = Math.max(bestCombo, combo);
+        gainXP((entry.attempt === 0 ? XP.first : XP.retry) * (combo >= STREAK_X2 ? 2 : 1));
         sfx.right();
       } else {
         combo = 0;
@@ -470,7 +522,8 @@ export function playLesson(root, lesson, ctx) {
       }
       const again = !good && entry.attempt < 2 && (mode === 'errors' || s.phase !== 'quiz');
       if (again) {
-        const qi = queue.findIndex((e, i) => i > pos && e.idx === -1);
+        // Torna più avanti, ma nella stessa tappa: prima della sua fine, o prima del quiz.
+        const qi = queue.findIndex((e, i) => i > pos && e.idx < 0);
         queue.splice(qi === -1 ? queue.length : qi, 0, { screen: s, idx: entry.idx, attempt: entry.attempt + 1, done: null });
       }
       entry.done = {
@@ -489,14 +542,16 @@ export function playLesson(root, lesson, ctx) {
       const onScreen = ['choose', 'listen_choose'].includes(s.type) || (s.type !== 'dictation' && res.result === 'ok');
       fb.replaceChildren(
         h('div', { class: 'fb-head' }, h('p', { class: 'fb-title' }, title),
-          good && combo >= 5 && entry.attempt === 0 ? h('span', { class: 'gold' }, `${combo} di fila`) : null,
+          good && combo >= STREAK_X2 && entry.attempt === 0 ? h('span', { class: 'gold' }, `${combo} di fila`) : null,
           res.say && audio.canSay(res.say) ? sayBtn(res.say, { who: res.who, cls: 'fb-say' }) : null),
         ...[
           !onScreen && res.correct ? h('p', { class: 'fb-line' }, esWithNote(res.correct)) : null,
           res.near ? h('p', { class: 'fb-near' }, rich(res.near)) : null,
           s.explain ? h('p', { class: 'fb-explain' }, rich(T(s.explain))) : null,
           again ? h('p', { class: 'fb-small' }, 'La ritroverai più avanti.') : null,
+          good && combo === STREAK_X2 && entry.attempt === 0 ? h('p', { class: 'fb-small' }, 'Da adesso punti doppi, finché non sbagli.') : null,
         ].filter(Boolean));
+      double.hidden = combo < STREAK_X2;
       // La risposta giusta non resta mai nascosta sotto la correzione.
       const seen = root.querySelector('.opt.right, .answer-input, .order-line');
       if (seen) seen.scrollIntoView({ block: 'nearest' });
@@ -528,8 +583,14 @@ export function playLesson(root, lesson, ctx) {
       }
     });
 
+    const double = h('span', { class: 'gold x2', hidden: combo < STREAK_X2, role: 'img', 'aria-label': 'Punti doppi' }, '×2');
     let body;
-    if (reviewing) {
+    if (s.type === 'stage_end') {
+      body = stageEnd(s.k);
+      btn.textContent = `Vai alla tappa ${s.k + 2}`;
+      foot.classList.add('end');
+      foot.append(h('div', { class: 'links' }, h('button', { type: 'button', class: 'link', 'data-action': 'pause', onclick: pause }, 'Basta per oggi')));
+    } else if (reviewing) {
       body = reviewView(s, entry.done, T);
     } else if (NEEDS_AUDIO.has(s.type) && !audio.canSay(T(s.es))) {
       if (!first.has(entry.idx)) first.set(entry.idx, 'skip');
@@ -551,7 +612,8 @@ export function playLesson(root, lesson, ctx) {
         canBack
           ? h('button', { type: 'button', class: 'icon-btn back-btn', 'aria-label': 'Schermata precedente', title: 'Schermata precedente', 'data-action': 'back', onclick: () => { pos--; render(); } }, icon('back'))
           : null,
-        segBar(pct),
+        segBar(seg),
+        double,
       ],
       body,
       foot,
@@ -560,7 +622,30 @@ export function playLesson(root, lesson, ctx) {
     root.replaceChildren(frame);
     frame.checkMore();
     if (typeof body.__afterMount === 'function') body.__afterMount();
+    if (s.type === 'stage_end' && !entry.done) sfx.stage();
     save();
+  }
+
+  /** Fine di una tappa: un quarto di timbro in più e quello che adesso si sa fare. */
+  function stageEnd(k) {
+    const stages = stagesOf(lesson);
+    const left = stages.length - k - 1;
+    return screenOf('stage-end', [
+      partStampEl(ctx.number, k + 1, { fresh: !queue[pos].done }),
+      h('p', { class: 'kicker' }, `Tappa ${k + 1} di ${stages.length}\u00a0· ${stages[k].title}`),
+      h('h1', {}, 'Ora sai fare questo'),
+    ], [
+      h('ul', { class: 'can' }, (stages[k].can || []).map((c) => h('li', {}, icon('check'), h('span', {}, rich(T(c)))))),
+      h('p', { class: 'muted small' }, left === 1 ? 'Manca una tappa per completare il timbro.' : `Mancano ${left} tappe per completare il timbro.`),
+    ]);
+  }
+
+  /** «Basta per oggi»: si riparte dalla tappa dopo. */
+  function pause() {
+    queue[pos].done = 1;
+    do pos++; while (pos < queue.length - 1 && queue[pos].done);
+    save();
+    ctx.onPause();
   }
 
   render();

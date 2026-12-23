@@ -7,13 +7,16 @@ import * as audio from './audio.js';
 import * as sfx from './sfx.js';
 import * as srs from './srs.js';
 import { checkAnswer, variants } from './check.js';
-import { playLesson, sayBtn, spanishKeys, writeInput, phraseCard, studyFrame, segBar, exitBtn, esText, PHASES, XP, lessonSig } from './lesson.js';
+import { playLesson, sayBtn, spanishKeys, writeInput, phraseCard, studyFrame, segBar, exitBtn, esText, XP, lessonSig, stagesOf, stageInfo } from './lesson.js';
+import { stampEl, partStampEl } from './stamp.js';
 import { icon } from './icons.js';
 
-const VERSION = '0.4.2';
+const VERSION = '0.5.0';
 const REVIEW_MAX = 20;
-// Una lezione dà circa 300-400 punti, un ripasso completo (20 schede) 100.
-const GOALS = [150, 300, 500];
+// Con i punti doppi una tappa dà circa 150 punti, una lezione 500-600, un ripasso completo (20 schede) 100.
+const GOALS = [[150, 'circa una tappa'], [300, 'circa due tappe'], [500, 'circa una lezione']];
+// Il grado sul passaporto. I punti non si perdono mai, quindi neanche il grado.
+const GRADES = [[0, 'Turista', 'Turista'], [1500, 'Viajero', 'Viajera'], [5000, 'Vecino', 'Vecina'], [12000, 'Amigo', 'Amiga'], [25000, 'Valenciano', 'Valenciana']];
 const GRADED_TYPES = new Set(['choose', 'listen_choose', 'match', 'fill', 'order', 'translate', 'dictation']);
 const SETTINGS_TEST = '¡Hola! Me llamo {nome}. Bienvenid{o/a} a Valencia.';
 const root = document.getElementById('app');
@@ -115,9 +118,30 @@ function go(hash) {
   else location.hash = hash;
 }
 
-function streakNow(p) {
-  const last = p.streak.last;
-  return last === todayKey() || last === dayKeyOffset(-1) ? p.streak.count : 0;
+/** I giorni di studio si sommano e basta: un giorno saltato non toglie niente. */
+const studyDays = (p) => Object.keys(p.days).length;
+const daysText = (n) => `${n} ${n === 1 ? 'giorno' : 'giorni'} di studio`;
+const nf = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' });
+
+/** Il grado per questi punti: { i, name, next: { name, at } | null, from } */
+function gradeOf(p, xp = p.xp || 0) {
+  const i = GRADES.filter(([at]) => xp >= at).length - 1;
+  const name = (g) => g[p.gender === 'f' ? 2 : 1];
+  return { i, name: name(GRADES[i]), from: GRADES[i][0], next: GRADES[i + 1] ? { name: name(GRADES[i + 1]), at: GRADES[i + 1][0] } : null };
+}
+
+/** Quarti di timbro già vinti in una lezione (4 se è finita). */
+function quarters(p, id) {
+  if (p.lessons[id]) return 4;
+  const st = savedProgress(p, id);
+  return Math.max(p.tappe[id] || 0, st ? stageInfo(S.lessons[id], st).done : 0);
+}
+/** I 4 tratti dell'avanzamento di una lezione. */
+function lessonSeg(p, id) {
+  const st = savedProgress(p, id);
+  if (p.lessons[id]) return [1, 1, 1, 1];
+  if (st) return stageInfo(S.lessons[id], st).seg;
+  return [0, 1, 2, 3].map((i) => (i < (p.tappe[id] || 0) ? 1 : 0));
 }
 
 function markStudy(p) {
@@ -217,6 +241,7 @@ function tabbar(active) {
     ['home', '#/', 'Home', 'home', null],
     ['path', '#/biblioteca', 'Lezioni', 'path', 'library'],
     ['review', '#/ripasso', 'Ripasso', 'cards', null],
+    ['passport', '#/passaporto', 'Passaporto', 'passport', 'passport'],
   ];
   return h('nav', { class: 'tabbar', 'aria-label': 'Sezioni dell\'app' },
     h('div', { class: 'tabbar-inner' },
@@ -230,11 +255,10 @@ function tabbar(active) {
 function pointsToday(p) {
   const goal = p.settings.goal || 300;
   const today = p.xpDays[todayKey()] || 0;
-  const st = streakNow(p);
-  const nf = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' });
+  const days = studyDays(p);
   return h('div', { class: 'points' },
     today >= goal ? h('span', { class: 'gold' }, `${nf(today)} punti oggi`) : h('b', {}, `${nf(today)} di ${nf(goal)} punti oggi`),
-    h('span', { class: 'muted small' }, [p.xp ? `${nf(p.xp)} in tutto` : null, st ? `${st} ${st === 1 ? 'giorno' : 'giorni'} di fila` : null].filter(Boolean).join('\u00a0· ') || 'Il tuo obiettivo di ogni giorno'));
+    h('span', { class: 'muted small' }, [p.xp ? `${nf(p.xp)} in tutto` : null, days ? daysText(days) : null].filter(Boolean).join('\u00a0· ') || 'Il tuo obiettivo di ogni giorno'));
 }
 
 // ---------- Router ----------
@@ -259,6 +283,7 @@ function render() {
     case 'ripasso': return viewReview();
     case 'kit': return arg === 'allenati' ? viewKitPractice() : viewKit();
     case 'frase': return viewPhrase();
+    case 'passaporto': return arg ? viewPlace(decodeURIComponent(arg)) : viewPassport();
     case 'impostazioni': return viewSettings();
     default: return viewHome();
   }
@@ -269,12 +294,12 @@ function render() {
 function viewProfiles() {
   const list = Object.values(S.db.profiles).map((p) => {
     const done = Object.keys(p.lessons).length;
-    const st = streakNow(p);
+    const days = studyDays(p);
     return h('button', { type: 'button', class: 'profile-btn', dataset: { profile: p.id }, onclick: () => { S.db.current = p.id; persist(); go('#/'); } },
       avatar(p, 'lg'),
       h('span', { class: 'profile-txt' },
         h('span', { class: 'profile-name' }, p.name),
-        h('span', { class: 'muted small' }, done === 1 ? '1 lezione fatta' : `${done} lezioni fatte`, st ? `\u00a0· ${st} ${st === 1 ? 'giorno' : 'giorni'} di fila` : '')),
+        h('span', { class: 'muted small' }, done === 1 ? '1 lezione fatta' : `${done} lezioni fatte`, days ? `\u00a0· ${daysText(days)}` : '')),
       icon('next', 'chev'),
     );
   });
@@ -340,12 +365,12 @@ function viewHome() {
     flag());
 
   const half = latestProgress(p);
-  const card = ({ kicker, title, sub, pct, foot, label, href, action }) =>
+  const card = ({ kicker, title, sub, seg, foot, label, href, action }) =>
     h('section', { class: 'next' + (half ? ' resume' : '') },
       h('p', { class: 'next-k' }, kicker),
       h('h2', {}, title),
       sub ? h('p', {}, sub) : null,
-      pct == null ? null : segBar(pct),
+      seg ? segBar(seg) : null,
       foot ? h('p', { class: 'next-foot' }, foot) : null,
       h('a', { class: 'btn navy', href, 'data-action': action }, label));
   const place = (id) => (!p.lessons[id] && S.places[id] ? `Alla fine scopri un posto di ${S.places[id].city}.` : null);
@@ -355,22 +380,23 @@ function viewHome() {
     const { st } = half;
     const n = lessonNumber(half.id);
     const full = half.mode === 'full';
+    const at = full ? stageInfo(l, st) : null;
     next = card({
-      kicker: `${{ quiz: `Quiz della lezione ${n}`, errors: `Errori della lezione ${n}` }[half.mode] || `Lezione ${n}`}\u00a0· ${full ? 'schermata' : 'domanda'} ${st.pos + 1} di ${st.total}`,
-      title: l.title, sub: l.subtitle, pct: (st.pos / st.total) * 100, foot: full ? place(half.id) : null,
+      kicker: full ? `Lezione ${n}\u00a0· tappa ${at.now + 1} di ${at.total}` : `${half.mode === 'quiz' ? 'Quiz' : 'Errori'} della lezione ${n}\u00a0· domanda ${st.pos + 1} di ${st.total}`,
+      title: l.title, sub: full ? at.title : l.subtitle, seg: full ? at.seg : [st.pos / st.total], foot: full ? place(half.id) : null,
       label: 'Riprendi', href: `#/lezione/${half.id}/riprendi${full ? '' : '-' + half.mode}`, action: 'resume',
     });
   } else if (nextId) {
     const l = S.lessons[nextId];
     next = card({
-      kicker: `Lezione ${lessonNumber(nextId)} di ${S.order.length}\u00a0· circa ${l.minutes} minuti`,
-      title: l.title, sub: l.subtitle, pct: 0, foot: place(nextId),
+      kicker: `Lezione ${lessonNumber(nextId)}\u00a0· ${stagesOf(l).length} tappe da circa ${Math.round(l.minutes / stagesOf(l).length)} minuti`,
+      title: l.title, sub: l.subtitle, seg: lessonSeg(p, nextId), foot: place(nextId),
       label: Object.keys(p.lessons).length ? 'Continua' : 'Inizia', href: `#/lezione/${nextId}`, action: 'continue',
     });
   } else {
     next = card({
       kicker: `${S.order.length} lezioni su ${S.order.length}`,
-      title: 'Hai finito le lezioni pronte', sub: 'Le prossime sono in costruzione. Intanto ripassa, oppure rifai lezioni e quiz.', pct: null,
+      title: 'Hai finito le lezioni pronte', sub: 'Le prossime sono in costruzione. Intanto ripassa, oppure rifai lezioni e quiz.',
       label: 'Apri le lezioni', href: '#/biblioteca', action: 'library-main',
     });
   }
@@ -440,9 +466,78 @@ function lessonRow(p, id, nextId) {
     h('span', { class: 'row-txt' },
       h('b', {}, `${lessonNumber(id)}. ${l.title}`),
       h('span', {}, l.subtitle || l.goal),
-      segBar(rec ? 100 : st ? (st.pos / st.total) * 100 : 0),
+      segBar(lessonSeg(p, id)),
       h('span', { class: 'st-state' }, rec ? starsEl(rec.stars) : null, { half: 'A metà', done: 'Fatta', current: 'Prossima', todo: 'Da fare' }[state])),
     icon('next', 'chev'));
+}
+
+// ---------- Il passaporto ----------
+// I premi stanno tutti qui: un timbro e una foto vera per ogni lezione, il grado e i giorni di studio.
+
+const dayOf = (rec) => new Date(`${rec.first || rec.last || todayKey()}T12:00:00`);
+const longDay = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+
+function viewPassport() {
+  const p = profile();
+  const g = gradeOf(p);
+  const units = S.course.levels.flatMap((lv) => lv.units).filter((u) => u.lessons.length);
+  const won = S.order.filter((id) => p.lessons[id]).length;
+  const num = (v, k) => h('div', {}, h('b', {}, nf(v)), k);
+  root.replaceChildren(
+    h('div', { class: 'page with-tabs passport' },
+      h('header', { class: 'page-head' }, h('h1', {}, 'Passaporto'), h('p', { class: 'muted' }, 'Ogni tappa riempie un quarto di timbro. Con il timbro intero scopri un posto.')),
+      h('section', { class: 'id-card' },
+        h('p', { class: 'small muted' }, p.name),
+        h('p', { class: 'grade es', lang: 'es' }, g.name),
+        flag(),
+        g.next ? [segBar([((p.xp || 0) - g.from) / (g.next.at - g.from)], 'Punti verso il prossimo grado'),
+          h('p', { class: 'small' }, `Mancano ${nf(g.next.at - (p.xp || 0))} punti per diventare `, esText(g.next.name), '.')] : null,
+        h('div', { class: 'nums' }, num(won, won === 1 ? 'timbro' : 'timbri'), num(studyDays(p), studyDays(p) === 1 ? 'giorno di studio' : 'giorni di studio'))),
+      units.map((u) => h('section', { class: 'pass-page' },
+        h('h2', { class: 'es', lang: 'es' }, u.plaque || u.title),
+        h('p', { class: 'muted small' }, u.title),
+        h('div', { class: 'visas' }, u.lessons.map((id) => visaEl(p, id))))),
+      h('p', { class: 'muted small' }, 'Le altre pagine arrivano con le prossime lezioni.')),
+    tabbar('passport'));
+}
+
+/** Una casella del passaporto: la foto con il timbro se la lezione è finita, altrimenti il timbro da riempire. */
+function visaEl(p, id) {
+  const rec = p.lessons[id];
+  const pl = S.places[id];
+  const n = lessonNumber(id);
+  if (rec) {
+    const d = dayOf(rec);
+    return h('a', { class: 'visa won', href: pl ? `#/passaporto/${id}` : `#/lezione/${id}`, dataset: { visa: id } },
+      h('span', { class: 'visa-pic' }, pl ? h('img', { src: placeSrc(pl), alt: '', style: `object-position:${pl.focus || '50% 50%'}` }) : null, stampEl(n, rec.stars, d)),
+      h('b', { class: pl ? 'es' : '', lang: pl ? 'es' : null }, pl ? pl.name : S.lessons[id].title),
+      h('span', { class: 'muted small' }, longDay(d)));
+  }
+  const q = quarters(p, id);
+  return h('a', { class: 'visa', href: `#/lezione/${id}`, dataset: { visa: id } },
+    h('span', { class: 'visa-pic' }, partStampEl(n, q)),
+    h('b', {}, `Lezione ${n}`),
+    h('span', { class: 'muted small' }, q ? `${q === 1 ? '1 tappa' : `${q} tappe`} su 4` : 'Da scoprire'));
+}
+
+/** Un posto già scoperto, rivisto in grande. */
+function viewPlace(id) {
+  const rec = profile().lessons[id];
+  const pl = S.places[id];
+  if (!rec || !pl) return go('#/passaporto');
+  const n = lessonNumber(id);
+  const d = dayOf(rec);
+  const frame = studyFrame({
+    cls: 'end with-place',
+    body: h('section', { class: 'screen result' }, placeEl(pl, stampEl(n, rec.stars, d)), flag(),
+      h('div', { class: 'end-txt' }, h('p', {}, `Scoperto il ${longDay(d)}, alla fine della lezione ${n}.`), starsEl(rec.stars), h('p', { class: 'muted small' }, S.lessons[id].title))),
+    foot: h('footer', { class: 'lesson-foot end' },
+      h('a', { class: 'btn primary', href: '#/passaporto', 'data-action': 'back-passport' }, 'Torna al passaporto'),
+      h('div', { class: 'links' }, h('a', { class: 'link', href: `#/lezione/${id}` }, 'Apri la lezione'))),
+  });
+  setTop(false);
+  root.replaceChildren(frame);
+  frame.checkMore();
 }
 
 // ---------- Lezione ----------
@@ -453,10 +548,11 @@ function viewLessonIntro(id) {
   if (!l) return go('#/biblioteca');
   const rec = p.lessons[id];
   const quizBest = p.quizBest[id];
-  const phases = [...new Set(l.screens.map((s) => s.phase))].filter((ph) => PHASES[ph]);
   const nQuiz = l.screens.filter((s) => s.phase === 'quiz').length;
   const nEx = l.screens.filter((s) => GRADED_TYPES.has(s.type)).length;
   const st = savedProgress(p, id, 'full');
+  const at = st ? stageInfo(l, st) : null;
+  const won = quarters(p, id);
   const stQuiz = savedProgress(p, id, 'quiz');
   const stErr = savedProgress(p, id, 'errors');
   const nErr = (p.lastErrors[id] || []).length;
@@ -467,12 +563,15 @@ function viewLessonIntro(id) {
       h('p', { class: 'kicker es', lang: 'es' }, unit.plaque || unit.title),
       h('h1', {}, l.title),
       l.subtitle ? h('p', {}, l.subtitle) : null,
-      st ? h('p', { class: 'resume-line' }, h('b', {}, `Eri alla schermata ${st.pos + 1} di ${st.total}.`)) : null,
-      st ? segBar((st.pos / st.total) * 100) : null),
+      st ? h('p', { class: 'resume-line' }, h('b', {}, `Eri alla tappa ${at.now + 1} di ${at.total}: ${at.title}.`)) : null,
+      st ? segBar(at.seg) : null),
     h('div', { class: 'op long' },
       h('p', { class: 'goal-line' }, l.goal),
       h('p', { class: 'muted small' }, `Circa ${l.minutes} minuti, ${nEx} esercizi, ${l.vocab.length} parole e frasi nuove.`),
-      h('p', { class: 'muted small' }, phases.map((ph) => PHASES[ph]).join('\u00a0· ')),
+      h('ol', { class: 'stages' }, stagesOf(l).map((t, k) => {
+        const ok = st ? at.seg[k] === 1 : k < won;
+        return h('li', { class: ok ? 'ok' : '' }, h('span', { class: 'st-n' }, ok ? icon('check') : String(k + 1)), h('span', {}, t.title, ok ? h('span', { class: 'sr' }, ' (fatta)') : null));
+      })),
       rec || quizBest != null ? h('div', { class: 'best' }, rec ? starsEl(rec.stars) : null, h('span', {}, best)) : null,
       h('div', { class: 'rows' },
         st ? rowLink({ ic: 'replay', title: 'Ricomincia da capo', action: 'restart', onclick: () => startLesson(l, 'full') }) : null,
@@ -509,11 +608,14 @@ function startLesson(l, mode = 'full', opts = {}) {
     mode,
     only: mode === 'errors' ? opts.only || p.lastErrors[l.id] || [] : null,
     resume: opts.resume ? savedProgress(p, l.id, mode) : null,
+    number: lessonNumber(l.id),
     onExit: () => go(`#/lezione/${l.id}`),
+    onPause: () => go('#/'),
     // Dopo ogni schermata: il punto in cui si è arrivati resta salvato, anche se l'app si chiude.
     onSave: (state) => {
       if (state) {
         p.progress[key] = state;
+        if (mode === 'full') p.tappe[l.id] = Math.max(p.tappe[l.id] || 0, stageInfo(l, state).done);
         if (p.streak.last !== todayKey()) markStudy(p);
       } else {
         delete p.progress[key];
@@ -538,7 +640,8 @@ function saveQuiz(p, l, res) {
 function completeLesson(l, res) {
   const p = profile();
   const prev = p.lessons[l.id] || { best: 0, stars: 0, times: 0 };
-  p.lessons[l.id] = { best: Math.max(prev.best, res.score), stars: Math.max(prev.stars, res.stars), times: prev.times + 1, last: todayKey() };
+  p.lessons[l.id] = { best: Math.max(prev.best, res.score), stars: Math.max(prev.stars, res.stars), times: prev.times + 1, first: prev.first || prev.last || todayKey(), last: todayKey() };
+  p.tappe[l.id] = stagesOf(l).length;
   saveQuiz(p, l, res);
   p.lastErrors[l.id] = res.wrong || [];
   const due = nextMidnight();
@@ -568,16 +671,6 @@ function completeOther(l, res) {
   return 0;
 }
 
-const MESI = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-
-/** Il timbro della lezione, con la data. Giallo solo se le stelle sono 3. Dentro ci sono solo numeri calcolati qui. */
-function stampEl(n, stars, d = new Date()) {
-  const el = h('div', { class: 'stamp' + (stars === 3 ? ' full' : ''), role: 'img', 'aria-label': `Timbro della lezione ${n}, ${stars} stelle su 3` });
-  const star = (i) => `<path class="${i < stars ? 'on' : 'off'}" transform="translate(${(i - 1) * 17} ${i === 1 ? -1 : -4.5}) rotate(${(1 - i) * 18}) scale(.66)" d="m0-9 2.7 5.5 6.1.9-4.4 4.3 1 6.1L0 4.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>`;
-  el.innerHTML = `<svg viewBox="0 0 122 122" width="122" height="122" aria-hidden="true"><defs><path id="stamp-arc" d="M18 61a43 43 0 0 1 86 0"/></defs><circle class="st-bg" cx="61" cy="61" r="60"/><circle class="st-line" cx="61" cy="61" r="55" stroke-width="2"/><circle class="st-line" cx="61" cy="61" r="35.5" stroke-width="1.2"/><text class="st-arc"><textPath href="#stamp-arc" startOffset="50%" text-anchor="middle">LECCIÓN ${n}</textPath></text><text class="st-day" x="61" y="59" text-anchor="middle">${d.getDate()} ${MESI[d.getMonth()]}</text><text class="st-year" x="61" y="76" text-anchor="middle">${d.getFullYear()}</text><g class="st-stars" transform="translate(61 106.5)">${[0, 1, 2].map(star).join('')}</g></svg>`;
-  return el;
-}
-
 /** La foto del posto scoperto, con il nome e l'autore. */
 function placeEl(pl, stamp) {
   const img = h('img', { src: placeSrc(pl), alt: `${pl.name}, ${pl.city}`, style: `object-position:${pl.focus || '50% 50%'}` });
@@ -594,6 +687,9 @@ function viewResult(l, res, added) {
   const pl = full ? S.places[l.id] : null;
   const stat = (v, k) => h('div', {}, h('b', {}, v), k);
   const title = { quiz: 'Quiz finito', errors: 'Errori rifatti' }[mode] || `Lezione ${n} completata`;
+  const p = profile();
+  const grade = gradeOf(p);
+  const newGrade = grade.i > gradeOf(p, (p.xp || 0) - res.xp).i;
   const extra = [full && res.quiz ? `Quiz ${res.quiz.ok} su ${res.quiz.total}` : null, `+${res.xp} punti`, res.bestCombo >= 5 ? `${res.bestCombo} di fila` : null].filter(Boolean).join('\u00a0· ');
   const text = full ? l.goal.replace(/^Alla fine /, 'Ora ')
     : mode === 'quiz' ? (nWrong ? 'Puoi rifare solo le domande sbagliate, oppure tutto il quiz.' : 'Tutte giuste. Questa lezione la sai.')
@@ -606,7 +702,8 @@ function viewResult(l, res, added) {
       h('div', { class: 'nums' },
         stat(`${res.ok} su ${res.total}`, 'giuste al primo colpo'),
         full && added ? stat(String(added), 'parole nuove, da domani nel ripasso') : null),
-      h('p', { class: 'muted small' }, extra)));
+      h('p', { class: 'muted small' }, extra),
+      newGrade ? h('p', {}, h('span', { class: 'gold' }, `Nuovo grado: ${grade.name}`)) : null));
   const foot = h('footer', { class: 'lesson-foot end' },
     h('a', { class: 'btn primary', href: '#/', 'data-action': 'home' }, 'Avanti'),
     h('div', { class: 'links' },
@@ -754,7 +851,7 @@ function viewKitPractice(deck = null, only = null) {
     } }, 'Mostra');
     const frame = studyFrame({
       cls: 'kit-flash', data: { kit: x.id, deck },
-      top: [exitBtn(() => go('#/kit')), segBar((i / cards.length) * 100), h('span', { class: 'count' }, `${i + 1} di ${cards.length}`)],
+      top: [exitBtn(() => go('#/kit')), segBar([i / cards.length]), h('span', { class: 'count' }, `${i + 1} di ${cards.length}`)],
       body: h('section', { class: 'screen' }, h('div', { class: 'sc' }, front), h('div', { class: 'op long' }, answer)),
       foot: h('footer', { class: 'lesson-foot' }, reveal, grades),
     });
@@ -843,7 +940,7 @@ function viewReview() {
     const mount = (scene, foot) => {
       const frame = studyFrame({
         cls: 'flash', data: { dir: c.dir, card: c.id },
-        top: [exitBtn(() => go('#/'), 'Esci dal ripasso'), segBar((i / cards.length) * 100, 'Avanzamento del ripasso'), h('span', { class: 'count' }, `${i + 1} di ${cards.length}`)],
+        top: [exitBtn(() => go('#/'), 'Esci dal ripasso'), segBar([i / cards.length], 'Avanzamento del ripasso'), h('span', { class: 'count' }, `${i + 1} di ${cards.length}`)],
         body: h('section', { class: 'screen' + (c.dir === 'w' ? ' write' : '') }, h('div', { class: 'sc' }, scene)),
         foot: h('footer', { class: 'lesson-foot' }, foot),
       });
@@ -959,7 +1056,7 @@ function viewSettings() {
   const showTr = h('input', { type: 'checkbox', id: 'set-showtr' });
   showTr.checked = !!st.showTr;
   showTr.addEventListener('change', () => { st.showTr = showTr.checked; persist(); });
-  const goalSel = h('select', { class: 'select', id: 'set-goal' }, GOALS.map((g) => h('option', { value: String(g) }, `${g} punti\u00a0· ${g === 150 ? 'leggero' : g === 300 ? 'circa una lezione' : 'intenso'}`)));
+  const goalSel = h('select', { class: 'select', id: 'set-goal' }, GOALS.map(([g, what]) => h('option', { value: String(g) }, `${g} punti\u00a0· ${what}`)));
   goalSel.value = String(st.goal || 300);
   goalSel.addEventListener('change', () => { st.goal = Number(goalSel.value); persist(); });
 
@@ -1009,7 +1106,7 @@ function viewSettings() {
               h('button', { type: 'button', class: 'btn secondary', onclick: () => fileIn.click() }, 'Ripristina da una copia')),
             fileIn),
       h('section', { class: 'card' }, h('h2', {}, 'Ricominciare'),
-        h('button', { type: 'button', class: 'btn danger', onclick: () => confirmBox(`Azzerare i progressi di ${p.name}?`, 'Lezioni fatte, ripasso, punti e giorni di fila tornano a zero. Non si può annullare.', 'Azzera', () => {
+        h('button', { type: 'button', class: 'btn danger', onclick: () => confirmBox(`Azzerare i progressi di ${p.name}?`, 'Lezioni fatte, ripasso, timbri, punti e giorni di studio tornano a zero. Non si può annullare.', 'Azzera', () => {
           S.db.profiles[p.id] = store.emptyProfile(p.id, p.name, p.gender);
           S.db.profiles[p.id].settings = { ...st };
           persist();

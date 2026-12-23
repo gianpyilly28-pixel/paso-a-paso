@@ -27,6 +27,12 @@
     {"id": "musica", "es": "música", "it": "musica", "note": "Voce sulla Ú: MÚ-si-ca."},
     {"id": "valencia", "es": "Valencia", "it": "Valencia", "note": "B morbida e C con la lingua tra i denti."}
   ],
+  "stages": [
+    {"title": "C, QU e Z", "can": ["Leggere **queso** e **aquí** con il suono K", "Dire **gracias** e **cena** con la lingua tra i denti"], "screens": [0, 1, 12, 23, 2, 11, 8, 20, 33, 21, 32]},
+    {"title": "G e J", "can": ["Leggere **gente** e **trabajo** con il soffio in gola", "Leggere **guitarra** senza dire la U", "Scrivere **jamón** e **trabajo**"], "screens": [3, 13, 14, 4, 24, 9, 22, 7, 19, 34, 31]},
+    {"title": "L'accento e i punti ¿ ¡", "can": ["Capire dove va la voce in una parola nuova", "Aprire e chiudere una domanda: **¿ ?**", "Chiedere come va: **¿Qué tal?**"], "screens": [5, 15, 16, 10, 17, 35, 6, 18, 26, 29, 27, 30]},
+    {"title": "Tocca a te", "screens": [25, 28, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]}
+  ],
   "screens": [
     {
       "phase": "leggi", "type": "read",

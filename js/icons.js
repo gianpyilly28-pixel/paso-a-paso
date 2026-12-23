@@ -15,6 +15,7 @@ const P = {
   talk: '<path d="M4 5.5h16v11H11l-4.5 4v-4H4z"/>',
   quiz: '<rect x="4.5" y="3.5" width="15" height="17" rx="2.2"/><path d="m8 9 1.4 1.4L12 7.8M14.5 9.2H16M8 15l1.4 1.4L12 13.8M14.5 15.2H16"/>',
   star: '<path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor" stroke="none"/>',
+  passport: '<rect x="4.5" y="2.8" width="15" height="18.4" rx="2.4"/><circle cx="12" cy="10" r="3.4"/><path d="M9 17.4h6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
   replay: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V9h4.5"/>',
