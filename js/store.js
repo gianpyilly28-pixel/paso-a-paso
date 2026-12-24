@@ -20,6 +20,8 @@ export function emptyProfile(id, name, gender) {
     quizBest: {},
     progress: {}, // lezione → punto in cui ci si è fermati (per «Riprendi»)
     tappe: {}, // lezione → quarti di timbro già vinti: restano anche se la lezione si ricomincia
+    retake: {}, // lezione → quiz sotto i 7 su 10: le domande da rifare per avere il timbro
+    tasks: {}, // lezione → il compito scritto
     lastErrors: {}, // lezione → esercizi sbagliati l'ultima volta (per «Rifai solo gli errori»)
     settings: { ...DEFAULT_SETTINGS },
   };
@@ -56,6 +58,8 @@ export function migrate(db) {
     p.quizBest = p.quizBest && typeof p.quizBest === 'object' ? p.quizBest : {};
     p.progress = p.progress && typeof p.progress === 'object' ? p.progress : {};
     p.tappe = p.tappe && typeof p.tappe === 'object' ? p.tappe : {};
+    p.retake = p.retake && typeof p.retake === 'object' ? p.retake : {};
+    p.tasks = p.tasks && typeof p.tasks === 'object' ? p.tasks : {};
     p.lastErrors = p.lastErrors && typeof p.lastErrors === 'object' ? p.lastErrors : {};
     p.settings = { ...DEFAULT_SETTINGS, ...(p.settings || {}) };
   }

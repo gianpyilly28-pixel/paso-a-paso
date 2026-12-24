@@ -12,6 +12,22 @@
    "dfffea4e41c6.mp3"
   ]
  },
+ "Adiós, Lucía. Hasta mañana.": {
+  "alvaro": [
+   "da0ac6bc044f.mp3"
+  ],
+  "ximena": [
+   "711c69526240.mp3"
+  ]
+ },
+ "Adiós, Miguel.": {
+  "alvaro": [
+   "aee566bed8b3.mp3"
+  ],
+  "ximena": [
+   "495885e43486.mp3"
+  ]
+ },
  "Adiós.": {
   "elvira": [
    "3a8004c86091.mp3"
@@ -23,6 +39,11 @@
   ],
   "ximena": [
    "ba38ee4ba534.mp3"
+  ]
+ },
+ "Ahí vamos.": {
+  "elvira": [
+   "c17a443aa95e.mp3"
   ]
  },
  "Al aeropuerto, por favor.": {
@@ -39,6 +60,14 @@
   ],
   "ximena": [
    "57ab72c0b696.mp3"
+  ]
+ },
+ "Así así, gracias.": {
+  "alvaro": [
+   "8d8e15319120.mp3"
+  ],
+  "ximena": [
+   "a1dd95c1b4c0.mp3"
   ]
  },
  "Bien, gracias.": {
@@ -62,9 +91,83 @@
    "f27adc71c25f.mp3"
   ]
  },
+ "Buenas noches, Lucía.": {
+  "alvaro": [
+   "c5804e76d627.mp3"
+  ],
+  "ximena": [
+   "812cf4a1dd9f.mp3"
+  ]
+ },
+ "Buenas noches, Miguel. ¿Estás bien?": {
+  "elvira": [
+   "b36b385e9703.mp3"
+  ]
+ },
+ "Buenas noches, hasta mañana.": {
+  "alvaro": [
+   "737d37ed9ed0.mp3"
+  ],
+  "ximena": [
+   "8fa7cce2c21c.mp3"
+  ]
+ },
  "Buenas tardes": {
   "elvira": [
    "3a3d9451fc80.mp3"
+  ]
+ },
+ "Buenas tardes, Carmen. ¿Cómo estás?": {
+  "alvaro": [
+   "1fcbbdb75e89.mp3"
+  ],
+  "ximena": [
+   "d0ca5c72d6c9.mp3"
+  ]
+ },
+ "Buenas tardes, Carmen. ¿Qué tal estás?": {
+  "alvaro": [
+   "131bbf414ba0.mp3"
+  ],
+  "ximena": [
+   "32f1c0716524.mp3"
+  ]
+ },
+ "Buenas tardes, Carmen. ¿Qué tal?": {
+  "alvaro": [
+   "e9c8c481e1a5.mp3"
+  ],
+  "ximena": [
+   "8f7d3902d5ac.mp3"
+  ]
+ },
+ "Buenas tardes, Lucía. Muy bien, gracias. ¿Y tú?": {
+  "alvaro": [
+   "835645270912.mp3"
+  ],
+  "ximena": [
+   "df4cc0d315ed.mp3"
+  ]
+ },
+ "Buenas tardes, Miguel.": {
+  "elvira": [
+   "c8567735f29f.mp3"
+  ]
+ },
+ "Buenas tardes, amiga.": {
+  "alvaro": [
+   "379118597177.mp3"
+  ],
+  "ximena": [
+   "32d46140f8b4.mp3"
+  ]
+ },
+ "Buenas tardes, señor Martín. ¿Cómo está usted? Yo estoy muy bien, gracias. Adiós, hasta mañana.": {
+  "alvaro": [
+   "1f3b823f1922.mp3"
+  ],
+  "ximena": [
+   "365b56e18742.mp3"
   ]
  },
  "Buenas tardes.": {
@@ -80,6 +183,14 @@
    "0fa59876c2d1.mp3"
   ]
  },
+ "Buenos días, amiga. ¿Estás bien?": {
+  "alvaro": [
+   "9d06e7b9a75c.mp3"
+  ],
+  "ximena": [
+   "7ea151d7405c.mp3"
+  ]
+ },
  "Buenos días, me llamo Gianpiero.": {
   "alvaro": [
    "b8950ba2a523.mp3"
@@ -88,6 +199,67 @@
  "Buenos días, me llamo Teresa.": {
   "ximena": [
    "765359a5fe00.mp3"
+  ]
+ },
+ "Buenos días, señor Martín. ¿Cómo está usted?": {
+  "alvaro": [
+   "2d6de975e93b.mp3"
+  ],
+  "ximena": [
+   "a64db95690ba.mp3"
+  ]
+ },
+ "Buenos días, señor Martín. ¿Cómo está?": {
+  "alvaro": [
+   "1668af6fb0f9.mp3"
+  ],
+  "ximena": [
+   "6be2b87bee51.mp3"
+  ]
+ },
+ "Buenos días, señor Martín. ¿Qué tal está usted?": {
+  "alvaro": [
+   "e7e5cad44f14.mp3"
+  ],
+  "ximena": [
+   "69369cf3413e.mp3"
+  ]
+ },
+ "Buenos días, señor Martín. ¿Qué tal está?": {
+  "alvaro": [
+   "5f47f72335eb.mp3"
+  ],
+  "ximena": [
+   "d9bdbbf76889.mp3"
+  ]
+ },
+ "Café y cerveza.": {
+  "alvaro": [
+   "4872a195dacc.mp3"
+  ],
+  "ximena": [
+   "69cf8757319f.mp3"
+  ]
+ },
+ "Café y jamón, gracias.": {
+  "alvaro": [
+   "b708a6c8de26.mp3"
+  ],
+  "ximena": [
+   "6bea7201a63b.mp3"
+  ]
+ },
+ "Carmen está mal.": {
+  "alvaro": [
+   "c0e89235aadf.mp3"
+  ],
+  "ximena": [
+   "be2416640a6e.mp3"
+  ]
+ },
+ "Carmen está regular. ¿Y Lucía?": {
+  "elvira": [
+   "bdbf7f4eb3fe.mp3"
   ]
  },
  "Con tarjeta.": {
@@ -176,6 +348,22 @@
    "b2f2ee90ef3f.mp3"
   ]
  },
+ "Estoy bien, gracias.": {
+  "alvaro": [
+   "28500e67bce3.mp3"
+  ],
+  "ximena": [
+   "d144e2a1fb30.mp3"
+  ]
+ },
+ "Estoy bien, gracias. ¿Y usted?": {
+  "alvaro": [
+   "eebb34d8315b.mp3"
+  ],
+  "ximena": [
+   "283fbf6707b8.mp3"
+  ]
+ },
  "Estoy hecha polvo.": {
   "ximena": [
    "ba1daf69abc6.mp3"
@@ -184,6 +372,67 @@
  "Estoy hecho polvo.": {
   "alvaro": [
    "054184706861.mp3"
+  ]
+ },
+ "Estoy mal, amigo.": {
+  "alvaro": [
+   "fd48739fd22e.mp3"
+  ],
+  "ximena": [
+   "3d973d8b3b9c.mp3"
+  ]
+ },
+ "Estoy mal.": {
+  "alvaro": [
+   "54585720b757.mp3"
+  ],
+  "ximena": [
+   "8ec30ccf73f9.mp3"
+  ]
+ },
+ "Estoy muy bien, gracias.": {
+  "alvaro": [
+   "f1fa6853d6ad.mp3"
+  ],
+  "ximena": [
+   "c2b50e7f4f1d.mp3"
+  ]
+ },
+ "Estoy muy bien, gracias. ¿Y tú?": {
+  "elvira": [
+   "1bb46d2c43ed.mp3"
+  ]
+ },
+ "Estoy regular.": {
+  "alvaro": [
+   "c43a13398f24.mp3"
+  ],
+  "ximena": [
+   "4a064bc98794.mp3"
+  ]
+ },
+ "Está así así.": {
+  "alvaro": [
+   "e1339b815af9.mp3"
+  ],
+  "ximena": [
+   "bcb98e063951.mp3"
+  ]
+ },
+ "Está regular.": {
+  "alvaro": [
+   "50d3912b8e88.mp3"
+  ],
+  "ximena": [
+   "b0feceae205c.mp3"
+  ]
+ },
+ "Estás mal.": {
+  "alvaro": [
+   "e3c89efc7fc8.mp3"
+  ],
+  "ximena": [
+   "852f33153d12.mp3"
   ]
  },
  "Hasta luego": {
@@ -255,6 +504,27 @@
    "dc2b54854e67.mp3"
   ]
  },
+ "Lucía está": {
+  "elvira": [
+   "dc0bb030c6ab.mp3"
+  ]
+ },
+ "Lucía está así así.": {
+  "alvaro": [
+   "72815b0cc55a.mp3"
+  ],
+  "ximena": [
+   "0ce5a157000e.mp3"
+  ]
+ },
+ "Lucía está regular.": {
+  "alvaro": [
+   "7fed8d069c5b.mp3"
+  ],
+  "ximena": [
+   "373e7b7de561.mp3"
+  ]
+ },
  "Madrid": {
   "elvira": [
    "9051259647d8.mp3"
@@ -300,6 +570,14 @@
    "2ceec3200370.mp3"
   ]
  },
+ "Miguel está muy bien.": {
+  "alvaro": [
+   "9186beeeb659.mp3"
+  ],
+  "ximena": [
+   "90409f4be87c.mp3"
+  ]
+ },
  "Mucho gusto": {
   "elvira": [
    "22c54b4c6f98.mp3"
@@ -335,6 +613,11 @@
   ],
   "ximena": [
    "665c2cd471f2.mp3"
+  ]
+ },
+ "Muy bien, gracias. ¿Y usted?": {
+  "elvira": [
+   "f92c98a127c5.mp3"
   ]
  },
  "Nada más, gracias.": {
@@ -424,6 +707,24 @@
    "d091cccb926b.mp3"
   ]
  },
+ "Regular, gracias.": {
+  "alvaro": [
+   "310e8cf0aa7f.mp3"
+  ],
+  "ximena": [
+   "d00d0a1317b8.mp3"
+  ]
+ },
+ "Regular, gracias. ¿Cómo está usted?": {
+  "martin": [
+   "f73c3f4d2d7a.mp3"
+  ]
+ },
+ "Regular. ¿Y usted?": {
+  "martin": [
+   "a6597309166a.mp3"
+  ]
+ },
  "Soy italiana.": {
   "ximena": [
    "f9a7ed94fe96.mp3"
@@ -448,6 +749,22 @@
   ],
   "ximena": [
    "b673f9201664.mp3"
+  ]
+ },
+ "Tú estás bien y yo estoy mal.": {
+  "alvaro": [
+   "2ab18d819557.mp3"
+  ],
+  "ximena": [
+   "228ab941ce84.mp3"
+  ]
+ },
+ "Tú estás mal.": {
+  "alvaro": [
+   "070b458be4d8.mp3"
+  ],
+  "ximena": [
+   "e8fdfb9a6c02.mp3"
   ]
  },
  "Tú y yo.": {
@@ -522,6 +839,14 @@
    "44514b82e1c0.mp3"
   ]
  },
+ "Usted está muy bien.": {
+  "alvaro": [
+   "c18d00605e52.mp3"
+  ],
+  "ximena": [
+   "ab16d29c7a99.mp3"
+  ]
+ },
  "Valencia": {
   "alvaro": [
    "7955d4888ca8.mp3"
@@ -531,6 +856,32 @@
   ],
   "ximena": [
    "c140f7251a2d.mp3"
+  ]
+ },
+ "Vino y queso.": {
+  "elvira": [
+   "3b3d4b9656fe.mp3"
+  ]
+ },
+ "Yo estoy bien, ¿y tú?": {
+  "elvira": [
+   "b2da10d53f06.mp3"
+  ]
+ },
+ "Yo estoy mal, amigo.": {
+  "alvaro": [
+   "6f85589404df.mp3"
+  ],
+  "ximena": [
+   "7ba0a9abd077.mp3"
+  ]
+ },
+ "Yo estoy regular y Miguel está bien.": {
+  "alvaro": [
+   "dd36d43e2486.mp3"
+  ],
+  "ximena": [
+   "944f1248a7c5.mp3"
   ]
  },
  "a": {
@@ -590,6 +941,11 @@
    "e2fd02953963.mp3"
   ]
  },
+ "bien, mal, muy": {
+  "elvira": [
+   "8f6270c9f9ec.mp3"
+  ]
+ },
  "buenas noches": {
   "elvira": [
    "cca8f2fd2ef6.mp3"
@@ -611,7 +967,13 @@
   ]
  },
  "calle": {
+  "alvaro": [
+   "ad2ed1deced0.mp3"
+  ],
   "elvira": [
+   "8a53c552f0c9.mp3"
+  ],
+  "ximena": [
    "8a53c552f0c9.mp3"
   ]
  },
@@ -720,6 +1082,31 @@
  "ese": {
   "elvira": [
    "e27a2ae788db.mp3"
+  ]
+ },
+ "estoy": {
+  "elvira": [
+   "9984629ac9e8.mp3"
+  ]
+ },
+ "estoy, usted, regular": {
+  "elvira": [
+   "bfcdad95d4e9.mp3"
+  ]
+ },
+ "está": {
+  "elvira": [
+   "716bb8aca73d.mp3"
+  ]
+ },
+ "está, estás, adiós, jamón": {
+  "elvira": [
+   "6898ed0e947c.mp3"
+  ]
+ },
+ "estás": {
+  "elvira": [
+   "d9cda09f5fea.mp3"
   ]
  },
  "eñe": {
@@ -867,6 +1254,11 @@
  "la propina": {
   "elvira": [
    "02fc8b568612.mp3"
+  ]
+ },
+ "mal": {
+  "elvira": [
+   "5950738aa211.mp3"
   ]
  },
  "mano": {
@@ -1025,9 +1417,19 @@
    "d25902a06ffe.mp3"
   ]
  },
+ "regular": {
+  "elvira": [
+   "29b0b156da4b.mp3"
+  ]
+ },
  "rosa": {
   "elvira": [
    "49298ca62e1c.mp3"
+  ]
+ },
+ "señor": {
+  "elvira": [
+   "0c1969e8455d.mp3"
   ]
  },
  "soy italiana": {
@@ -1066,6 +1468,29 @@
    "b8045f2210ab.mp3"
   ]
  },
+ "tú": {
+  "elvira": [
+   "822574de20c0.mp3"
+  ]
+ },
+ "tú estás": {
+  "elvira": [
+   "906453220298.mp3"
+  ]
+ },
+ "tú estás, usted está": {
+  "alvaro": [
+   "2182c0bf2638.mp3"
+  ],
+  "ximena": [
+   "0e9388b15aa7.mp3"
+  ]
+ },
+ "tú, qué, cómo": {
+  "elvira": [
+   "3d914fb63392.mp3"
+  ]
+ },
  "u": {
   "elvira": [
    "56d9155f1f53.mp3"
@@ -1084,6 +1509,11 @@
  "usted": {
   "elvira": [
    "116d83d7c6aa.mp3"
+  ]
+ },
+ "usted está": {
+  "elvira": [
+   "a8a0bf545624.mp3"
   ]
  },
  "uve": {
@@ -1121,6 +1551,11 @@
    "6f94b7091ced.mp3"
   ]
  },
+ "yo estoy": {
+  "elvira": [
+   "e66a2e118534.mp3"
+  ]
+ },
  "zapato": {
   "elvira": [
    "25e2b677d70d.mp3"
@@ -1129,6 +1564,19 @@
  "zeta": {
   "elvira": [
    "e2c5a6cfd35a.mp3"
+  ]
+ },
+ "¡Adiós, Lucía! Hasta mañana, señor Martín.": {
+  "alvaro": [
+   "792920c435bd.mp3"
+  ],
+  "ximena": [
+   "5518c69c61df.mp3"
+  ]
+ },
+ "¡Adiós, amiga!": {
+  "elvira": [
+   "235c83ad7db2.mp3"
   ]
  },
  "¡Anda!": {
@@ -1161,9 +1609,25 @@
    "8eea8663c3f8.mp3"
   ]
  },
+ "¡Buenas tardes! ¿Qué tal?": {
+  "elvira": [
+   "459d791647fb.mp3"
+  ]
+ },
  "¡Buenas!": {
   "elvira": [
    "1588fc64e99b.mp3"
+  ]
+ },
+ "¡Buenos días!": {
+  "alvaro": [
+   "3a7e35f7f994.mp3"
+  ],
+  "elvira": [
+   "cc64702a88c0.mp3"
+  ],
+  "ximena": [
+   "dc9216b7592f.mp3"
   ]
  },
  "¡Buenos días! ¿Cómo te llamas?": {
@@ -1172,6 +1636,22 @@
   ],
   "ximena": [
    "d11f545655ec.mp3"
+  ]
+ },
+ "¡Buenos días, Lucía! ¿Cómo estás?": {
+  "alvaro": [
+   "f0b5f72b762f.mp3"
+  ],
+  "ximena": [
+   "ea5dc40f60a4.mp3"
+  ]
+ },
+ "¡Buenos días, Miguel!": {
+  "alvaro": [
+   "36dca5eb8e63.mp3"
+  ],
+  "ximena": [
+   "386529f773d8.mp3"
   ]
  },
  "¡Che!": {
@@ -1217,9 +1697,23 @@
    "50751a4f5665.mp3"
   ]
  },
+ "¡Gracias, amiga!": {
+  "alvaro": [
+   "f27a7f75fd0a.mp3"
+  ],
+  "ximena": [
+   "d437526cb8bf.mp3"
+  ]
+ },
  "¡Hasta luego!": {
+  "alvaro": [
+   "b73f0c54b9d2.mp3"
+  ],
   "elvira": [
    "a5f5374117ee.mp3"
+  ],
+  "ximena": [
+   "4b62ce863add.mp3"
   ]
  },
  "¡Hasta luego, Lucía!": {
@@ -1236,6 +1730,14 @@
   ],
   "ximena": [
    "783f78445c33.mp3"
+  ]
+ },
+ "¡Hasta mañana, Miguel!": {
+  "alvaro": [
+   "d970bbf60187.mp3"
+  ],
+  "ximena": [
+   "6f57e3dac54c.mp3"
   ]
  },
  "¡Hola!": {
@@ -1276,6 +1778,14 @@
   ],
   "ximena": [
    "0636bf96d11a.mp3"
+  ]
+ },
+ "¡Hola, buenos días!": {
+  "alvaro": [
+   "9d9b6432798b.mp3"
+  ],
+  "ximena": [
+   "312ee3cfba02.mp3"
   ]
  },
  "¡Hola, chica!": {
@@ -1381,6 +1891,40 @@
    "82a7ec9e99ed.mp3"
   ]
  },
+ "¿Cómo está Lucía?": {
+  "elvira": [
+   "ca17f59ad97b.mp3"
+  ]
+ },
+ "¿Cómo está usted?": {
+  "alvaro": [
+   "fdf3a7842d5b.mp3"
+  ],
+  "ximena": [
+   "b68934ca6b9f.mp3"
+  ]
+ },
+ "¿Cómo está?": {
+  "alvaro": [
+   "bf49c0f37da2.mp3"
+  ],
+  "ximena": [
+   "c451b2dd6705.mp3"
+  ]
+ },
+ "¿Cómo estás, amiga?": {
+  "alvaro": [
+   "3c10d9e2f834.mp3"
+  ],
+  "ximena": [
+   "0510559445e2.mp3"
+  ]
+ },
+ "¿Cómo estás?": {
+  "elvira": [
+   "a7019affd866.mp3"
+  ]
+ },
  "¿Cómo te llamas?": {
   "alvaro": [
    "84ec0c2fffba.mp3"
@@ -1410,6 +1954,54 @@
    "3609718c2cf4.mp3"
   ]
  },
+ "¿Está Miguel mal?": {
+  "alvaro": [
+   "9c3ab7339bb5.mp3"
+  ],
+  "ximena": [
+   "b72ae6a13cb8.mp3"
+  ]
+ },
+ "¿Está bien usted, Carmen?": {
+  "alvaro": [
+   "0aa9d46c96a0.mp3"
+  ],
+  "ximena": [
+   "27a13c01bf75.mp3"
+  ]
+ },
+ "¿Está bien, Carmen?": {
+  "alvaro": [
+   "cc841b4b76e5.mp3"
+  ],
+  "ximena": [
+   "c09a01f88868.mp3"
+  ]
+ },
+ "¿Está mal Miguel?": {
+  "alvaro": [
+   "1274fb15040f.mp3"
+  ],
+  "ximena": [
+   "fdfd3a9273d7.mp3"
+  ]
+ },
+ "¿Está usted bien, Carmen?": {
+  "alvaro": [
+   "a4d5c6932e83.mp3"
+  ],
+  "ximena": [
+   "46a9a1b7456f.mp3"
+  ]
+ },
+ "¿Estás bien?": {
+  "alvaro": [
+   "7ac46da14b4a.mp3"
+  ],
+  "ximena": [
+   "4d5a5a9eab02.mp3"
+  ]
+ },
  "¿Me cobras, por favor?": {
   "alvaro": [
    "408b5e69b63f.mp3"
@@ -1437,6 +2029,14 @@
   ],
   "ximena": [
    "91a350571468.mp3"
+  ]
+ },
+ "¿Miguel está mal?": {
+  "alvaro": [
+   "8e3a7443e171.mp3"
+  ],
+  "ximena": [
+   "84ca2d42e74f.mp3"
   ]
  },
  "¿Pagamos a escote?": {
@@ -1533,6 +2133,19 @@
    "4b39a7390f0c.mp3"
   ]
  },
+ "¿Qué tal está usted?": {
+  "elvira": [
+   "52a21e69c1e1.mp3"
+  ]
+ },
+ "¿Qué tal estás, Miguel?": {
+  "alvaro": [
+   "4ca350d2f388.mp3"
+  ],
+  "ximena": [
+   "c003ce177bb6.mp3"
+  ]
+ },
  "¿Qué tal, Miguel?": {
   "alvaro": [
    "da73a9cc85e0.mp3"
@@ -1580,6 +2193,22 @@
    "2e8ccc904987.mp3"
   ]
  },
+ "¿Tú estás bien?": {
+  "alvaro": [
+   "1a8cac3e0367.mp3"
+  ],
+  "ximena": [
+   "800fd5c86dfd.mp3"
+  ]
+ },
+ "¿Usted está bien, Carmen?": {
+  "alvaro": [
+   "a83126639e90.mp3"
+  ],
+  "ximena": [
+   "15d01ee9148d.mp3"
+  ]
+ },
  "¿Y de beber?": {
   "elvira": [
    "84941c50fb2c.mp3"
@@ -1593,6 +2222,11 @@
  "¿Y usted?": {
   "elvira": [
    "2fbc0f7d1722.mp3"
+  ]
+ },
+ "¿cómo?": {
+  "elvira": [
+   "68fb1d6a7997.mp3"
   ]
  },
  "¿qué?": {
@@ -1663,6 +2297,12 @@
   "dialog": [
    "10d67f31eaab.mp3",
    "456eb3f400af.mp3"
+  ]
+ },
+ "—¿Qué tal? —Ahí vamos.": {
+  "dialog": [
+   "f11a2185d7a0.mp3",
+   "c17a443aa95e.mp3"
   ]
  }
 }

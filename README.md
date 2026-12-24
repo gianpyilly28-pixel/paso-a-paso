@@ -13,7 +13,9 @@ Dopo la prima apertura funziona anche senza internet.
 
 ## Cosa c'è
 
-- Tre lezioni per cominciare: leggere lo spagnolo e i primi saluti. Ogni lezione è divisa in 4 tappe da circa 5 minuti: una regola, subito gli esercizi, e ci si può fermare. L'ultima finisce con un quiz.
+- Quattro lezioni per cominciare: due per leggere lo spagnolo e due per salutare. Ogni lezione è divisa in 4 tappe: una regola, subito gli esercizi, e ci si può fermare. L'ultima finisce con un quiz.
+- La lezione «Salutare» è la prima con il metodo nuovo: grammatica, il verbo *estar*, accenti, frasi da scrivere, domande a cui rispondere a voce, un quiz tutto scritto e un piccolo compito.
+- La correzione spiega che cosa manca: un accento, ¿ o ?, la forma giusta del verbo. Al terzo sbaglio si copia la frase giusta e si va avanti.
 - Le spiegazioni sono in italiano, pensate per chi parte da zero.
 - Le frasi sono registrate con voci di Spagna e si possono ascoltare a velocità normale o lenta.
 - Ogni tappa riempie un quarto di timbro. A lezione finita il timbro va nel passaporto, con la foto di un posto di Valencia.
@@ -26,7 +28,7 @@ Le frasi con il nome di chi studia sono registrate solo per alcuni nomi. Per gli
 
 ## I tuoi dati
 
-I progressi restano sul tuo telefono. L'app non ha account e non manda dati a nessuno.
+I progressi e quello che scrivi restano sul tuo telefono. L'app non ha account e non raccoglie dati. Il microfono è facoltativo: se lo usi, la voce la riconosce il servizio del telefono o del browser (di Google o di Apple), non l'app.
 
 ## Crediti
 
@@ -36,7 +38,8 @@ I progressi restano sul tuo telefono. L'app non ha account e non manda dati a ne
 - Foto, da Wikimedia Commons, ritagliate:
   - [Torres de Serranos](https://commons.wikimedia.org/wiki/File:Puerta_de_los_Serranos,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_86.JPG), Diego Delso, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0);
   - [Plaza de la Virgen](https://commons.wikimedia.org/wiki/File:Plaza_de_la_Virgen,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_163.JPG), Diego Delso, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0);
-  - [Ciudad de las Artes y las Ciencias](https://commons.wikimedia.org/wiki/File:Valencia_Blue_-_Flickr_-_K_%CE%9B_X_I_I_I.jpg), K Λ X I I I, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).
+  - [Ciudad de las Artes y las Ciencias](https://commons.wikimedia.org/wiki/File:Valencia_Blue_-_Flickr_-_K_%CE%9B_X_I_I_I.jpg), K Λ X I I I, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0);
+  - [El Miguelete](https://commons.wikimedia.org/wiki/File:L04_228_Valencia,_Torre_del_Miguelete.jpg), Falk2, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 
 ## Licenza
 

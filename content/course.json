@@ -1,13 +1,13 @@
 {
   "app": "Paso a paso",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "levels": [
     {
       "id": "A1", "name": "A1 · Primi passi",
       "desc": "Leggi, capisci e usi frasi semplici di tutti i giorni: ti presenti, chiedi e rispondi.",
       "units": [
         {"id": "a1-u0", "plaque": "Calle de las Letras", "title": "Leggere lo spagnolo", "lessons": ["a1-00a-leggere", "a1-00b-leggere"]},
-        {"id": "a1-u1", "plaque": "Plaza del Saludo", "title": "Salutare e presentarsi", "lessons": ["a1-01-saluti"]},
+        {"id": "a1-u1", "plaque": "Plaza del Saludo", "title": "Salutare e presentarsi", "lessons": ["a1-01-salutare", "a1-01-saluti"]},
         {"id": "a1-u2", "plaque": "Avenida del Mundo", "title": "Da dove vieni? Paesi, lingue e numeri", "lessons": []},
         {"id": "a1-u3", "plaque": "Calle de la Familia", "title": "La famiglia", "lessons": []},
         {"id": "a1-u4", "plaque": "Barrio de Ruzafa", "title": "La casa e il quartiere", "lessons": []},

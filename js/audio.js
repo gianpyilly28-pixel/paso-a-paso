@@ -62,15 +62,15 @@ export function count() {
 }
 
 /**
- * Le battute da suonare. who: 'me' (chi studia), 'm' / 'f' (uomo / donna), 'd' o niente (voce di base).
+ * Le battute da suonare. who: 'me' (chi studia), 'm' / 'f' (uomo / donna), 'martin' (il signor Martín), 'd' o niente (voce di base).
  * Restituisce [{ file, gap }] oppure null.
  */
 function pick(text, who) {
   const e = INDEX[keyOf(text)];
   if (!e) return null;
   const order =
-    who === 'me' ? [gender === 'f' ? 'ximena' : 'alvaro'] : who === 'm' ? ['alvaro'] : who === 'f' ? ['elvira', 'ximena'] : ['elvira'];
-  for (const slot of [...order, 'dialog', 'elvira', 'ximena', 'alvaro']) {
+    who === 'me' ? [gender === 'f' ? 'ximena' : 'alvaro'] : who === 'm' ? ['alvaro'] : who === 'martin' ? ['martin', 'alvaro'] : who === 'f' ? ['elvira', 'ximena'] : ['elvira'];
+  for (const slot of [...order, 'dialog', 'elvira', 'ximena', 'alvaro', 'martin']) {
     if (e[slot] && e[slot].length) return e[slot].map((file) => ({ file, gap: slot === 'dialog' ? GAP.turn : GAP.alt }));
   }
   return null;
@@ -217,7 +217,7 @@ export function stop() {
 
 /**
  * Fa sentire un testo. Risolve true se ha parlato, false se non è stato possibile.
- * opts: { who: 'me' | 'm' | 'f' | 'd', slow: boolean }
+ * opts: { who: 'me' | 'm' | 'f' | 'martin' | 'd', slow: boolean }
  */
 export async function say(text, { who, slow = false } = {}) {
   stop();

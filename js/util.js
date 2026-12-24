@@ -68,6 +68,26 @@ export function plain(text) {
   return String(text ?? '').replace(/\*\*/g, '');
 }
 
+/** Mette un testo negli appunti. Se il telefono non lo permette per la via normale, prova con una selezione. */
+export async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const a = h('textarea', { class: 'sr', readonly: true, value: text });
+    document.body.append(a);
+    a.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      /* niente */
+    }
+    a.remove();
+    return ok;
+  }
+}
+
 /** Sostituisce {nome} e le forme {maschile/femminile} in base al profilo. */
 export function tpl(str, profile) {
   if (typeof str !== 'string') return str;

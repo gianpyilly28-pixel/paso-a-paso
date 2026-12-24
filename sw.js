@@ -6,7 +6,7 @@
 // I file si chiedono sempre al sito («reload», «no-cache»): GitHub dice al telefono di tenerli buoni 10 minuti, e così
 // la copia della versione nuova si riempiva di file vecchi se l'app era stata aperta da poco (prova: tests/aggiorna.py).
 
-const CACHE = 'paso-a-paso-0.5.0';
+const CACHE = 'paso-a-paso-0.6.0';
 const CORE = [
   './',
   'index.html',
@@ -37,6 +37,7 @@ const CORE = [
   'img/serranos.jpg',
   'img/virgen.jpg',
   'img/ciudad.jpg',
+  'img/miguelete.jpg',
 ];
 
 // Le lezioni si salvano subito, alla prima apertura: chi apre l'app a casa la deve poter usare in metro.

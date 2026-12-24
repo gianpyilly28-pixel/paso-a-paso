@@ -6,18 +6,17 @@ import * as speech from './speech.js';
 import * as audio from './audio.js';
 import * as sfx from './sfx.js';
 import * as srs from './srs.js';
-import { checkAnswer, variants } from './check.js';
-import { playLesson, sayBtn, spanishKeys, writeInput, phraseCard, studyFrame, segBar, exitBtn, esText, XP, lessonSig, stagesOf, stageInfo } from './lesson.js';
+import { gradeAnswer, variants } from './check.js';
+import { playLesson, sayBtn, spanishKeys, writeInput, phraseCard, studyFrame, segBar, exitBtn, esText, XP, GRADED, TONE, SOFT_TITLE, passOf, lessonSig, stagesOf, stageInfo } from './lesson.js';
 import { stampEl, partStampEl } from './stamp.js';
 import { icon } from './icons.js';
 
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 const REVIEW_MAX = 20;
 // Con i punti doppi una tappa dà circa 150 punti, una lezione 500-600, un ripasso completo (20 schede) 100.
 const GOALS = [[150, 'circa una tappa'], [300, 'circa due tappe'], [500, 'circa una lezione']];
 // Il grado sul passaporto. I punti non si perdono mai, quindi neanche il grado.
 const GRADES = [[0, 'Turista', 'Turista'], [1500, 'Viajero', 'Viajera'], [5000, 'Vecino', 'Vecina'], [12000, 'Amigo', 'Amiga'], [25000, 'Valenciano', 'Valenciana']];
-const GRADED_TYPES = new Set(['choose', 'listen_choose', 'match', 'fill', 'order', 'translate', 'dictation']);
 const SETTINGS_TEST = '¡Hola! Me llamo {nome}. Bienvenid{o/a} a Valencia.';
 const root = document.getElementById('app');
 const S = { db: null, course: null, lessons: {}, sig: {}, order: [], pool: [], unitOf: {}, kit: null, places: {} };
@@ -62,7 +61,7 @@ async function boot() {
     // Le parole spagnole del corso: i grassetti delle spiegazioni che le contengono prendono il carattere dello spagnolo.
     for (const id of S.order) {
       const l = S.lessons[id];
-      learnSpanish(l.vocab.map((v) => v.es));
+      learnSpanish([...l.vocab, ...(l.verbs || [])].map((v) => v.es).concat(l.words || []));
       for (const s of l.screens) {
         learnSpanish([...(s.lines || []), ...(s.letters || []), ...(s.blocks || []).flatMap((b) => b.items || [])].map((x) => x.es));
         if (s.es) learnSpanish([s.es]);
@@ -189,6 +188,18 @@ function latestProgress(p) {
     .filter((x) => x.st)
     .sort((a, b) => (b.st.at || 0) - (a.st.at || 0))[0] || null;
 }
+
+/** Lezione finita, ma con meno di 7 risposte giuste su 10 nel quiz: quello che resta da rifare per il timbro. */
+function retakeOf(p, id) {
+  const r = p.lessons[id] ? null : p.retake[id] || null;
+  if (r && r.sig !== S.sig[id]) {
+    // La lezione è cambiata con un aggiornamento: l'elenco delle sbagliate non vale più, si rifà tutto il quiz.
+    const quiz = S.lessons[id].screens.flatMap((s, i) => (s.phase === 'quiz' ? [i] : []));
+    Object.assign(r, { sig: S.sig[id], wrong: quiz, ok: 0, total: quiz.length });
+  }
+  return r;
+}
+const againText = (n) => (n === 1 ? 'Rifai la domanda sbagliata' : `Rifai le ${n} domande sbagliate`);
 
 function nextLessonId(p) {
   return S.order.find((id) => !p.lessons[id]) || null;
@@ -382,9 +393,16 @@ function viewHome() {
     const full = half.mode === 'full';
     const at = full ? stageInfo(l, st) : null;
     next = card({
-      kicker: full ? `Lezione ${n}\u00a0· tappa ${at.now + 1} di ${at.total}` : `${half.mode === 'quiz' ? 'Quiz' : 'Errori'} della lezione ${n}\u00a0· domanda ${st.pos + 1} di ${st.total}`,
+      kicker: full ? `Lezione ${n}\u00a0· tappa ${at.now + 1} di ${at.total}` : `${half.mode === 'errors' ? 'Errori' : 'Quiz'} della lezione ${n}\u00a0· domanda ${st.pos + 1} di ${st.total}`,
       title: l.title, sub: full ? at.title : l.subtitle, seg: full ? at.seg : [st.pos / st.total], foot: full ? place(half.id) : null,
       label: 'Riprendi', href: `#/lezione/${half.id}/riprendi${full ? '' : '-' + half.mode}`, action: 'resume',
+    });
+  } else if (nextId && retakeOf(p, nextId)) {
+    const r = retakeOf(p, nextId);
+    next = card({
+      kicker: `Lezione ${lessonNumber(nextId)}\u00a0· manca un quarto di timbro`,
+      title: S.lessons[nextId].title, sub: `Nel quiz hai ${r.ok} su ${r.total}: per il timbro ne servono ${passOf(r.total)}.`, seg: lessonSeg(p, nextId), foot: place(nextId),
+      label: againText(r.wrong.length), href: `#/lezione/${nextId}/riprendi-retake`, action: 'retake',
     });
   } else if (nextId) {
     const l = S.lessons[nextId];
@@ -467,7 +485,7 @@ function lessonRow(p, id, nextId) {
       h('b', {}, `${lessonNumber(id)}. ${l.title}`),
       h('span', {}, l.subtitle || l.goal),
       segBar(lessonSeg(p, id)),
-      h('span', { class: 'st-state' }, rec ? starsEl(rec.stars) : null, { half: 'A metà', done: 'Fatta', current: 'Prossima', todo: 'Da fare' }[state])),
+      h('span', { class: 'st-state' }, rec ? starsEl(rec.stars) : null, !st && retakeOf(p, id) ? 'Manca il timbro' : { half: 'A metà', done: 'Fatta', current: 'Prossima', todo: 'Da fare' }[state])),
     icon('next', 'chev'));
 }
 
@@ -542,6 +560,9 @@ function viewPlace(id) {
 
 // ---------- Lezione ----------
 
+/** Quante cose nuove finiscono nel ripasso con questa lezione: parole, forme dei verbi, frasi della finestrina. */
+const newWords = (l) => l.vocab.length + (l.verbs || []).length + l.screens.filter((x) => x.phrases).flatMap((x) => x.phrases).length;
+
 function viewLessonIntro(id) {
   const p = profile();
   const l = S.lessons[id];
@@ -549,36 +570,41 @@ function viewLessonIntro(id) {
   const rec = p.lessons[id];
   const quizBest = p.quizBest[id];
   const nQuiz = l.screens.filter((s) => s.phase === 'quiz').length;
-  const nEx = l.screens.filter((s) => GRADED_TYPES.has(s.type)).length;
+  const nEx = l.screens.filter((s) => GRADED.has(s.type) || ['speak', 'reply', 'task'].includes(s.type)).length; // anche quelli a voce e il compito
   const st = savedProgress(p, id, 'full');
   const at = st ? stageInfo(l, st) : null;
   const won = quarters(p, id);
   const stQuiz = savedProgress(p, id, 'quiz');
   const stErr = savedProgress(p, id, 'errors');
   const nErr = (p.lastErrors[id] || []).length;
+  const again = st ? null : retakeOf(p, id);
+  const hasTask = l.screens.some((s) => s.type === 'task') && (rec || p.retake[id] || p.tasks[id]);
   const unit = S.unitOf[id].unit;
-  const best = [rec ? `${rec.best}% al primo colpo` : null, quizBest != null ? `quiz ${quizBest}%` : null, rec ? (rec.times === 1 ? 'fatta 1 volta' : `fatta ${rec.times} volte`) : null].filter(Boolean).join('\u00a0· ');
+  const best = [rec ? `${rec.best}% al primo colpo` : null, quizBest != null && !again ? `quiz ${quizBest}%` : null, rec ? (rec.times === 1 ? 'fatta 1 volta' : `fatta ${rec.times} volte`) : null].filter(Boolean).join('\u00a0· ');
   const body = h('section', { class: 'screen' },
     h('div', { class: 'sc flat' },
       h('p', { class: 'kicker es', lang: 'es' }, unit.plaque || unit.title),
       h('h1', {}, l.title),
       l.subtitle ? h('p', {}, l.subtitle) : null,
+      again ? h('p', { class: 'resume-line' }, h('b', {}, `Quiz: ${again.ok} su ${again.total}. Per il timbro ne servono ${passOf(again.total)}.`)) : null,
       st ? h('p', { class: 'resume-line' }, h('b', {}, `Eri alla tappa ${at.now + 1} di ${at.total}: ${at.title}.`)) : null,
       st ? segBar(at.seg) : null),
     h('div', { class: 'op long' },
       h('p', { class: 'goal-line' }, l.goal),
-      h('p', { class: 'muted small' }, `Circa ${l.minutes} minuti, ${nEx} esercizi, ${l.vocab.length} parole e frasi nuove.`),
+      h('p', { class: 'muted small' }, `Circa ${l.minutes} minuti, ${nEx} esercizi, ${newWords(l)} parole e frasi nuove.`),
       h('ol', { class: 'stages' }, stagesOf(l).map((t, k) => {
         const ok = st ? at.seg[k] === 1 : k < won;
         return h('li', { class: ok ? 'ok' : '' }, h('span', { class: 'st-n' }, ok ? icon('check') : String(k + 1)), h('span', {}, t.title, ok ? h('span', { class: 'sr' }, ' (fatta)') : null));
       })),
-      rec || quizBest != null ? h('div', { class: 'best' }, rec ? starsEl(rec.stars) : null, h('span', {}, best)) : null,
+      best ? h('div', { class: 'best' }, rec ? starsEl(rec.stars) : null, h('span', {}, best)) : null,
       h('div', { class: 'rows' },
-        st ? rowLink({ ic: 'replay', title: 'Ricomincia da capo', action: 'restart', onclick: () => startLesson(l, 'full') }) : null,
+        st || again ? rowLink({ ic: 'replay', title: 'Ricomincia da capo', action: 'restart', onclick: () => startLesson(l, 'full') }) : null,
         nQuiz ? rowLink({ ic: 'quiz', title: 'Solo il quiz finale', sub: stQuiz ? `Lasciato alla ${stQuiz.pos + 1} di ${stQuiz.total}` : `${nQuiz} domande`, action: 'quiz', onclick: () => startLesson(l, 'quiz', { resume: !!stQuiz }) }) : null,
-        nErr ? rowLink({ ic: 'replay', title: 'Rifai solo gli errori', sub: nErr === 1 ? '1 esercizio' : `${nErr} esercizi`, action: 'errors', onclick: () => startLesson(l, 'errors', { resume: !!stErr }) }) : null)));
+        hasTask ? rowLink({ ic: 'talk', title: 'Il compito', sub: p.tasks[id] ? 'Scritto: lo rileggi e lo copi' : 'Da scrivere: 4 o 5 frasi', action: 'task', onclick: () => startLesson(l, 'task') }) : null,
+        nErr && !again ? rowLink({ ic: 'replay', title: 'Rifai solo gli errori', sub: nErr === 1 ? '1 esercizio' : `${nErr} esercizi`, action: 'errors', onclick: () => startLesson(l, 'errors', { resume: !!stErr }) }) : null)));
   const main = st
     ? h('button', { type: 'button', class: 'btn primary', 'data-action': 'resume', onclick: () => startLesson(l, 'full', { resume: true }) }, 'Riprendi da dove eri')
+    : again ? h('button', { type: 'button', class: 'btn primary', 'data-action': 'retake', onclick: () => startLesson(l, 'retake', { resume: true }) }, againText(again.wrong.length))
     : h('button', { type: 'button', class: 'btn primary', 'data-action': 'start', onclick: () => startLesson(l, 'full') }, rec ? 'Rifai la lezione' : 'Inizia la lezione');
   const frame = studyFrame({
     cls: 'intro',
@@ -595,7 +621,7 @@ function viewLessonIntro(id) {
 function resumeLesson(id, mode) {
   const l = S.lessons[id];
   if (!l) return go('#/biblioteca');
-  if (!savedProgress(profile(), id, mode)) return viewLessonIntro(id);
+  if (!savedProgress(profile(), id, mode) && !(mode === 'retake' && retakeOf(profile(), id))) return viewLessonIntro(id);
   startLesson(l, mode, { resume: true });
 }
 
@@ -606,13 +632,20 @@ function startLesson(l, mode = 'full', opts = {}) {
     profile: p,
     settings: p.settings,
     mode,
-    only: mode === 'errors' ? opts.only || p.lastErrors[l.id] || [] : null,
+    only: mode === 'errors' ? opts.only || p.lastErrors[l.id] || [] : mode === 'retake' ? p.retake[l.id].wrong : mode === 'task' ? l.screens.flatMap((s, i) => (s.type === 'task' ? [i] : [])) : null,
+    task: p.tasks[l.id] || '',
+    onTask: (text) => {
+      if (text) p.tasks[l.id] = text;
+      else delete p.tasks[l.id];
+      persist();
+    },
     resume: opts.resume ? savedProgress(p, l.id, mode) : null,
     number: lessonNumber(l.id),
     onExit: () => go(`#/lezione/${l.id}`),
     onPause: () => go('#/'),
     // Dopo ogni schermata: il punto in cui si è arrivati resta salvato, anche se l'app si chiude.
     onSave: (state) => {
+      if (mode === 'task') return; // il testo del compito si salva da solo, non c'è un punto da cui riprendere
       if (state) {
         p.progress[key] = state;
         if (mode === 'full') p.tappe[l.id] = Math.max(p.tappe[l.id] || 0, stageInfo(l, state).done);
@@ -625,8 +658,8 @@ function startLesson(l, mode = 'full', opts = {}) {
     // I punti si contano subito, risposta per risposta: chi riprende non li perde e non li prende due volte.
     onXP: (n) => addXP(p, n),
     onFinish: (res) => {
-      const added = mode === 'full' ? completeLesson(l, res) : completeOther(l, res);
-      viewResult(l, res, added);
+      if (mode === 'task') return go(`#/lezione/${l.id}`);
+      viewResult(l, res, mode === 'full' ? completeLesson(l, res) : completeOther(l, res));
     },
   });
 }
@@ -637,11 +670,25 @@ function saveQuiz(p, l, res) {
   p.quizBest[l.id] = Math.max(p.quizBest[l.id] ?? 0, pct);
 }
 
+/** Il timbro intero: la lezione è completata. */
+function giveStamp(p, l, { score, stars }) {
+  const prev = p.lessons[l.id] || { best: 0, stars: 0, times: 0 };
+  p.lessons[l.id] = { best: Math.max(prev.best, score), stars: Math.max(prev.stars, stars), times: prev.times + 1, first: prev.first || prev.last || todayKey(), last: todayKey() };
+  p.tappe[l.id] = stagesOf(l).length;
+  delete p.retake[l.id];
+  delete p.progress[progKey(l.id, 'retake')];
+}
+
+/**
+ * Fine di una lezione intera. Il timbro arriva con almeno 7 risposte giuste su 10 nel quiz; sotto, restano da rifare
+ * le domande sbagliate. Chi il timbro ce l'ha già non lo perde. Restituisce { added: parole nuove, won: timbro }.
+ */
 function completeLesson(l, res) {
   const p = profile();
-  const prev = p.lessons[l.id] || { best: 0, stars: 0, times: 0 };
-  p.lessons[l.id] = { best: Math.max(prev.best, res.score), stars: Math.max(prev.stars, res.stars), times: prev.times + 1, first: prev.first || prev.last || todayKey(), last: todayKey() };
-  p.tappe[l.id] = stagesOf(l).length;
+  const won = !!p.lessons[l.id] || !res.quiz || res.quiz.ok >= passOf(res.quiz.total);
+  delete p.progress[progKey(l.id, 'retake')];
+  if (won) giveStamp(p, l, res);
+  else p.retake[l.id] = { sig: S.sig[l.id], ok: res.quiz.ok, total: res.quiz.total, wrong: res.quiz.wrong, score: res.score, stars: Math.min(2, res.stars) };
   saveQuiz(p, l, res);
   p.lastErrors[l.id] = res.wrong || [];
   const due = nextMidnight();
@@ -651,6 +698,10 @@ function completeLesson(l, res) {
     if (srs.addCard(p, `${v.id}|r`, { ...data, dir: 'r' }, due)) added++;
     srs.addCard(p, `${v.id}|w`, { ...data, dir: 'w' }, due);
   }
+  // Le forme del verbo si scrivono e basta: dall'italiano allo spagnolo, accento compreso.
+  for (const v of l.verbs || []) {
+    if (srs.addCard(p, `${v.id}|w`, { es: v.es, it: v.it, note: v.note || '', alt: v.alt || [], strict: true, lesson: l.id, dir: 'w' }, due)) added++;
+  }
   for (const s of l.screens.filter((x) => x.type === 'window')) {
     for (const ph of s.phrases) {
       if (srs.addCard(p, `${ph.id}|r`, { dir: 'r', es: plain(tpl(ph.es, p)), it: tpl(ph.it, p), note: tpl(ph.uso, p), lesson: l.id }, due)) added++;
@@ -658,17 +709,30 @@ function completeLesson(l, res) {
   }
   markStudy(p);
   persist();
-  return added;
+  return { added, won };
 }
 
-/** Fine di «Solo il quiz» o di «Rifai solo gli errori»: le stelle della lezione non cambiano. */
+/** Fine di «Solo il quiz», di «Rifai solo gli errori» o delle domande da rifare per il timbro. */
 function completeOther(l, res) {
   const p = profile();
+  const r = retakeOf(p, l.id);
+  let won = false;
   if (res.mode === 'quiz') saveQuiz(p, l, res);
-  p.lastErrors[l.id] = res.wrong || [];
+  if (r && res.mode !== 'errors') {
+    // Con il quiz rifatto da capo conta il risultato migliore; con le sole sbagliate, quelle giuste si aggiungono.
+    const wrong = res.mode === 'quiz' ? res.quiz.wrong : res.wrong;
+    if (wrong.length < r.wrong.length) Object.assign(r, { wrong, ok: r.total - wrong.length });
+    won = r.ok >= passOf(r.total);
+    if (won) giveStamp(p, l, r);
+  }
+  if (res.mode === 'retake') {
+    const wrong = new Set(res.wrong);
+    const redone = new Set(l.screens.flatMap((s, i) => (s.phase === 'quiz' ? [i] : [])));
+    p.lastErrors[l.id] = (p.lastErrors[l.id] || []).filter((i) => !redone.has(i) || wrong.has(i));
+  } else p.lastErrors[l.id] = res.wrong || [];
   markStudy(p);
   persist();
-  return 0;
+  return { added: 0, won };
 }
 
 /** La foto del posto scoperto, con il nome e l'autore. */
@@ -679,36 +743,42 @@ function placeEl(pl, stamp) {
 }
 const placeSrc = (pl) => (typeof window !== 'undefined' && window.__PASO_IMG && window.__PASO_IMG[pl.img]) || pl.img;
 
-function viewResult(l, res, added) {
+function viewResult(l, res, { added, won }) {
   const mode = res.mode;
   const full = mode === 'full';
+  const r = retakeOf(profile(), l.id); // il timbro non c'è ancora: mancano risposte giuste nel quiz
+  const short = r && mode !== 'errors';
   const nWrong = (res.wrong || []).length;
   const n = lessonNumber(l.id);
-  const pl = full ? S.places[l.id] : null;
+  const pl = won ? S.places[l.id] : null;
   const stat = (v, k) => h('div', {}, h('b', {}, v), k);
-  const title = { quiz: 'Quiz finito', errors: 'Errori rifatti' }[mode] || `Lezione ${n} completata`;
   const p = profile();
+  const stars = won ? p.lessons[l.id].stars : res.stars;
+  const title = won ? `Lezione ${n} completata` : short ? `Nel quiz hai ${r.ok} su ${r.total}` : { quiz: 'Quiz finito', errors: 'Errori rifatti' }[mode];
   const grade = gradeOf(p);
   const newGrade = grade.i > gradeOf(p, (p.xp || 0) - res.xp).i;
   const extra = [full && res.quiz ? `Quiz ${res.quiz.ok} su ${res.quiz.total}` : null, `+${res.xp} punti`, res.bestCombo >= 5 ? `${res.bestCombo} di fila` : null].filter(Boolean).join('\u00a0· ');
-  const text = full ? l.goal.replace(/^Alla fine /, 'Ora ')
+  const text = short ? `Per il timbro servono ${passOf(r.total)} risposte giuste. Non rifai tutta la lezione, solo ${r.wrong.length === 1 ? 'la domanda sbagliata' : `le ${r.wrong.length} domande sbagliate`}.`
+    : won ? l.goal.replace(/^Alla fine /, 'Ora ')
     : mode === 'quiz' ? (nWrong ? 'Puoi rifare solo le domande sbagliate, oppure tutto il quiz.' : 'Tutte giuste. Questa lezione la sai.')
       : nWrong ? 'Qualcuno è ancora da rivedere. Riprovaci quando vuoi.' : 'Li hai corretti tutti.';
-  const body = h('section', { class: 'screen result', dataset: { view: 'result', stars: String(res.stars) } },
-    pl ? [placeEl(pl, stampEl(n, res.stars)), flag()] : h('div', { class: 'sc' }, h('p', { class: 'kicker' }, `Lezione ${n}\u00a0· ${l.title}`), h('h1', {}, title), starsEl(res.stars, 'big')),
+  const body = h('section', { class: 'screen result', dataset: { view: 'result', stars: String(stars), won: won ? '1' : '' } },
+    pl ? [placeEl(pl, stampEl(n, stars)), flag()] : h('div', { class: 'sc' }, h('p', { class: 'kicker' }, `Lezione ${n}\u00a0· ${l.title}`), h('h1', {}, title), short ? partStampEl(n, quarters(p, l.id)) : starsEl(stars, 'big')),
     h('div', { class: 'end-txt' },
       pl ? h('h1', {}, title) : null,
       h('p', {}, text),
       h('div', { class: 'nums' },
         stat(`${res.ok} su ${res.total}`, 'giuste al primo colpo'),
-        full && added ? stat(String(added), 'parole nuove, da domani nel ripasso') : null),
+        full && added ? stat(String(added), 'parole e frasi nuove, da domani nel ripasso') : null),
       h('p', { class: 'muted small' }, extra),
       newGrade ? h('p', {}, h('span', { class: 'gold' }, `Nuovo grado: ${grade.name}`)) : null));
   const foot = h('footer', { class: 'lesson-foot end' },
-    h('a', { class: 'btn primary', href: '#/', 'data-action': 'home' }, 'Avanti'),
+    short ? h('button', { type: 'button', class: 'btn primary', 'data-action': 'retake', onclick: () => startLesson(l, 'retake') }, againText(r.wrong.length))
+      : h('a', { class: 'btn primary', href: '#/', 'data-action': 'home' }, 'Avanti'),
     h('div', { class: 'links' },
-      nWrong ? h('button', { type: 'button', class: 'link', 'data-action': 'errors', onclick: () => startLesson(l, 'errors', { only: res.wrong }) }, nWrong === 1 ? 'Rifai l\'errore (1)' : `Rifai gli errori (${nWrong})`) : null,
-      h('button', { type: 'button', class: 'link', 'data-action': 'repeat', onclick: () => startLesson(l, mode === 'quiz' ? 'quiz' : 'full') }, mode === 'quiz' ? 'Rifai il quiz' : 'Ripeti la lezione')));
+      short ? h('a', { class: 'link', href: '#/', 'data-action': 'home' }, 'Basta per oggi')
+        : nWrong && mode !== 'retake' ? h('button', { type: 'button', class: 'link', 'data-action': 'errors', onclick: () => startLesson(l, 'errors', { only: res.wrong }) }, nWrong === 1 ? 'Rifai l\'errore (1)' : `Rifai gli errori (${nWrong})`) : null,
+      h('button', { type: 'button', class: 'link', 'data-action': 'repeat', onclick: () => startLesson(l, mode === 'quiz' && !won ? 'quiz' : 'full') }, mode === 'quiz' && !won ? 'Rifai il quiz' : 'Ripeti la lezione')));
   const frame = studyFrame({ cls: 'end' + (pl ? ' with-place' : ''), body, foot });
   setTop(!pl);
   root.replaceChildren(frame);
@@ -949,7 +1019,8 @@ function viewReview() {
       frame.checkMore();
     };
     if (c.dir === 'w') {
-      const input = writeInput('review-input', variants(c.es));
+      const answers = [...variants(c.es), ...(c.alt || [])];
+      const input = writeInput('review-input', answers);
       const keys = h('div', { class: 'foot-keys' }, spanishKeys(input));
       const out = h('div', { class: 'feedback', hidden: true, role: 'status' });
       const btn = h('button', { type: 'button', class: 'btn primary', id: 'main-btn', disabled: true }, 'Controlla');
@@ -964,24 +1035,26 @@ function viewReview() {
       });
       btn.addEventListener('click', (e) => {
         if (rating !== null) return e.detail === 0 && performance.now() - shownAt < 500 ? undefined : rate(rating);
-        const r = checkAnswer(input.value, variants(c.es));
+        // Nei verbi l'accento conta: «estas» ed «esta» sono altre parole.
+        const r = gradeAnswer(input.value, answers, { accents: !!c.strict });
         const good = r.result === 'ok' || r.result === 'accent';
         rating = r.result === 'ok' ? srs.RATING.good : r.result === 'accent' ? srs.RATING.hard : srs.RATING.again;
         shownAt = performance.now();
         input.disabled = true;
         input.blur();
         keys.replaceChildren();
-        input.classList.add(good ? 'right' : 'wrong');
-        if (good) sfx.right();
-        else sfx.wrong();
+        const tone = TONE[r.result] || TONE.wrong;
+        input.classList.add(tone.field);
+        if (r.result === 'ok') sfx.right();
+        else if (!good) sfx.wrong();
         out.hidden = false;
-        out.className = 'feedback ' + (good ? 'good' : 'bad');
-        btn.parentElement.classList.add(good ? 'is-good' : 'is-bad');
+        out.className = 'feedback ' + tone.box;
+        btn.parentElement.classList.add(tone.foot);
         out.replaceChildren(
           h('div', { class: 'fb-head' },
-            h('p', { class: 'fb-title' }, r.result === 'ok' ? 'Giusto' : r.result === 'accent' ? 'Giusto, ma attento agli accenti' : 'Da ripassare ancora'),
+            h('p', { class: 'fb-title' }, r.result === 'ok' ? 'Giusto' : r.result === 'accent' ? SOFT_TITLE : 'Da ripassare ancora'),
             audio.canSay(c.es) ? sayBtn(c.es, { cls: 'fb-say' }) : null),
-          ...(r.result === 'ok' ? [] : [h('p', { class: 'fb-line' }, esText(c.es, 'span', 'fb-correct'))]),
+          ...(r.result === 'ok' ? [] : [h('p', { class: 'fb-line' }, esText(c.es, 'span', 'fb-correct')), r.hint ? h('p', { class: 'fb-near' }, rich(r.hint)) : null].filter(Boolean)),
           ...(c.note ? [h('p', { class: 'fb-explain' }, c.note)] : []));
         btn.textContent = 'Avanti';
       });

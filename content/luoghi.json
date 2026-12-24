@@ -3,6 +3,7 @@
   "places": {
     "a1-00a-leggere": {"name": "Torres de Serranos", "city": "Valencia", "img": "img/serranos.jpg", "author": "Diego Delso", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Puerta_de_los_Serranos,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_86.JPG", "focus": "50% 60%"},
     "a1-00b-leggere": {"name": "Plaza de la Virgen", "city": "Valencia", "img": "img/virgen.jpg", "author": "Diego Delso", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Plaza_de_la_Virgen,_Valencia,_Espa%C3%B1a,_2014-06-30,_DD_163.JPG", "focus": "40% 50%"},
+    "a1-01-salutare": {"name": "El Miguelete", "city": "Valencia", "img": "img/miguelete.jpg", "author": "Falk2", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:L04_228_Valencia,_Torre_del_Miguelete.jpg", "focus": "45% 35%"},
     "a1-01-saluti": {"name": "Ciudad de las Artes y las Ciencias", "city": "Valencia", "img": "img/ciudad.jpg", "author": "K Λ X I I I", "licence": "CC BY 2.0", "licenceUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Valencia_Blue_-_Flickr_-_K_%CE%9B_X_I_I_I.jpg", "focus": "60% 50%"}
   }
 }

@@ -24,6 +24,7 @@
     {"id": "hasta-manana", "es": "hasta mañana", "it": "a domani"},
     {"id": "usted", "es": "usted", "it": "Lei (forma di cortesia)", "note": "Con persone anziane o in situazioni molto formali."}
   ],
+  "strict": {"marks": 1, "accents": 1},
   "stages": [
     {"title": "Salutare", "can": ["Salutare a ogni ora: **buenos días**, **buenas tardes**, **buenas noches**", "Andare via con **adiós** e **hasta luego**"], "screens": [0, 1, 9, 2, 12, 13, 27, 32, 6, 15, 26, 11, 17]},
     {"title": "Dire come ti chiami", "can": ["Dire il tuo nome: **Me llamo**", "Chiederlo a un'altra persona: **¿Cómo te llamas?**", "Dire «piacere»: **Encantad{o/a}**"], "screens": [3, 10, 18, 19, 4, 14, 21, 33, 24, 23, 34]},

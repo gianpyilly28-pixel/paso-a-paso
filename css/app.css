@@ -331,10 +331,19 @@ strong.es { font-weight: 600; }
   height: 66px; border-color: var(--az); text-align: center; caret-color: var(--az); font-family: var(--es); font-weight: 600;
   font-size: clamp(17px, calc((min(100vw, var(--w)) - 76px) / (var(--n, 10) * 0.56)), 34px);
 }
+/* Le frasi lunghe si scrivono su due righe */
+.write .answer-input.long { height: 84px; font-size: 24px; line-height: 1.25; resize: none; display: block; overflow: hidden auto; text-align: left; }
+.task.write .sc { gap: 10px; }
+.write .answer-input.task-input { height: auto; min-height: 104px; padding: 6px 12px; font-size: 21px; font-weight: 500; line-height: 1.35; resize: none; display: block; text-align: left; }
+.how { font-size: 18px; line-height: 1.35; }
+.src-es { font-size: 26px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.copy-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .write .fill-line { font-size: 28px; font-weight: 500; line-height: 1.2; display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; white-space: pre-wrap; }
 .write .gap-word { display: inline-flex; align-items: center; white-space: pre; }
 .write .answer-input.inline { width: calc(var(--n) * 0.66em + 26px); height: 56px; min-height: 0; padding: 2px 6px; margin: 0 5px; font-size: 1em; flex: none; }
 .write .answer-input.right { background: var(--ok); border-color: var(--ok); color: #fff; -webkit-text-fill-color: #fff; opacity: 1; }
+/* parole giuste, accento no: giallo, mai verde */
+.write .answer-input.soft { background: var(--slot-gold); border-color: var(--gold); color: var(--ink); -webkit-text-fill-color: var(--ink); opacity: 1; }
 .write .answer-input.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); -webkit-text-fill-color: var(--red); opacity: 1; }
 
 /* Tastiera spagnola dell'app: 5 file, come sul telefono */
@@ -408,6 +417,30 @@ strong.es { font-weight: 600; }
 .who { color: var(--ink2); font-size: 14.5px; font-weight: 600; line-height: 1.2; }
 .line.bubble .who { display: block; width: auto; height: auto; margin: 0; }
 .line.mine .who { color: var(--az-ink); }
+.stage-dir { color: var(--ink2); font-size: 15.5px; text-align: center; padding: 4px 0; }
+
+/* La tabella del verbo: la persona a sinistra, la forma grande con la desinenza che cambia, l'ascolto a destra */
+.verb-table { display: flex; flex-direction: column; }
+.vt-row { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.vt-row:last-child { border-bottom: 0; }
+.vt-p { flex: none; width: 78px; color: var(--ink2); font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+.vt-f { flex: 1; min-width: 0; display: grid; gap: 7px; }
+.vt-es { font-size: 32px; font-weight: 600; line-height: 1.1; }
+.ending { display: inline-block; line-height: 1.05; color: var(--az-ink); font-weight: 700; border-bottom: 3px solid var(--az); }
+.verb-table.compact .vt-row { min-height: 58px; padding: 3px 0; border-color: var(--seg); }
+.verb-table.compact .vt-es { font-size: 28px; }
+.write .verb-table .answer-input.inline { margin: 0; height: 52px; font-size: 26px; }
+
+/* risposta a voce e compito */
+.reply-model { display: grid; gap: 8px; scroll-margin-bottom: 30px; }
+.reply-model .ex-es { font-size: 21px; text-wrap: balance; }
+.task-after { display: grid; gap: 12px; }
+.task-after:empty { display: none; }
+.task-checks { list-style: none; padding: 0; display: grid; gap: 8px; }
+.task-checks li { display: flex; gap: 10px; line-height: 1.35; }
+.task-checks .ok .ic { color: var(--az-ink); }
+.task-checks .no { color: var(--red); }
+.task-after .ex-es { font-size: 21px; text-wrap: pretty; }
 .note { border-left: 4px solid var(--az); padding: 2px 0 2px 14px; }
 .note-label { display: block; color: var(--az-ink); }
 .note.trap { border-color: var(--red); }
@@ -581,6 +614,10 @@ input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; bo
   .write .sc { gap: 8px; padding-bottom: 14px; }
   .write h1 { font-size: 23px; }
   .write .answer-input { height: 58px; }
+  .write .answer-input.long { height: 74px; font-size: 22px; }
+  .write .answer-input.task-input { min-height: 88px; font-size: 19px; }
+  .how { font-size: 17px; }
+  .src-es { font-size: 24px; }
   .write .answer-input.inline { height: 50px; }
   .write .listen-main { width: 72px; height: 72px; }
   .it-big { font-size: 21px; }
